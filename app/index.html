@@ -472,11 +472,16 @@ a{color:var(--accent)}
     return '';
   }
 
+  // 裏側がしまってあった古い中身を返したとき（kyu）は、裏で新しくしてから、もう一度読む
+  function fresh(me) {
+    if (me && me.kyu && !S.kyu && Date.now() - (S.kyuAt || 0) > 60000) { S.kyu = 1; S.kyuAt = Date.now(); api('hello').then(function () { S.kyu = 0; refresh(true); }, function () { S.kyu = 0; }); }
+  }
+
   // ━━ 登録・ログイン ━━
   function enter(j, ever, hi) {
     keep(j.tok, j.me, ever);
     S.me = j.me; S.at = Date.now(); S.tab = 'mada'; S.g = '';
-    show('home'); render();
+    show('home'); render(); fresh(j.me);
     if (hi) toast(hi);
   }
   function fail(form, btn, e) {
@@ -623,7 +628,7 @@ a{color:var(--accent)}
     var t = tok(); if (!t || S.loading) return;
     S.loading = true; $('upd').hidden = !S.me || quiet;
     api('me', { tok: t }).then(function (j) {
-      S.loading = false; $('upd').hidden = true; S.me = j.me; S.at = Date.now(); keepMe(j.me); render();
+      S.loading = false; $('upd').hidden = true; S.me = j.me; S.at = Date.now(); keepMe(j.me); render(); fresh(j.me);
     }, function (e) {
       S.loading = false; $('upd').hidden = true;
       if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
@@ -659,7 +664,7 @@ a{color:var(--accent)}
     if (!$('k-pw').value) return say(f, '今のパスワードを入れてください');
     say(f, ''); busy(btn, true, '変更しています…');
     api('bank', Object.assign({ tok: tok(), pw: $('k-pw').value }, b)).then(function (j) {
-      busy(btn, false); f.reset(); S.me = j.me; keepMe(j.me); render(); show('home'); toast('お振り込み先を変更しました');
+      busy(btn, false); f.reset(); S.me = j.me; keepMe(j.me); render(); show('home'); toast('お振り込み先を変更しました'); fresh(j.me);
     }, function (e) { if (e.out) { forget(); show('login'); return; } fail(f, btn, e); });
   });
 
@@ -729,7 +734,7 @@ a{color:var(--accent)}
       busy(btn, false); closeSheet('sheet');
       S.me = j.me; S.at = Date.now(); keepMe(j.me); render();
       celebrate(it, before, count(j.me));
-      api('shirase').catch(function () {});
+      api('shirase').catch(function () {}).then(function () { fresh(j.me); });
     }, function (e) {
       if (e.out) { busy(btn, false); closeSheet('sheet'); forget(); show('login'); say($('f-login'), e.message); return; }
       fail(f, btn, e);
