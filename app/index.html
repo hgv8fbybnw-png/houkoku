@@ -11,14 +11,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="チャレンジ帳">
-<title>チャレンジ帳</title>
+<meta name="apple-mobile-web-app-title" content="無料案件集">
+<title>無料案件集</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
-<!-- 無料案件アプリ（2026-12-18）。裏側は「無料案件の受付」の Apps Script（アプリ.gs）。名前・振込先はこのページに書かない（ログインした人のスマホの中にだけ残る） -->
+<!-- 無料案件アプリ「無料案件集」（2026-12-18。12-19 名前を変え、ホーム画面に置く案内と通知を足した）。裏側は「無料案件の受付」の Apps Script（アプリ.gs）。名前・振込先はこのページに書かない（ログインした人のスマホの中にだけ残る） -->
 <style>
 :root{
   --bg:#f4f5f7;--card:#fff;--ink:#14161b;--sub:#646a78;--faint:#9aa0ab;--line:#e6e8ed;--field:#f7f8fa;
@@ -204,6 +204,65 @@ a{color:var(--accent)}
 .yay .btn{margin-top:18px}
 .toast{position:fixed;left:50%;width:max-content;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);animation:up2 .25s ease both}
 @keyframes up2{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+/* かんたん設定（ホーム画面に置く → 通知をオン） */
+.gate{min-height:calc(100vh - 60px);min-height:calc(100dvh - 60px);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8px 2px 110px;text-align:center}
+.prog{display:flex;justify-content:center;gap:6px}
+.prog span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--faint);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:99px;padding:4px 11px 4px 5px;transition:color .2s,box-shadow .2s}
+.prog span i{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:var(--line);color:var(--sub)}
+.prog span i svg{width:12px;height:12px}
+.prog span.on{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.prog span.on i{background:var(--accent);color:var(--accent-ink)}
+.prog span.ok{color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok-soft);background:var(--ok-soft)}
+.prog span.ok i{background:var(--ok);color:#fff}
+.prog .bar2{align-self:center;width:14px;height:2px;border-radius:2px;background:var(--line)}
+.art{position:relative;width:92px;height:92px;margin:6px auto 2px}
+.art img{width:92px;height:92px;border-radius:21px;box-shadow:0 14px 30px rgba(61,90,254,.30);display:block}
+.art b{position:absolute;right:-10px;bottom:-8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;border:3px solid var(--bg);animation:boing .5s .1s cubic-bezier(.2,1.4,.4,1) both}
+.art b svg{width:20px;height:20px}
+.art b.bell{background:linear-gradient(135deg,var(--new1),var(--new2))}
+.art b.bell svg{animation:ring 2.6s 1s ease-in-out infinite;transform-origin:50% 15%}
+.art b.ok{background:var(--ok)}
+.art b.out{background:var(--accent)}
+@keyframes ring{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(16deg)}69%{transform:rotate(-14deg)}76%{transform:rotate(9deg)}83%{transform:rotate(-5deg)}}
+.gate h1{font-size:26px;line-height:1.35;letter-spacing:.02em}
+.gate .lead{color:var(--sub);font-size:15px;margin-top:-6px;line-height:1.6}
+.gate .stack{margin-top:4px}
+.gate .tiny{font-size:12.5px;color:var(--faint)}
+.steps{display:grid;gap:8px;text-align:left;margin:2px 0 0;padding:0;counter-reset:s}
+.steps li{list-style:none;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:9px 14px 9px 10px;font-size:15px;font-weight:650;line-height:1.4;animation:pop .3s ease both}
+.steps li:nth-child(2){animation-delay:.06s}.steps li:nth-child(3){animation-delay:.12s}.steps li:nth-child(4){animation-delay:.18s}.steps li:nth-child(5){animation-delay:.24s}
+.steps li:before{counter-increment:s;content:counter(s);width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+.steps .g{width:40px;height:40px;border-radius:12px;background:var(--field);display:grid;place-items:center;flex:none;color:var(--accent)}
+.steps .g svg{width:22px;height:22px}
+.steps small{display:block;font-size:12px;color:var(--faint);font-weight:500}
+.pv{display:flex;gap:11px;align-items:flex-start;text-align:left;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 12px 32px rgba(17,24,39,.13);animation:drop .7s .25s cubic-bezier(.2,1.3,.4,1) both}
+.pv + .pv{margin-top:-6px;transform:scale(.95);opacity:.75;animation-delay:.45s}
+.pv img{width:38px;height:38px;border-radius:9px;flex:none}
+.pv div{flex:1;min-width:0}
+.pv b{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);font-weight:600}
+.pv b small{font-size:12px;color:var(--faint);font-weight:500}
+.pv p{font-size:14px;line-height:1.45;margin-top:1px}
+.pv p strong{display:block;font-weight:700}
+@keyframes drop{from{opacity:0;transform:translateY(-18px) scale(.96)}}
+.pv + .pv{animation-name:drop2}@keyframes drop2{from{opacity:0;transform:translateY(-18px) scale(.9)}}
+.homeicon{display:grid;justify-items:center;gap:7px;margin:4px auto 2px;padding:18px 26px 14px;border-radius:24px;background:linear-gradient(160deg,#cfd8ff,#e8dcff);width:max-content}
+@media (prefers-color-scheme:dark){.homeicon{background:linear-gradient(160deg,#252b52,#2e2448)}}
+.homeicon img{width:64px;height:64px;border-radius:15px;box-shadow:0 0 0 0 rgba(61,90,254,.5);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 16px rgba(61,90,254,0)}}
+.homeicon span{font-size:12px;font-weight:600;color:#1c2150}
+@media (prefers-color-scheme:dark){.homeicon span{color:#e6e9ff}}
+.turn{display:grid;place-items:center;padding:8px}
+.turn .spin{width:38px;height:38px;border-width:3.5px;color:var(--accent)}
+.point{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:center;color:var(--new1);pointer-events:none;z-index:6;animation:hop .9s ease-in-out infinite alternate}
+.point.r{justify-content:flex-end;padding-right:24px}
+.point svg{width:44px;height:44px;filter:drop-shadow(0 4px 10px rgba(255,61,113,.35))}
+@keyframes hop{to{transform:translateY(10px)}}
+.nudge{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:11px 11px 11px 12px;margin-top:12px;animation:pop .3s ease both}
+.nudge i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--new1),var(--new2));color:#fff;display:grid;place-items:center;flex:none}
+.nudge i svg{width:20px;height:20px}
+.nudge p{flex:1;font-size:14px;font-weight:700;line-height:1.35}
+.nudge p small{display:block;font-weight:500;color:var(--sub);font-size:12px;margin-top:1px}
+.nudge .btn{padding:9px 13px;font-size:13.5px;flex:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -216,19 +275,33 @@ a{color:var(--accent)}
       <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
     </div>
     <div>
-      <h1>チャレンジ帳</h1>
-      <p class="lead">無料でできるチャレンジを、ジャンルごとにまとめました。やってみて、終わったらここから報告できます。</p>
+      <h1>無料案件集</h1>
+      <p class="lead">無料でできる案件を、ジャンルごとにまとめました。やってみて、終わったらここから報告できます。</p>
     </div>
     <div class="feat">
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h5"/></svg></i>やったもの・まだのものが、ひと目で分かる</div>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></i>新しいチャレンジには NEW がつきます</div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></i>新しい案件には NEW がつきます</div>
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></i>報告は写真をえらぶだけ。お名前や振込先は入れ直さなくてOK</div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg></i>新しい案件や「済み」は、通知でお知らせ</div>
     </div>
     <div class="stack">
       <button class="btn main big" type="button" data-go="reg">はじめての方（新規登録）</button>
       <button class="btn line big" type="button" data-go="login">ログイン</button>
     </div>
   </div>
+</div>
+
+<!-- かんたん設定（ホーム画面に置く・通知をオン） -->
+<div class="wrap" id="v-gate" hidden>
+  <div class="gate">
+    <div class="prog" id="g-prog" hidden><span id="g-p1"><i>1</i>ホーム画面に置く</span><span class="bar2"></span><span id="g-p2"><i>2</i>通知をオン</span></div>
+    <div class="art"><img src="icon-180.png" alt=""><b id="g-b" hidden></b></div>
+    <h1 id="g-t"></h1>
+    <p class="lead" id="g-d"></p>
+    <div id="g-x"></div>
+    <div class="stack" id="g-btns"></div>
+  </div>
+  <div class="point" id="g-pt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-6-6l6 6 6-6"/></svg></div>
 </div>
 
 <!-- 新規登録 -->
@@ -291,7 +364,7 @@ a{color:var(--accent)}
 <!-- ホーム -->
 <div class="wrap" id="v-home" hidden>
   <div class="bar">
-    <div class="t"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>チャレンジ帳</div>
+    <div class="t"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>無料案件集</div>
     <button class="icon-btn" type="button" id="b-menu" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
   </div>
   <section class="hero" aria-live="polite">
@@ -302,6 +375,7 @@ a{color:var(--accent)}
     <div class="next"><span id="h-next"></span><span id="h-wait"></span></div>
     <button class="newpill" type="button" id="h-new" hidden></button>
   </section>
+  <div class="nudge" id="nudge" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg></i><p id="n-t"></p><button class="btn main" type="button" id="n-b"></button></div>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="t-mada" aria-selected="true">まだ<b id="t-mada-n"></b></button>
     <button type="button" role="tab" id="t-sumi" aria-selected="false">済み・確認中<b id="t-sumi-n"></b></button>
@@ -373,8 +447,9 @@ a{color:var(--accent)}
     <div class="grab"></div>
     <div class="who"><b id="m-name"></b><span id="m-code"></span></div>
     <button class="row" type="button" id="m-bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg>お振り込み先の確認・変更</button>
+    <button class="row" type="button" id="m-nt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg>通知とホーム画面</button>
     <button class="row" type="button" id="m-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>ログアウト</button>
-    <p class="tip">ホーム画面に追加すると、アプリのように開けます（Safari の共有ボタン → 「ホーム画面に追加」）。わからないことは担当者へどうぞ。</p>
+    <p class="tip">わからないことは担当者へどうぞ。</p>
   </div>
 </div>
 
@@ -433,7 +508,7 @@ a{color:var(--accent)}
   }
 
   // ━━ 画面の切り替え ━━
-  var VIEWS = ['start', 'reg', 'login', 'reset', 'home', 'bank'];
+  var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank'];
   function show(v) {
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     window.scrollTo(0, 0);
@@ -480,9 +555,11 @@ a{color:var(--accent)}
   // ━━ 登録・ログイン ━━
   function enter(j, ever, hi) {
     keep(j.tok, j.me, ever);
+    try { localStorage.removeItem('cq_ep_at'); } catch (e) {}
     S.me = j.me; S.at = Date.now(); S.tab = 'mada'; S.g = '';
     show('home'); render(); fresh(j.me);
     if (hi) toast(hi);
+    afterEnter();
   }
   function fail(form, btn, e) {
     busy(btn, false); say(form, e.message);
@@ -545,6 +622,7 @@ a{color:var(--accent)}
     $('h-next').textContent = lv.next;
     $('h-wait').textContent = c.k ? 'うち確認中 ' + c.k : '';
     var np = $('h-new'); np.hidden = !c.nw; np.textContent = 'NEW ' + c.nw + '件 を見る';
+    badge(c.nw);
     $('t-mada-n').textContent = c.mada;
     $('t-sumi-n').textContent = c.z + c.k + c.x;
     $('t-mada').setAttribute('aria-selected', S.tab === 'mada');
@@ -570,7 +648,7 @@ a{color:var(--accent)}
     if (!mine.length) {
       var em = el('div', 'empty');
       em.appendChild(el('b', '', S.tab === 'mada' ? (c.all ? '全部やりました！' : '今はありません') : 'まだありません'));
-      em.appendChild(document.createTextNode(S.tab === 'mada' ? (c.all ? '新しいチャレンジが出たら、NEW でお知らせします。' : '新しいチャレンジが出たら、ここに出ます。') : '「まだ」からやってみて、終わったら報告してください。'));
+      em.appendChild(document.createTextNode(S.tab === 'mada' ? (c.all ? '新しい案件が出たら、NEW でお知らせします。' : '新しい案件が出たら、ここに出ます。') : '「まだ」からやってみて、終わったら報告してください。'));
       list.appendChild(em); return;
     }
     gs.forEach(function (g) {
@@ -645,10 +723,19 @@ a{color:var(--accent)}
   $('b-menu').onclick = function () { openSheet('menu'); };
   $('menu').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('menu'); });
   $('m-bank').onclick = function () { closeSheet('menu'); show('bank'); };
+  $('m-nt').onclick = function () {
+    closeSheet('menu');
+    var k = stHome() || stNt();
+    if (k === 'home' && INAPP) k = 'app';
+    if (!k) toast('スマホで開くと、通知をオンにできます');
+    else if (k === 'on') toast('通知はオンになっています');
+    else gate(k);
+  };
   $('m-out').onclick = function () {
     closeSheet('menu');
-    var t = tok(); if (t) api('logout', { tok: t }).catch(function () {});
-    forget(); S.me = null; show('start'); toast('ログアウトしました');
+    var t = tok(); if (t) api('logout', { tok: t, ep: localStorage.getItem('cq_ep') || '' }).catch(function () {});
+    try { localStorage.removeItem('cq_ep_at'); } catch (e) {}
+    forget(); S.me = null; badge(0); show('start'); toast('ログアウトしました');
   };
   function fillBank() {
     var b = S.me && S.me.bank; if (!b) return;
@@ -768,11 +855,237 @@ a{color:var(--accent)}
     })(t0);
   }
 
+  // ━━ かんたん設定（ホーム画面に置く → 通知をオン → 届いたかを確かめる）。投稿便と同じ流れ ━━
+  // iPhone は、ホーム画面に置いたアプリでしか通知が届かない。ホーム画面のアプリは Safari と置き場が別なので、登録・ログインはホーム画面のアプリでしてもらう
+  var UA = navigator.userAgent, ENV = window.MOCK_ENV || {};
+  var IPAD = /iPad/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  var IOS = ENV.ios != null ? ENV.ios : (/iPhone|iPod/.test(UA) || IPAD);
+  var ANDROID = ENV.android != null ? ENV.android : /Android/.test(UA);
+  var PHONE = IOS || ANDROID;
+  var HOME = ENV.home != null ? ENV.home : (navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+  var LINE = /Line\//.test(UA);
+  var INAPP = ENV.inapp != null ? ENV.inapp : (LINE || /FBA[NV]|Instagram|; wv\)/.test(UA) || (IOS && /CriOS|FxiOS|EdgiOS|GSA\//.test(UA)));
+  var IOS26 = ENV.ios26 != null ? ENV.ios26 : +((UA.match(/Version\/(\d+)/) || [])[1] || 0) >= 26;
+  var CAN = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  var INST = null;
+  var B = 'Safari';
+  if (!IOS) B = 'Chrome';
+  var GI = {};
+  (function () {
+    var p = {
+      dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>',
+      share: '<path d="M12 15V3.5M8 7l4-4 4 4M8 10H6.5A1.5 1.5 0 005 11.5v7A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5v-7a1.5 1.5 0 00-1.5-1.5H16"/>',
+      more: '<path d="M6 9.5l6 6 6-6"/>', add: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
+      ok: '<path d="M5 12.5l4.2 4.2L19 7"/>', bell: '<path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/>',
+      gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>',
+      sw: '<rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="3"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 018 0V11"/>',
+      up: '<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>', out: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+      app: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
+    };
+    Object.keys(p).forEach(function (k) { GI[k] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p[k] + '</svg>'; });
+  })();
+  function perm() { return ENV.perm || (('Notification' in window) ? Notification.permission : 'default'); }
+  function snoozed(k) { return Number(localStorage.getItem('cq_snz_' + k) || 0) > Date.now(); }
+  function snooze(k, days) { try { localStorage.setItem('cq_snz_' + k, String(Date.now() + days * 864e5)); } catch (e) {} }
+  function keepEp(ep) { try { localStorage.setItem('cq_ep', ep); localStorage.setItem('cq_ep_at', String(Date.now())); } catch (e) {} }
+  // ホーム画面のこと（''＝もう済み・聞かない）と、通知のこと（''＝聞かない・on＝オン）
+  function stHome() {
+    if (!PHONE || HOME) return '';
+    if (INAPP) return 'app';
+    if (IOS) return 'home';
+    return INST ? 'inst' : '';
+  }
+  function stNt() {
+    if (!PHONE && !ENV.perm) return '';
+    if (IOS && !HOME) return 'home';
+    if (!CAN && !ENV.perm) return 'old';
+    var p = perm();
+    return p === 'granted' ? 'on' : p === 'denied' ? 'no' : 'ask';
+  }
+  function steps(l) {
+    return '<ol class="steps">' + l.map(function (x) { return '<li><span class="g">' + GI[x[0]] + '</span><span>' + x[1] + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</span></li>'; }).join('') + '</ol>';
+  }
+  function homeIcon() { return '<div class="homeicon"><img src="icon-180.png" alt=""><span>無料案件集</span></div>'; }
+  var G = {
+    app: { p: 1, b: 'out', t: B + 'で開きます', d: 'LINE などアプリの中の画面では、ホーム画面に置けません。下のボタンで ' + B + ' に移ります。',
+      x: function () { return '<p class="tiny">開かないときは、画面の「…」から「' + (IOS ? 'Safari' : 'ブラウザ') + 'で開く」を選んでください</p>'; }, btns: [['main', B + 'で開く', 'out']] },
+    home: { p: 1, t: 'ホーム画面に置きます', d: 'アプリのように開けて、通知も届きます。', pt: 1,
+      x: function () {
+        return IOS26 ? steps([['dots', '画面の下の「…」をタップ'], ['share', '「共有」をタップ'], ['more', '「表示を増やす」をタップ', 'ないときは、そのまま次へ'], ['add', '「ホーム画面に追加」をタップ'], ['ok', '右上の「追加」をタップ']])
+          : steps([['share', '画面の下の共有ボタンをタップ', IPAD ? '上の右にあるときもあります' : ''], ['add', '「ホーム画面に追加」をタップ', '見えないときは、少し上へずらします'], ['ok', '右上の「追加」をタップ']]);
+      }, btns: [['main', '置いた', 'placed'], ['text', 'このまま使う', 'skipHome']] },
+    placed: { p: 1, t: 'ホーム画面から開きます', d: IOS ? 'ホーム画面に置いた「無料案件集」をタップしてください。この画面は閉じて大丈夫です。' : 'ホーム画面（またはアプリの一覧）の「無料案件集」をタップしてください。',
+      x: homeIcon, art: 0, btns: [['line', 'まだ置いていない', IOS ? 'home' : 'inst']] },
+    inst: { p: 1, t: 'ホーム画面に置きます', d: 'アプリのように開けて、通知も届きます。', x: homeIcon, art: 0, btns: [['main', 'ホーム画面に追加', 'install'], ['text', 'このまま使う', 'skipHome']] },
+    ask: { p: 2, b: 'bell', t: '通知をオンにします', d: '新しい案件が出たときや、「済み」になったときにお知らせします。',
+      x: function () {
+        return '<div class="pv"><img src="icon-180.png" alt=""><div><b>無料案件集<small>いま</small></b><p><strong>✨ 新しい無料案件が出ました</strong>アプリで見てみましょう</p></div></div>'
+          + '<div class="pv"><img src="icon-180.png" alt=""><div><b>無料案件集<small>きのう</small></b><p><strong>🎉 済みになりました</strong>おつかれさまでした！</p></div></div>';
+      }, btns: [['main', '通知をオンにする', 'ask'], ['text', 'あとで', 'skipNt']] },
+    wait: { p: 2, b: 'bell', t: '届くか確かめています', d: '数秒で「通知がオンになりました」が届きます。', x: function () { return '<div class="turn"><span class="spin"></span></div>'; }, btns: [] },
+    lost: { p: 2, b: 'bell', t: 'まだ届いていません', d: 'もう一度送ってみます。', btns: [['main', 'もう一度送る', 'ask'], ['text', 'あとで', 'skipNt']] },
+    done: { p: 3, b: 'ok', t: '準備ができました', d: '新しい案件や「済み」を、通知でお知らせします。', btns: [['main', 'はじめる', 'go']] },
+    no: { p: 2, b: 'bell', t: '通知を許可にします', d: '通知が「許可しない」になっています。次のところでオンにできます。',
+      x: function () {
+        return IOS ? steps([['gear', '「設定」アプリを開く'], ['bell', '「通知」→「無料案件集」をタップ'], ['sw', '「通知を許可」をオン']])
+          : HOME ? steps([['gear', '「設定」→「アプリ」を開く'], ['app', '「無料案件集」→「通知」をタップ'], ['sw', '通知をオン']])
+          : steps([['lock', 'アドレス欄の左のマークをタップ'], ['bell', '「通知」を「許可」にする']]);
+      }, btns: [['main', 'オンにした', 'again'], ['text', '通知なしで使う', 'skipNt']] },
+    old: { p: 2, t: '通知を使うには', d: IOS ? 'iPhone を新しくすると、通知が届くようになります。' : 'このブラウザでは通知が届きません。Chrome で開くと届きます。',
+      x: function () { return IOS ? steps([['gear', '「設定」→「一般」を開く'], ['up', '「ソフトウェアアップデート」をタップ']]) : ''; }, btns: [['main', '通知なしで使う', 'skipNt']] }
+  };
+  function gate(k, msg) {
+    var g = G[k]; if (!g) return leave();
+    S.gk = k; show('gate');
+    document.querySelector('#v-gate .art').hidden = g.art === 0;
+    var b = $('g-b'); b.hidden = !g.b; b.className = g.b || ''; b.innerHTML = g.b ? GI[g.b === 'out' ? 'out' : g.b] : '';
+    $('g-t').textContent = g.t; $('g-d').textContent = msg || g.d;
+    $('g-x').innerHTML = g.x ? g.x() : '';
+    var bs = $('g-btns'); bs.innerHTML = '';
+    g.btns.forEach(function (x) { var e = el('button', 'btn big ' + x[0], x[1]); e.type = 'button'; e.onclick = function () { DO[x[2]](); }; bs.appendChild(e); });
+    var pt = $('g-pt'); pt.hidden = !(g.pt && IOS && !IPAD); pt.className = 'point' + (IOS26 ? ' r' : '');
+    $('g-prog').hidden = !IOS;
+    var ps = [[$('g-p1'), 1], [$('g-p2'), 2]];
+    ps.forEach(function (x) {
+      var st = g.p > x[1] ? 'ok' : g.p === x[1] ? 'on' : '';
+      x[0].className = st; x[0].querySelector('i').innerHTML = st === 'ok' ? GI.ok : String(x[1]);
+    });
+    if (!S.hi) { S.hi = 1; api('hello').catch(function () {}); }
+  }
+  function leave() {
+    S.gk = ''; $('g-pt').hidden = true;
+    if (tok()) { show('home'); if (S.me) render(); else { skeleton(); refresh(); } } else show('start');
+    nudge();
+  }
+  var DO = {
+    out: function () {
+      location.href = LINE ? location.origin + location.pathname + '?openExternalBrowser=1'
+        : IOS ? 'x-safari-' + location.origin + location.pathname
+        : 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    },
+    placed: function () { gate('placed'); }, home: function () { gate('home'); }, inst: function () { gate('inst'); },
+    skipHome: function () { snooze('home', 3); leave(); },
+    install: function () {
+      if (!INST) return gate('placed');
+      INST.prompt();
+      INST.userChoice.then(function (c) { INST = null; if (c && c.outcome === 'accepted') gate('placed'); }, function () {});
+    },
+    ask: function () { ntOn(); },
+    skipNt: function () { snooze('nt', S.gk === 'old' ? 30 : S.gk === 'no' ? 7 : 3); leave(); },
+    again: function () { location.reload(); },
+    go: function () { leave(); toast('通知がオンになりました'); }
+  };
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); INST = e;
+    if (!tok() && !$('v-start').hidden && !snoozed('home')) gate('inst');
+  });
+  window.addEventListener('appinstalled', function () { INST = null; if (S.gk === 'inst') gate('placed'); });
+
+  // 通知をオンにする（ボタンを押したその場で、許可の窓を出す。iPhone はそうしないと窓が出ない）
+  function ntOn() {
+    var ask = ENV.perm ? Promise.resolve(ENV.ask || 'granted') : new Promise(function (ok) {
+      try { var r = Notification.requestPermission(ok); if (r && r.then) r.then(ok, function () { ok(perm()); }); } catch (e) { ok(perm()); }
+    });
+    ask.then(function (r) {
+      if (ENV.perm) ENV.perm = r;
+      if (r !== 'granted') return gate(r === 'denied' ? 'no' : 'ask');
+      gate('wait');
+      sub().then(function (ep) {
+        return api('tsuchi', { tok: tok(), ep: ep, test: 1 }).then(function (j) { keepEp(ep); watch(ep, j.at); });
+      }).catch(function (e) { gate('lost', e && e.message); });
+    });
+  }
+  function b64u(s) {
+    s = String(s || '').replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a;
+  }
+  function same(a, b) { if (a.length !== b.length) return false; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+  function swReady() {
+    if (!('serviceWorker' in navigator)) return Promise.reject(new Error('この端末では通知を使えません'));
+    return navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; });
+  }
+  // このスマホの通知の宛先（なければ作る。鍵が変わっていたら作り直す）
+  function sub() {
+    if (window.MOCK_API) return Promise.resolve('https://web.push.apple.com/mock-1');
+    var key = b64u((S.me || {}).vapid);
+    if (!key.length) return Promise.reject(new Error('ページを開き直してください'));
+    return swReady().then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (s) {
+        var k = s && s.options && s.options.applicationServerKey;
+        if (s && (!k || same(new Uint8Array(k), key))) return s;
+        return (s ? s.unsubscribe() : Promise.resolve()).then(function () { return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }); });
+      });
+    }).then(function (s) { return s.endpoint; });
+  }
+  // 試しが届いたか（sw.js からの合図か、裏側に届いた時刻を聞く）。15秒で「まだ」を出し、そのあとも1分半は見続ける
+  function watch(ep, at) {
+    var n = (watch.n = (watch.n || 0) + 1), t0 = Date.now();
+    (function loop() {
+      if (n !== watch.n || (S.gk !== 'wait' && S.gk !== 'lost')) return;
+      api('tsuchichk', { ep: ep }).then(function (j) { return j.seen || 0; }, function () { return 0; }).then(function (seen) {
+        if (n !== watch.n || (S.gk !== 'wait' && S.gk !== 'lost')) return;
+        if (seen >= at) return gate('done');
+        if (Date.now() - t0 > 15000 && S.gk === 'wait') gate('lost');
+        if (Date.now() - t0 < 90000) setTimeout(loop, 2000);
+      });
+    })();
+  }
+  // 許可ずみのスマホは、宛先を裏側にそろえておく（ログインし直したときと、7日に1回）
+  function ntSync() {
+    if (stNt() !== 'on' || !tok() || window.MOCK_API) return;
+    sub().then(function (ep) {
+      if (ep === localStorage.getItem('cq_ep') && Date.now() - Number(localStorage.getItem('cq_ep_at') || 0) < 7 * 864e5) return;
+      return api('tsuchi', { tok: tok(), ep: ep }).then(function () { keepEp(ep); });
+    }).catch(function () {});
+  }
+  // ログインしたあと：通知がまだなら、設定を出す（「あとで」を押した人は、しばらく出さない）
+  function afterEnter() {
+    var k = stNt();
+    if (k === 'on') ntSync();
+    else if ((k === 'ask' || k === 'no' || k === 'old') && !snoozed('nt')) return gate(k);
+    nudge();
+  }
+  // ホームの帯：通知がオンでない人に、ボタン1つで設定へ
+  function nudge() {
+    var k = stNt(), b = $('nudge');
+    if (!tok() || !k || k === 'on' || k === 'old') { b.hidden = true; return; }
+    b.hidden = false;
+    $('n-t').innerHTML = (k === 'home' ? 'ホーム画面に置くと、通知が届きます' : '通知がオフです') + '<small>新しい案件と「済み」をお知らせ</small>';
+    $('n-b').textContent = k === 'home' ? '置き方を見る' : 'オンにする';
+    $('n-b').onclick = function () { gate(k === 'home' ? (INAPP ? 'app' : 'home') : k); };
+  }
+  function badge(n) {
+    try { if (navigator.setAppBadge && perm() === 'granted') { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch (e) {}
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data || {};
+      if (d.pushed && (S.gk === 'wait' || S.gk === 'lost')) gate('done');
+      if (d.go) { view(String(d.go)); if (tok()) refresh(true); }
+    });
+  }
+  // 通知から開いたとき（?v=new＝新しい案件・?v=sumi＝済み）
+  function view(u) {
+    var v = (/[?&]v=(\w+)/.exec(u) || [])[1];
+    if (v === 'new') { S.tab = 'mada'; S.g = 'NEW'; } else if (v === 'sumi') { S.tab = 'sumi'; S.g = ''; }
+    if (v && S.me && !S.gk) { show('home'); render(); }
+  }
+
   // ━━ はじめ ━━
-  if (tok()) {
-    S.me = readMe(); show('home');
+  if ('serviceWorker' in navigator && (HOME || ANDROID) && !window.MOCK_API) navigator.serviceWorker.register('sw.js').catch(function () {});
+  var q = location.search;
+  if (/[?&](v|openExternalBrowser)=/.test(q)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  var hk = stHome();
+  if (hk && !(hk === 'home' && snoozed('home'))) {
+    gate(hk);
+    // LINE の中で開いたら、すぐ Safari（Chrome）へ（1回だけ）
+    if (LINE && !/openExternalBrowser/.test(q)) { try { if (!sessionStorage.getItem('cq_out')) { sessionStorage.setItem('cq_out', '1'); DO.out(); } } catch (e) {} }
+  } else if (tok()) {
+    S.me = readMe(); view(q); show('home');
     if (S.me) render(); else skeleton();
     refresh();
+    afterEnter();
   } else {
     show('start');
     S.hi = 1; api('hello').catch(function () {});

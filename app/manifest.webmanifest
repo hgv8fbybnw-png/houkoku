@@ -1,6 +1,7 @@
 {
-  "name": "チャレンジ帳",
-  "short_name": "チャレンジ帳",
+  "name": "無料案件集",
+  "short_name": "無料案件集",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
