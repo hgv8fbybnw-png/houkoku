@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f5f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -21,6 +21,7 @@
 <!-- 無料案件アプリ「無料案件集」（2026-12-18。12-19 名前を変え、ホーム画面に置く案内と通知を足した）。裏側は「無料案件の受付」の Apps Script（アプリ.gs）。名前・振込先はこのページに書かない（ログインした人のスマホの中にだけ残る） -->
 <style>
 :root{
+  color-scheme:light;
   --bg:#f4f5f7;--card:#fff;--ink:#14161b;--sub:#646a78;--faint:#9aa0ab;--line:#e6e8ed;--field:#f7f8fa;
   --accent:#3d5afe;--accent2:#7c4dff;--accent-ink:#fff;--accent-soft:#eef0ff;
   --ok:#0b8f50;--ok-soft:#e6f5ec;--wait:#b86e00;--wait-soft:#fff3df;--off:#7d828c;--off-soft:#eef0f3;--ng:#d0342c;
@@ -28,12 +29,7 @@
   --shadow:0 1px 2px rgba(17,24,39,.04),0 6px 20px rgba(17,24,39,.06);
   --r:18px;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0e1014;--card:#171a21;--ink:#eef0f5;--sub:#a4aab7;--faint:#6f7583;--line:#262a34;--field:#1e222a;
-  --accent:#7c8cff;--accent2:#a27bff;--accent-ink:#0e1014;--accent-soft:#1e2342;
-  --ok:#42c983;--ok-soft:#12291d;--wait:#f0a43a;--wait-soft:#2d2210;--off:#8c919c;--off-soft:#22252c;--ng:#ff6b62;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-}}
+/* 黒い背景（スマホの暗い設定）には合わせない。2026-12-19 オーナー「背景黒やめてね見づらいから」 */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;letter-spacing:.01em;min-height:100vh}
@@ -137,7 +133,6 @@ a{color:var(--accent)}
 .gt small{display:block;font-size:12.5px;color:var(--sub);font-weight:600;margin-top:1px;font-variant-numeric:tabular-nums}
 .gnew{flex:none;font-size:11px;font-weight:900;letter-spacing:.06em;color:#fff;border-radius:7px;padding:3px 7px;background:linear-gradient(110deg,var(--new1),var(--new2),var(--new1));background-size:200% 100%;animation:shine 2.4s linear infinite}
 .crown{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#b7791f;background:linear-gradient(135deg,#fff4cc,#ffe08a);border-radius:99px;padding:3px 9px}
-@media (prefers-color-scheme:dark){.crown{color:#ffd76a;background:#3a2f0f}}
 .crown svg{width:12px;height:12px}
 .chev{width:20px;height:20px;flex:none;color:var(--faint);transition:transform .25s ease}
 .grp.open .chev{transform:rotate(180deg)}
@@ -269,11 +264,9 @@ a{color:var(--accent)}
 @keyframes drop{from{opacity:0;transform:translateY(-18px) scale(.96)}}
 .pv + .pv{animation-name:drop2}@keyframes drop2{from{opacity:0;transform:translateY(-18px) scale(.9)}}
 .homeicon{display:grid;justify-items:center;gap:7px;margin:4px auto 2px;padding:18px 26px 14px;border-radius:24px;background:linear-gradient(160deg,#cfd8ff,#e8dcff);width:max-content}
-@media (prefers-color-scheme:dark){.homeicon{background:linear-gradient(160deg,#252b52,#2e2448)}}
 .homeicon img{width:64px;height:64px;border-radius:15px;box-shadow:0 0 0 0 rgba(61,90,254,.5);animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{to{box-shadow:0 0 0 16px rgba(61,90,254,0)}}
 .homeicon span{font-size:12px;font-weight:600;color:#1c2150}
-@media (prefers-color-scheme:dark){.homeicon span{color:#e6e9ff}}
 .turn{display:grid;place-items:center;padding:8px}
 .turn .spin{width:38px;height:38px;border-width:3.5px;color:var(--accent)}
 .point{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:center;color:var(--new1);pointer-events:none;z-index:6;animation:hop .9s ease-in-out infinite alternate}
@@ -288,12 +281,12 @@ a{color:var(--accent)}
 .nudge .btn{padding:9px 13px;font-size:13.5px;flex:none}
 /* 紹介者の画面（2026-12-19。色は増やさない：字は黒と灰色、ボタンだけいつもの色） */
 .rtag{font-size:11.5px;font-weight:700;color:var(--sub);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:7px;padding:1px 8px}
-.rhero{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
-.rhero small{display:block;font-size:13px;color:var(--sub)}
-.rhero .big{display:block;font-size:32px;font-weight:800;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
-.rhero .two{display:flex;gap:8px;margin-top:14px}
-.rhero .two div{flex:1;background:var(--field);border-radius:12px;padding:8px 12px}
-.rhero .two b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.hero .rlab{position:relative;z-index:1;font-size:13px;opacity:.92;margin-top:12px}
+.hero .rlab + .num{margin-top:2px}
+.rtwo{position:relative;z-index:1;display:flex;gap:8px;margin-top:14px}
+.rtwo div{flex:1;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px}
+.rtwo small{display:block;font-size:12px;opacity:.92}
+.rtwo b{font-size:17px;font-variant-numeric:tabular-nums}
 .rc{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 16px;animation:pop .22s ease both}
 .rc + .rc{margin-top:10px}
 .rch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -311,6 +304,10 @@ a{color:var(--accent)}
 .pm div{flex:1;background:var(--field);border-radius:12px;padding:8px 12px}
 .pm small{display:block;font-size:11.5px;color:var(--sub);line-height:1.4}
 .pm b{font-size:17px;font-variant-numeric:tabular-nums}
+.gb .it .pm div{background:var(--card)}
+/* 紹介リンク */
+.ivl{margin-top:14px;background:var(--field);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;word-break:break-all;user-select:all;-webkit-user-select:all}
+.ivd{font-size:14px;color:var(--sub);margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -335,7 +332,6 @@ a{color:var(--accent)}
     <div class="stack">
       <button class="btn main big" type="button" data-go="reg">はじめての方（新規登録）</button>
       <button class="btn line big" type="button" data-go="login">ログイン</button>
-      <div class="links" id="st-ref" hidden><button type="button" id="st-ref-b">紹介者の画面へ</button></div>
     </div>
   </div>
 </div>
@@ -456,16 +452,16 @@ a{color:var(--accent)}
     <div class="t"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>無料案件集<span class="rtag">紹介者</span></div>
     <button class="icon-btn" type="button" id="rb-menu" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
   </div>
-  <section class="rhero" aria-live="polite">
-    <small id="rh-who">&nbsp;</small>
-    <small id="rh-t" style="margin-top:12px">次のお振込</small>
-    <b class="big" id="rh-n">&nbsp;</b>
-    <div class="two"><div><small>確定待ち</small><b id="rh-w"></b></div><div><small>これまでのお振込</small><b id="rh-p"></b></div></div>
+  <section class="hero" aria-live="polite">
+    <p class="who" id="rh-who">&nbsp;</p>
+    <p class="rlab" id="rh-t">次のお振込</p>
+    <div class="num"><b id="rh-n">&nbsp;</b></div>
+    <div class="rtwo"><div><small>確定待ち</small><b id="rh-w"></b></div><div><small>これまでのお振込</small><b id="rh-p"></b></div></div>
   </section>
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" data-rt="uri" aria-selected="true">売上</button>
+    <button type="button" role="tab" data-rt="anken" aria-selected="true">案件</button>
+    <button type="button" role="tab" data-rt="uri" aria-selected="false">売上</button>
     <button type="button" role="tab" data-rt="user" aria-selected="false">ユーザー<b id="rt-user-n"></b></button>
-    <button type="button" role="tab" data-rt="anken" aria-selected="false">案件</button>
   </div>
   <div id="rlist"></div>
   <div class="upd" id="rupd" hidden><span class="spin"></span>新しくしています</div>
@@ -556,7 +552,6 @@ a{color:var(--accent)}
     <div class="who"><b id="m-name"></b><span id="m-code"></span></div>
     <button class="row" type="button" id="m-bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg>お振り込み先の確認・変更</button>
     <button class="row" type="button" id="m-nt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg>通知とホーム画面</button>
-    <button class="row" type="button" id="m-ref" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M6 15l4-4 3 3 5.5-6"/></svg>紹介者の画面へ</button>
     <button class="row" type="button" id="m-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>ログアウト</button>
     <p class="tip">わからないことは担当者へどうぞ。</p>
   </div>
@@ -568,9 +563,23 @@ a{color:var(--accent)}
   <div class="in">
     <div class="grab"></div>
     <div class="who"><b id="rm-name"></b><span id="rm-code"></span></div>
+    <button class="row" type="button" id="rm-inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1.2-1.2"/></svg>紹介リンクを発行</button>
     <button class="row" type="button" id="rm-cust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h5"/></svg>お客さんの画面へ</button>
     <button class="row" type="button" id="rm-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>ログアウト</button>
-    <p class="tip">この画面は、紹介者さんだけが見られます。わからないことは担当者へどうぞ。</p>
+    <p class="tip">この画面は、紹介者さんだけが見られます。お客さんの画面から戻るときは、専用リンクを開き直してください。</p>
+  </div>
+</div>
+
+<!-- 紹介リンク（紹介コードが入った登録画面が開くリンク） -->
+<div class="sheet" id="rinv" hidden role="dialog" aria-modal="true" aria-labelledby="iv-t">
+  <div class="bg" data-close></div>
+  <div class="in">
+    <div class="grab"></div>
+    <p class="g" id="iv-c"></p>
+    <h2 id="iv-t">紹介リンク</h2>
+    <p class="ivd">紹介したい人に送ってください。開くと、紹介コードが入った登録画面になります。</p>
+    <div class="ivl" id="iv-l"></div>
+    <div class="acts"><button class="btn line" type="button" id="iv-copy">コピー</button><button class="btn main" type="button" id="iv-share">送る</button></div>
   </div>
 </div>
 
@@ -652,7 +661,7 @@ a{color:var(--accent)}
   var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank', 'rin', 'ref'];
   function show(v) {
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
-    if (v === 'start') $('st-ref').hidden = !lget(RS);
+    if (v === 'reg' && !$('r-code').value && lget(INV)) $('r-code').value = lget(INV);
     window.scrollTo(0, 0);
     if ((v === 'reg' || v === 'login') && !S.hi) { S.hi = 1; api('hello').catch(function () {}); }
     if (v === 'bank') fillBank();
@@ -713,7 +722,7 @@ a{color:var(--accent)}
     var miss = !d.name ? 'お名前を入れてください' : !d.code ? '紹介コードを入れてください' : d.pw.length < 8 ? 'パスワードは8文字以上にしてください' : bankMiss(b);
     if (miss) return say(f, miss);
     say(f, ''); busy(btn, true, '登録しています…');
-    api('touroku', Object.assign(d, b)).then(function (j) { enter(j, $('r-keep').checked, '登録しました。ようこそ！'); f.reset(); busy(btn, false); }, function (e) { fail(f, btn, e); });
+    api('touroku', Object.assign(d, b)).then(function (j) { lset(INV, ''); enter(j, $('r-keep').checked, '登録しました。ようこそ！'); f.reset(); busy(btn, false); }, function (e) { fail(f, btn, e); });
   });
   $('f-login').addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -823,8 +832,8 @@ a{color:var(--accent)}
   }
   // 開いたジャンルが上に来るように（上のジャンルが閉じて動いたときなど）
   function toOpen() {
-    var o = document.querySelector('.grp.open'); if (!o) return;
-    var top = o.getBoundingClientRect().top, tb = $('t-mada').parentNode.getBoundingClientRect().bottom;
+    var rv = !$('v-ref').hidden, o = (rv ? $('rlist') : $('list')).querySelector('.grp.open'); if (!o) return;
+    var top = o.getBoundingClientRect().top, tb = (rv ? document.querySelector('#v-ref .tabs') : $('t-mada').parentNode).getBoundingClientRect().bottom;
     if (top < tb + 4 || top > window.innerHeight * 0.4) o.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   // NEW のある、いちばん上のジャンルを開く
@@ -891,7 +900,7 @@ a{color:var(--accent)}
   // ━━ メニュー・振込先 ━━
   function openSheet(id) { $(id).hidden = false; document.body.style.overflow = 'hidden'; }
   function closeSheet(id) { $(id).hidden = true; document.body.style.overflow = ''; }
-  $('b-menu').onclick = function () { $('m-ref').hidden = !lget(RS); openSheet('menu'); };
+  $('b-menu').onclick = function () { openSheet('menu'); };
   $('menu').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('menu'); });
   // ポケカで伝える紹介コード。紹介コードが 1919〜2525 の人には 1111 を出す（2026-12-19 オーナー）
   function pkCode(c) {
@@ -1129,6 +1138,7 @@ a{color:var(--accent)}
     var b = $('g-b'); b.hidden = !g.b; b.className = g.b || ''; b.innerHTML = g.b ? GI[g.b === 'out' ? 'out' : g.b] : '';
     $('g-t').textContent = g.t; $('g-d').textContent = msg || g.d;
     $('g-x').innerHTML = g.x ? g.x() : '';
+    if (g.p === 1 && !tok() && lget(INV)) { var ic = el('p', 'tiny'); ic.textContent = '登録のときの紹介コード：' + lget(INV); ic.style.marginTop = '10px'; $('g-x').appendChild(ic); }
     var bs = $('g-btns'); bs.innerHTML = '';
     g.btns.forEach(function (x) { var e = el('button', 'btn big ' + x[0], x[1]); e.type = 'button'; e.onclick = function () { DO[x[2]](); }; bs.appendChild(e); });
     var pt = $('g-pt'); pt.hidden = !(g.pt && IOS && !IPAD); pt.className = 'point' + (IOS26 ? ' r' : '');
@@ -1147,9 +1157,10 @@ a{color:var(--accent)}
   }
   var DO = {
     out: function () {
-      location.href = LINE ? location.origin + location.pathname + '?openExternalBrowser=1'
-        : IOS ? 'x-safari-' + location.origin + location.pathname
-        : 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+      var c = !tok() && lget(INV) ? 'c=' + encodeURIComponent(lget(INV)) : '';
+      location.href = LINE ? location.origin + location.pathname + '?openExternalBrowser=1' + (c ? '&' + c : '')
+        : IOS ? 'x-safari-' + location.origin + location.pathname + (c ? '?' + c : '')
+        : 'intent://' + location.host + location.pathname + (c ? '?' + c : '') + '#Intent;scheme=https;package=com.android.chrome;end';
     },
     placed: function () { gate('placed'); }, home: function () { gate('home'); }, inst: function () { gate('inst'); },
     skipHome: function () { snooze('home', 3); leave(); },
@@ -1262,9 +1273,11 @@ a{color:var(--accent)}
 
   // ━━ 紹介者の画面（2026-12-19 オーナー「この中身で作って」。額は「顧客には金額出さないで／紹介者さんには出す」） ━━
   // 案件管理シートで作った専用リンク（?s=ひみつ）で開く。最初の1回にパスワードを決める。ひみつ（cq_rs）とログインの印（cq_rt）はこのスマホに残す
-  // お客さんの画面とは、メニューで行き来する（cq_rmode＝最後に紹介者の画面を見ていた印。次に開いたときも紹介者の画面から）。ホーム画面に置く案内は出さない
-  var RS = 'cq_rs', RT = 'cq_rt', RM = 'cq_rme', RMODE = 'cq_rmode';
-  var R = { d: null, tab: 'uri', shin: false, loading: false, at: 0 };
+  // 紹介者の画面からお客さんの画面へは、メニューで行ける（cq_rmode＝最後に紹介者の画面を見ていた印。次に開いたときも紹介者の画面から）。
+  // お客さんの画面には紹介者の画面への入口を出さない（2026-12-19 オーナー）。戻るときは専用リンクを開き直す。ホーム画面に置く案内は出さない
+  // 2026-12-19 オーナー「アプリと同じ画面にして」「案件が1番左で最初に出てくるように」「ユーザーが1番右」
+  var RS = 'cq_rs', RT = 'cq_rt', RM = 'cq_rme', RMODE = 'cq_rmode', INV = 'cq_inv';
+  var R = { d: null, tab: 'anken', g: '', shin: false, loading: false, at: 0 }; // g＝案件で開いているジャンル
   function lget(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lset(k, x) { try { if (x) localStorage.setItem(k, x); else localStorage.removeItem(k); } catch (e) {} }
   function yen(n) { return n === '' || n === '—' || n == null || isNaN(Number(n)) ? '—' : '¥' + Number(n).toLocaleString('ja-JP'); }
@@ -1316,22 +1329,45 @@ a{color:var(--accent)}
     say(f, ''); busy(btn, true, R.shin ? '決めています…' : '入っています…');
     api('rin', { s: lget(RS), pw: pw }).then(function (j) {
       busy(btn, false); $('ri-pw').value = ''; lset(RT, j.rt); rKeep(j.ref);
-      R.d = j.ref; R.tab = 'uri'; R.at = Date.now(); show('ref'); rRender(); rFresh(j.ref);
+      R.d = j.ref; R.tab = 'anken'; R.g = ''; R.at = Date.now(); show('ref'); rRender(); rFresh(j.ref);
       if (R.shin) toast('パスワードを決めました');
     }, function (e) { busy(btn, false); if (e.dame) return rDead(e); say(f, e.message); });
   });
   $('ri-c').onclick = custStart;
-  $('st-ref-b').onclick = refStart;
-  $('m-ref').onclick = refStart;
   $('rb-menu').onclick = function () { openSheet('rmenu'); };
   $('rmenu').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('rmenu'); });
   $('rm-cust').onclick = custStart;
+  // 紹介リンク：開くと紹介コードが入った登録画面になる（?c=紹介コード。LINE で開いても Safari・Chrome で開く）
+  function invUrl(c) { return location.origin + location.pathname + '?openExternalBrowser=1&c=' + encodeURIComponent(c); }
+  function rCode() { return R.d ? String(R.d.code || '').split('・')[0] : ''; }
+  $('rm-inv').onclick = function () {
+    var c = rCode(); if (!c) return;
+    closeSheet('rmenu');
+    $('iv-c').textContent = '紹介コード ' + c; $('iv-l').textContent = invUrl(c);
+    $('iv-share').hidden = !navigator.share;
+    $('iv-copy').className = 'btn ' + (navigator.share ? 'line' : 'main');
+    openSheet('rinv');
+  };
+  $('rinv').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('rinv'); });
+  $('iv-copy').onclick = function () {
+    var t = $('iv-l').textContent, ok = function () { toast('コピーしました'); };
+    var old = function () {
+      var r = document.createRange(); r.selectNodeContents($('iv-l'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { if (document.execCommand('copy')) ok(); else toast('リンクを長押ししてコピーしてください'); } catch (e) { toast('リンクを長押ししてコピーしてください'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old();
+  };
+  $('iv-share').onclick = function () {
+    var c = rCode();
+    navigator.share({ title: '無料案件集', text: '無料案件集の登録はこちらから（紹介コード ' + c + '）', url: invUrl(c) }).catch(function () {});
+  };
   $('rm-out').onclick = function () {
     closeSheet('rmenu');
     var t = lget(RT); if (t) api('rout', { rt: t }).catch(function () {});
     lset(RT, ''); lset(RM, ''); R.d = null; rGate(); toast('ログアウトしました');
   };
-  document.querySelectorAll('[data-rt]').forEach(function (b) { b.onclick = function () { R.tab = b.getAttribute('data-rt'); rRender(); }; });
+  document.querySelectorAll('[data-rt]').forEach(function (b) { b.onclick = function () { R.tab = b.getAttribute('data-rt'); R.g = ''; rRender(); }; });
 
   function rRefresh(quiet) {
     var t = lget(RT); if (!t || R.loading) return;
@@ -1417,34 +1453,66 @@ a{color:var(--accent)}
       });
     });
   }
-  // 案件：ジャンルごと。証券・ポケカは「自分でやると」「紹介すると」、ほかは「紹介すると（お客さんへのお礼をふくむ）」
+  // 案件：お客さんの画面と同じく、ジャンルを押すと開く形（開くのは1つだけ）。
+  // 証券・ポケカは「自分でやると」（顧客報酬額＋紹介料。2026-12-19 オーナー「実施金額が500なら紹介金額1500の合算で2000でしょ」）と「紹介すると」（紹介料）。
+  // ほかは「紹介すると（お客さんへのお礼をふくむ）」
   function rAnken(d, L) {
-    var its = d.items || [], gs = (d.jun || []).slice(), code = String(d.code || '').split('・')[0];
+    var its = d.items || [], gs = (d.jun || []).slice(), code = rCode();
     its.forEach(function (it) { if (gs.indexOf(it.g) < 0) gs.push(it.g); });
+    gs = gs.filter(function (g) { return its.some(function (it) { return it.g === g; }); });
     if (!its.length) return L.appendChild(rEmpty('今はありません', '新しい案件が出たら、ここに出ます。'));
-    L.appendChild(el('p', 'note', '自分でやったときの報告は、「お客さんの画面」からできます。'));
+    if (R.g && gs.indexOf(R.g) < 0) R.g = '';
+    var box = el('div', 'grps');
     gs.forEach(function (g) {
-      var l = its.filter(function (it) { return it.g === g; });
-      if (!l.length) return;
-      L.appendChild(el('p', 'rg', g));
-      l.forEach(function (it) {
-        var c = el('div', 'rc'), pm = el('div', 'pm'), acts = el('div', 'acts');
-        var box = function (t, x) { var b = el('div'); b.appendChild(el('small', '', t)); b.appendChild(el('b', '', yen(x))); pm.appendChild(b); };
-        c.appendChild(el('b', '', it.n));
-        if (it.jibun !== undefined) { box('自分でやると', it.jibun); if (it.shokai !== '' && it.shokai != null) box('紹介すると', it.shokai); }
-        else if (it.fukumu !== undefined) box('紹介すると（お客さんへのお礼をふくむ）', it.fukumu);
-        if (pm.childNodes.length) c.appendChild(pm);
-        if (LINK_OK.test(it.link || '') && it.g === 'ポケカ') {
-          var pk = el('button', 'btn line', 'やってみる'); pk.type = 'button'; pk.insertAdjacentHTML('beforeend', IC.go);
-          pk.onclick = function () { openPk(it.link, code); }; acts.appendChild(pk);
-        } else if (LINK_OK.test(it.link || '')) {
-          var go = el('a', 'btn line'); go.href = it.link; go.target = '_blank'; go.rel = 'noopener noreferrer';
-          go.textContent = 'やってみる'; go.insertAdjacentHTML('beforeend', IC.go); acts.appendChild(go);
+      var l = its.filter(function (it) { return it.g === g; }), open = R.g === g, gi = GE[g] || GE._;
+      var sec = el('section', 'grp' + (open ? ' open' : ''));
+      sec.style.setProperty('--gc', gi[0]); sec.style.setProperty('--gs', gi[0] + '1f');
+      var h = el('button', 'gh'); h.type = 'button'; h.setAttribute('aria-expanded', open);
+      h.innerHTML = '<span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + gi[1] + '</svg></span>';
+      var t = el('span', 'gt'); t.appendChild(el('b', '', g)); t.appendChild(el('small', '', l.length + '件'));
+      h.appendChild(t); h.insertAdjacentHTML('beforeend', IC.chev);
+      h.onclick = function () { R.g = open ? '' : g; rRender(); if (!open) toOpen(); };
+      sec.appendChild(h);
+      if (open) {
+        var b = el('div', 'gb');
+        if (CHUI[g]) {
+          var ch = el('div', 'chui'), hh = el('h4'); hh.innerHTML = IC.info; hh.appendChild(document.createTextNode('注意事項'));
+          var ol = el('ol'); CHUI[g].forEach(function (x) { ol.appendChild(el('li', '', x)); });
+          ch.appendChild(hh); ch.appendChild(ol); b.appendChild(ch);
         }
-        if (acts.childNodes.length) c.appendChild(acts);
-        L.appendChild(c);
-      });
+        if (KEEP[g]) {
+          var kp = el('div', 'keepnote'), ki = el('i'); ki.innerHTML = IC.cam;
+          var kt = el('div'); kt.appendChild(el('b', '', KEEP[g][0])); kt.appendChild(document.createTextNode(KEEP[g][1]));
+          kp.appendChild(ki); kp.appendChild(kt); b.appendChild(kp);
+        }
+        l.forEach(function (it) { b.appendChild(rCard(it, code)); });
+        sec.appendChild(b);
+      }
+      box.appendChild(sec);
     });
+    L.appendChild(box);
+    L.appendChild(el('p', 'note', '自分でやったときの報告は、右上のメニューの「お客さんの画面へ」からできます。'));
+  }
+  function num0(x) { return x === '' || x == null || isNaN(Number(x)) ? null : Number(x); }
+  function rCard(it, code) {
+    var a = el('article', 'it no-new'), pm = el('div', 'pm'), acts = el('div', 'acts');
+    var box = function (t, x) { var b = el('div'); b.appendChild(el('small', '', t)); b.appendChild(el('b', '', yen(x))); pm.appendChild(b); };
+    a.appendChild(el('h3', '', it.n));
+    if (it.jibun !== undefined) {
+      var ji = num0(it.jibun) || 0, sh = num0(it.shokai);
+      box('自分でやると', ji + (sh || 0));
+      if (sh !== null) box('紹介すると', sh);
+    } else if (it.fukumu !== undefined) box('紹介すると（お客さんへのお礼をふくむ）', it.fukumu);
+    if (pm.childNodes.length) a.appendChild(pm);
+    if (LINK_OK.test(it.link || '') && it.g === 'ポケカ') {
+      var pk = el('button', 'btn line', 'やってみる'); pk.type = 'button'; pk.insertAdjacentHTML('beforeend', IC.go);
+      pk.onclick = function () { openPk(it.link, code); }; acts.appendChild(pk);
+    } else if (LINK_OK.test(it.link || '')) {
+      var go = el('a', 'btn line'); go.href = it.link; go.target = '_blank'; go.rel = 'noopener noreferrer';
+      go.textContent = 'やってみる'; go.insertAdjacentHTML('beforeend', IC.go); acts.appendChild(go);
+    }
+    if (acts.childNodes.length) a.appendChild(acts);
+    return a;
   }
 
   // ━━ はじめ ━━
@@ -1453,7 +1521,10 @@ a{color:var(--accent)}
   // 専用リンクで開いたら、ひみつを残して住所から消す（別のリンクなら、前のログインは使わない）
   if (sm && sm[1] !== lget(RS)) { lset(RT, ''); lset(RM, ''); }
   if (sm) lset(RS, sm[1]);
-  if (/[?&](v|openExternalBrowser|s)=/.test(q)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  var cm = /[?&]c=([^&#]{1,40})/.exec(q), cv = '';
+  try { cv = cm ? decodeURIComponent(cm[1]).normalize('NFKC').replace(/\s/g, '').toUpperCase() : ''; } catch (e) { cv = ''; }
+  if (/^[0-9A-Z]{1,20}$/.test(cv) && !tok()) lset(INV, cv);
+  if (/[?&](v|openExternalBrowser|s|c)=/.test(q)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   var hk = stHome();
   if (sm || (lget(RS) && lget(RMODE))) {
     refStart();
