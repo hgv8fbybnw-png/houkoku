@@ -744,6 +744,7 @@ a{color:var(--accent)}
     show('home'); render(); fresh(j.me);
     if (hi) toast(hi);
     afterEnter();
+    openPend();
   }
   function fail(form, btn, e) {
     busy(btn, false); say(form, e.message);
@@ -917,7 +918,7 @@ a{color:var(--accent)}
     var t = tok(); if (!t || S.loading) return;
     S.loading = true; $('upd').hidden = !S.me || quiet;
     api('me', { tok: t }).then(function (j) {
-      S.loading = false; $('upd').hidden = true; S.me = j.me; S.at = Date.now(); keepMe(j.me); render(); fresh(j.me);
+      S.loading = false; $('upd').hidden = true; S.me = j.me; S.at = Date.now(); keepMe(j.me); render(); fresh(j.me); openPend();
     }, function (e) {
       S.loading = false; $('upd').hidden = true;
       if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
@@ -1216,7 +1217,7 @@ a{color:var(--accent)}
     S.gk = ''; $('g-pt').hidden = true;
     if (S.rf) { if (lget(RT)) { show('ref'); if (R.d) rRender(); else { rSkeleton(); rRefresh(); } } else rGate(); return; }
     if (tok()) { show('home'); if (S.me) render(); else { skeleton(); refresh(); } } else show('start');
-    nudge();
+    nudge(); openPend();
   }
   var DO = {
     out: function () {
@@ -1664,7 +1665,7 @@ a{color:var(--accent)}
       box.appendChild(sec);
     });
     L.appendChild(box);
-    L.appendChild(el('p', 'note', '自分でやったときの報告は、右上のメニューの「お客さんの画面へ」からできます。'));
+    L.appendChild(el('p', 'note', '「終わった！報告」は、お客さんの画面で送ります。はじめての方は、自分の紹介コードでお客さんとして登録してください。'));
   }
   function num0(x) { return x === '' || x == null || isNaN(Number(x)) ? null : Number(x); }
   function rCard(it, code) {
@@ -1689,8 +1690,28 @@ a{color:var(--accent)}
       var go = el('a', 'btn line'); go.href = it.link; go.target = '_blank'; go.rel = 'noopener noreferrer';
       go.textContent = 'やってみる'; go.insertAdjacentHTML('beforeend', IC.go); acts.appendChild(go);
     }
-    if (acts.childNodes.length) a.appendChild(acts);
+    // 自分でやったときの報告（2026-12-19 オーナー「紹介者の方も報告のボタン出てくるよね？」→「この形で出して」）：お客さんの画面のその案件の報告へ切りかえる
+    var hb = el('button', 'btn main', '終わった！報告'); hb.type = 'button';
+    hb.onclick = function () { rHou(it); }; acts.appendChild(hb);
+    a.appendChild(acts);
     return a;
+  }
+  // 報告はお客さんの画面で送る（額の数え方は今までと同じ。紹介者はお客さんの分と紹介者の分を受け取る）。
+  // お客さんとしてログインしていれば、その案件の報告を開く。まだなら、自分の紹介コードが入った登録・ログインへ。入ったら続けて開く
+  function rHou(it) {
+    S.pend = it.l;
+    if (!tok()) { var c = rCode(); if (/^[0-9A-Z]{1,20}$/.test(c)) lset(INV, c); }
+    custStart();
+    if (tok()) { if (S.me) openPend(); }
+    else toast('お客さんとして登録（またはログイン）すると、続けて報告できます');
+  }
+  function openPend() {
+    var l = S.pend; if (!l || !S.me || S.gk || !tok()) return;
+    S.pend = '';
+    var x = (S.me.items || []).filter(function (y) { return y.l === l; })[0];
+    if (!x) return toast('この案件は、お客さんの画面に出ていません');
+    if (x.st) { S.tab = 'sumi'; S.g = ''; render(); return toast('この案件は、もう報告してあります'); }
+    S.tab = 'mada'; S.g = x.g; render(); openHou(x);
   }
 
   // ━━ はじめ ━━
