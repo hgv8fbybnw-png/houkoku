@@ -149,6 +149,24 @@ a{color:var(--accent)}
 .keepnote i{width:32px;height:32px;border-radius:10px;background:var(--wait);color:#fff;display:grid;place-items:center;flex:none;font-style:normal}
 .keepnote i svg{width:18px;height:18px}
 .keepnote b{display:block;color:var(--wait);font-size:13.5px;margin-bottom:2px}
+/* やり方マニュアル（証券・資料請求のジャンルを開いた所のボタンと、アプリの中で開く窓。2026-12-19 オーナー「この形で作って」） */
+.manbtn{display:flex;align-items:center;gap:11px;width:100%;border:2px solid var(--accent);border-radius:16px;background:var(--card);padding:11px 12px 11px 13px;text-align:left;cursor:pointer;animation:pop .22s ease both}
+.manbtn:active{transform:scale(.98)}
+.manbtn i{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none;font-style:normal}
+.manbtn i svg{width:19px;height:19px}
+.manbtn span{flex:1;min-width:0}
+.manbtn b{display:block;font-size:15px;color:var(--ink)}
+.manbtn small{display:block;font-size:12.5px;line-height:1.45;color:var(--sub)}
+.manbtn>svg{width:18px;height:18px;color:var(--faint);flex:none}
+.sheet.man .in{height:92vh;height:92dvh;display:flex;flex-direction:column;padding:10px 0 env(safe-area-inset-bottom);overflow:hidden}
+.manh{display:flex;align-items:center;gap:8px;padding:0 8px 8px 18px;border-bottom:1px solid var(--line)}
+.manh b{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.manbk{display:flex;align-items:center;gap:2px;border:0;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:6px 10px 6px 6px;font-size:13.5px;font-weight:700;cursor:pointer;flex:none}
+.manbk svg{width:16px;height:16px}
+.manw{position:relative;flex:1;min-height:0}
+.manw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;color-scheme:light}
+.manw iframe.wait{visibility:hidden}
+.manw .spin{position:absolute;left:50%;top:38%;margin-left:-14px;width:28px;height:28px;color:var(--accent)}
 .list{display:grid;gap:10px}
 .it{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;position:relative;animation:pop .22s ease both}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -574,6 +592,15 @@ a{color:var(--accent)}
   </div>
 </div>
 
+<!-- やり方マニュアル：このアプリと同じ住所の GitHub のマニュアルを、アプリの中で開く。会社のページへ直接行く申し込みボタンは隠して「やってみる」へ案内する（2026-12-19 オーナー「この形で作って」） -->
+<div class="sheet man" id="man" hidden role="dialog" aria-modal="true" aria-labelledby="man-t">
+  <div class="bg" data-close></div>
+  <div class="in">
+    <div class="manh"><button class="manbk" type="button" id="man-bk" hidden aria-label="マニュアルの一覧へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>一覧</button><b id="man-t">やり方マニュアル</b><button class="icon-btn" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="manw"><div class="spin" id="man-sp"></div><iframe id="man-f" class="wait" title="やり方マニュアル"></iframe></div>
+  </div>
+</div>
+
 <!-- メニュー -->
 <div class="sheet menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="メニュー">
   <div class="bg" data-close></div>
@@ -638,6 +665,8 @@ a{color:var(--accent)}
     k: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>',
     go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5 7.8 4.5 4 4.5v13c3.8 0 6.3.5 8 2 1.7-1.5 4.2-2 8-2v-13c-3.8 0-6.3.5-8 2z"/><path d="M12 6.5v13"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
     crown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>',
@@ -658,6 +687,9 @@ a{color:var(--accent)}
   var INSTA = ['リンクを開くと、インスタグラムのアカウントに飛びます', 'そのインスタアカウントをフォローしてください', '実施する案件のハイライトから、リンクを押して進めてください'];
   var CHUI = { '証券': INSTA, '資料請求': INSTA, 'オンライン面談': INSTA, 'オフライン面談': INSTA, 'オンラインセミナー': INSTA };
   var KEEP = { '資料請求': ['届いた資料は捨てないでください', '実施完了の証拠として、届いた資料の写真を送っていただきます。すぐに捨てずに、写真を撮っていただけたら幸いです。'] };
+  // ジャンルごとのやり方マニュアル（注意事項の下にボタン。このアプリと同じ住所 hgv8fbybnw-png.github.io の GitHub のページ。2026-12-19 オーナー「この形で作って」）
+  var MANUAL = { '証券': ['証券口座マニュアル集', '/shoken-manual/'], '資料請求': ['資料請求マニュアル集', '/shiryo-manual/'] };
+  var MAN_NOTE = '申し込みは、アプリに戻って「やってみる」（インスタのハイライト）から進めてください';
   // やってみるのリンク（インスタと LINE だけ）
   var LINK_OK = /^https:\/\/((www\.)?instagram\.com|line\.me|lin\.ee)\//;
   var S = { me: null, tab: 'mada', g: '', cur: null, rid: '', at: 0, loading: false }; // g＝開いているジャンル
@@ -852,6 +884,7 @@ a{color:var(--accent)}
           var ol = el('ol'); CHUI[g].forEach(function (x) { ol.appendChild(el('li', '', x)); });
           ch.appendChild(hh); ch.appendChild(ol); b.appendChild(ch);
         }
+        if (S.tab === 'mada' && MANUAL[g]) b.appendChild(manBtn(g));
         if (S.tab === 'mada' && KEEP[g]) {
           var kp = el('div', 'keepnote'), ki = el('i'); ki.innerHTML = IC.cam;
           var kt = el('div'); kt.appendChild(el('b', '', KEEP[g][0])); kt.appendChild(document.createTextNode(KEEP[g][1]));
@@ -949,6 +982,58 @@ a{color:var(--accent)}
   }
   $('pk-ok').onclick = function () { $('pk-1').hidden = true; $('pk-2').hidden = false; };
   $('pk').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('pk'); });
+
+  // ━━ やり方マニュアル（アプリの中で開く） ━━
+  function manBtn(g) {
+    var b = el('button', 'manbtn'); b.type = 'button';
+    b.innerHTML = '<i>' + IC.book + '</i>';
+    var t = el('span'); t.appendChild(el('b', '', 'やり方マニュアル')); t.appendChild(el('small', '', '画面写真つきの申し込み手順'));
+    b.appendChild(t); b.insertAdjacentHTML('beforeend', IC.right);
+    b.onclick = function () { openMan(g); };
+    return b;
+  }
+  var manT = 0, manHome = '';
+  function openMan(g) {
+    var m = MANUAL[g]; if (!m) return;
+    $('man-t').textContent = m[0]; manHome = m[1]; $('man-bk').hidden = true;
+    $('man-f').className = 'wait'; $('man-sp').hidden = false;
+    $('man-f').src = m[1];
+    openSheet('man');
+    clearInterval(manT); manT = setInterval(manTick, 60);
+  }
+  function closeMan() {
+    clearInterval(manT); manT = 0; closeSheet('man');
+    $('man-f').className = 'wait'; $('man-f').src = 'about:blank';
+  }
+  // 中のページが変わるたびに：読み終わるまで隠し、会社のページへ直接行く申し込みボタン（外の住所へのリンク）を「やってみる」への案内に置きかえてから見せる
+  function manTick() {
+    var f = $('man-f'), d;
+    if ($('man').hidden) { clearInterval(manT); manT = 0; return; }
+    try { d = f.contentDocument; } catch (e) { d = null; }
+    if (!d) { closeMan(); toast('マニュアルを開けませんでした'); return; }
+    if (d.__cq || d.URL === 'about:blank') return;
+    if (d.readyState === 'loading' || !d.body) { f.className = 'wait'; $('man-sp').hidden = false; return; }
+    d.__cq = 1;
+    try {
+      d.documentElement.setAttribute('data-theme', 'light'); // アプリと同じく明るい色だけで見せる
+      [].slice.call(d.querySelectorAll('a[href]')).forEach(function (a) {
+        if (a.host === location.host && /^https?:$/.test(a.protocol)) return;
+        var n = d.createElement('div'); n.textContent = MAN_NOTE;
+        n.setAttribute('style', 'margin-top:18px;padding:12px 14px;border-radius:12px;background:#fff3df;color:#8a5200;font-weight:700;font-size:15px;line-height:1.55;text-align:left');
+        a.parentNode.replaceChild(n, a);
+      });
+      // あとから出たリンクも、外へは出さない
+      d.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+        if (a && !(a.host === location.host && /^https?:$/.test(a.protocol))) { ev.preventDefault(); ev.stopPropagation(); toast(MAN_NOTE); }
+      }, true);
+    } catch (e) { closeMan(); toast('マニュアルを開けませんでした'); return; }
+    f.className = ''; $('man-sp').hidden = true;
+    // 会社のページで、ページの中に戻るリンクがないとき（資料請求）だけ「一覧」を出す
+    $('man-bk').hidden = /\/(index\.html)?$/.test(d.location.pathname) || !!d.querySelector('a[href="index.html"]');
+  }
+  $('man').addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-close]')) closeMan(); });
+  $('man-bk').onclick = function () { if (manHome) $('man-f').src = manHome; };
   $('m-bank').onclick = function () { closeSheet('menu'); show('bank'); };
   $('m-nt').onclick = function () { closeSheet('menu'); ntMenu(); };
   function ntMenu() {
@@ -1654,6 +1739,7 @@ a{color:var(--accent)}
           var ol = el('ol'); CHUI[g].forEach(function (x) { ol.appendChild(el('li', '', x)); });
           ch.appendChild(hh); ch.appendChild(ol); b.appendChild(ch);
         }
+        if (MANUAL[g]) b.appendChild(manBtn(g));
         if (KEEP[g]) {
           var kp = el('div', 'keepnote'), ki = el('i'); ki.innerHTML = IC.cam;
           var kt = el('div'); kt.appendChild(el('b', '', KEEP[g][0])); kt.appendChild(document.createTextNode(KEEP[g][1]));
