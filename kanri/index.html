@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>管理</title>
+<style>
+:root{--ink:#17202a;--sub:#5b6573;--line:#dfe3e8;--bg:#f4f5f7;--ng:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+form{width:min(360px,90vw);background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.05);padding:28px;display:grid;gap:16px}
+h1{margin:0;font-size:20px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px}
+input:focus{outline:2px solid var(--ink);outline-offset:1px}
+button{font:inherit;font-weight:700;padding:12px;border:0;border-radius:11px;background:var(--ink);color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#msg{margin:0;min-height:1.3em;font-size:14px;color:var(--ng)}
+#yomi{color:var(--sub)}
+</style>
+</head>
+<body>
+<p id="yomi">読み込み中…</p>
+<form id="f" hidden>
+  <h1>管理</h1>
+  <label>パスワード<input id="pw" type="password" autocomplete="current-password" required></label>
+  <button id="b" type="submit">入る</button>
+  <p id="msg" role="alert"></p>
+</form>
+<script>
+// 管理の画面の入口（2026-12-19）。ここにはパスワードの入口だけを置く。画面の中身とデータは、パスワードが通ったあとに受付のウェブアプリから届く
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbxJLZ1uFbm4xQIML9q7rDRLoxX8nmCPPMeRNa-btgZhBKPspeotu8Dzsvyyz6pV1UHnmA/exec';
+  var K = 'kanri_iri';
+  var $ = function (id) { return document.getElementById(id); };
+  function call(o) {
+    o.kanri = 1;
+    return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); });
+  }
+  function iriguchi(m) {
+    try { localStorage.removeItem(K); } catch (e) {}
+    $('yomi').hidden = true;
+    $('f').hidden = false;
+    $('b').disabled = false;
+    $('msg').textContent = m || '';
+    $('pw').focus();
+  }
+  // 画面（kanri.html）の google.script.run の代わり。読む・書くを受付へ送る
+  function shim(API, T, K) {
+    function call(o) {
+      o.kanri = 1; o.t = T;
+      return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); });
+    }
+    function deru() { try { localStorage.removeItem(K); } catch (e) {} location.reload(); }
+    function run() {
+      var ok = null, ng = null, r = {
+        withSuccessHandler: function (f) { ok = f; return r; },
+        withFailureHandler: function (f) { ng = f; return r; },
+      };
+      function ugoku(o) {
+        call(o).then(function (d) {
+          if (d.out) return deru();
+          if (!d.ok) throw new Error(d.ng || 'できませんでした');
+          if (ok) ok(d.v);
+        }).catch(function (e) { if (ng) ng(e); });
+      }
+      r.kanriYomu = function () { ugoku({ a: 'yomu' }); };
+      r.kanriKaku = function (j) { ugoku({ a: 'kaku', json: j }); };
+      return r;
+    }
+    window.KANRI_SOTO = { deru: function () { call({ a: 'deru' }).then(deru, deru); } };
+    window.google = { script: {} };
+    Object.defineProperty(window.google.script, 'run', { get: run });
+  }
+  function hiraku(t) {
+    $('yomi').textContent = '読み込み中…（10秒ほどかかります）';
+    call({ a: 'page', t: t }).then(function (d) {
+      if (!d.ok) return iriguchi(d.out ? '' : d.ng);
+      var s = '<script>(' + shim.toString() + ')(' + JSON.stringify(API) + ',' + JSON.stringify(t) + ',' + JSON.stringify(K) + ');<\/script>';
+      var html = String(d.html).replace(/<head>/i, function (h) { return h + s; });
+      document.open();
+      document.write(html);
+      document.close();
+    }).catch(function () { iriguchi('つながりませんでした。少したってから、もう一度お試しください'); });
+  }
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = $('pw').value;
+    if (!pw) return;
+    $('b').disabled = true;
+    $('msg').textContent = '';
+    call({ a: 'iri', pw: pw }).then(function (d) {
+      $('pw').value = '';
+      if (!d.ok || !d.t) return iriguchi(d.ng || '入れませんでした');
+      try { localStorage.setItem(K, d.t); } catch (e) {}
+      $('f').hidden = true;
+      $('yomi').hidden = false;
+      hiraku(d.t);
+    }).catch(function () { iriguchi('つながりませんでした。少したってから、もう一度お試しください'); });
+  });
+  var t = '';
+  try { t = localStorage.getItem(K) || ''; } catch (e) {}
+  if (t) hiraku(t); else iriguchi('');
+})();
+</script>
+</body>
+</html>
