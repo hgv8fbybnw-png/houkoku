@@ -303,6 +303,7 @@ a{color:var(--accent)}
 .pm div{flex:1;background:var(--field);border-radius:12px;padding:8px 12px}
 .pm small{display:block;font-size:11.5px;color:var(--sub);line-height:1.4}
 .pm b{font-size:17px;font-variant-numeric:tabular-nums}
+.pm small.pmn{font-size:10.5px;color:var(--faint);margin-top:1px}
 .gb .it .pm div{background:var(--card)}
 /* 紹介リンク */
 .ivl{margin-top:14px;background:var(--field);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;word-break:break-all;user-select:all;-webkit-user-select:all}
@@ -1668,13 +1669,18 @@ a{color:var(--accent)}
   function num0(x) { return x === '' || x == null || isNaN(Number(x)) ? null : Number(x); }
   function rCard(it, code) {
     var a = el('article', 'it no-new'), pm = el('div', 'pm'), acts = el('div', 'acts');
-    var box = function (t, x) { var b = el('div'); b.appendChild(el('small', '', t)); b.appendChild(el('b', '', yen(x))); pm.appendChild(b); };
+    var box = function (t, x, n) { var b = el('div'); b.appendChild(el('small', '', t)); b.appendChild(el('b', '', yen(x))); if (n) b.appendChild(el('small', 'pmn', n)); pm.appendChild(b); };
     a.appendChild(el('h3', '', it.n));
     if (it.jibun !== undefined) {
       var ji = num0(it.jibun) || 0, sh = num0(it.shokai);
       box('自分でやると', ji + (sh || 0));
       if (sh !== null) box('紹介すると', sh);
-    } else if (it.fukumu !== undefined) box('紹介すると（お客さんへのお礼をふくむ）', it.fukumu);
+    } else if (it.fukumu !== undefined) {
+      // 証券・ポケカと同じ2枠（2026-12-19 オーナー「2枠にそろえて」）。お客さんへの額（cu）を決めていない案件は、紹介すると＝お礼をふくむ額
+      var fu = num0(it.fukumu) || 0, cu = num0(it.cu);
+      box('自分でやると', fu);
+      box('紹介すると', cu === null ? fu : Math.max(0, fu - cu), cu === null ? 'お客さんへのお礼をふくむ' : '');
+    }
     if (pm.childNodes.length) a.appendChild(pm);
     if (LINK_OK.test(it.link || '') && it.g === 'ポケカ') {
       var pk = el('button', 'btn line', 'やってみる'); pk.type = 'button'; pk.insertAdjacentHTML('beforeend', IC.go);
