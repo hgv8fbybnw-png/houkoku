@@ -918,7 +918,7 @@ a{color:var(--accent)}
   $('m-bank').onclick = function () { closeSheet('menu'); show('bank'); };
   $('m-nt').onclick = function () {
     closeSheet('menu');
-    var k = stHome() || stNt();
+    var h = stHome(), n = stNt(), k = IOS ? (h || n) : (n && n !== 'on' && n !== 'old' ? n : (h || n));
     if (k === 'home' && INAPP) k = 'app';
     if (!k) toast('スマホで開くと、通知をオンにできます');
     else if (k === 'on') toast('通知はオンになっています');
@@ -1060,6 +1060,7 @@ a{color:var(--accent)}
   var PHONE = IOS || ANDROID;
   var HOME = ENV.home != null ? ENV.home : (navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
   var LINE = /Line\//.test(UA);
+  var SAMSUNG = /SamsungBrowser/.test(UA);
   var INAPP = ENV.inapp != null ? ENV.inapp : (LINE || /FBA[NV]|Instagram|; wv\)/.test(UA) || (IOS && /CriOS|FxiOS|EdgiOS|GSA\//.test(UA)));
   var IOS26 = ENV.ios26 != null ? ENV.ios26 : +((UA.match(/Version\/(\d+)/) || [])[1] || 0) >= 26;
   var CAN = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -1070,6 +1071,7 @@ a{color:var(--accent)}
   (function () {
     var p = {
       dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>',
+      vdots: '<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.4"/>', menu: '<path d="M4.5 7h15M4.5 12h15M4.5 17h15"/>',
       share: '<path d="M12 15V3.5M8 7l4-4 4 4M8 10H6.5A1.5 1.5 0 005 11.5v7A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5v-7a1.5 1.5 0 00-1.5-1.5H16"/>',
       more: '<path d="M6 9.5l6 6 6-6"/>', add: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
       ok: '<path d="M5 12.5l4.2 4.2L19 7"/>', bell: '<path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/>',
@@ -1090,7 +1092,7 @@ a{color:var(--accent)}
     if (!PHONE || HOME) return '';
     if (INAPP) return 'app';
     if (IOS) return 'home';
-    return INST ? 'inst' : '';
+    return INST ? 'inst' : 'andr';
   }
   function stNt() {
     if (!PHONE && !ENV.perm) return '';
@@ -1112,8 +1114,13 @@ a{color:var(--accent)}
           : steps([['share', '画面の下の共有ボタンをタップ', IPAD ? '上の右にあるときもあります' : ''], ['add', '「ホーム画面に追加」をタップ', '見えないときは、少し上へずらします'], ['ok', '右上の「追加」をタップ']]);
       }, btns: [['main', '置いた', 'placed'], ['text', 'このまま使う', 'skipHome']] },
     placed: { p: 1, t: 'ホーム画面から開きます', d: IOS ? 'ホーム画面に置いた「無料案件集」をタップしてください。この画面は閉じて大丈夫です。' : 'ホーム画面（またはアプリの一覧）の「無料案件集」をタップしてください。',
-      x: homeIcon, art: 0, btns: [['line', 'まだ置いていない', IOS ? 'home' : 'inst']] },
+      x: homeIcon, art: 0, btns: [['line', 'まだ置いていない', IOS ? 'home' : 'notyet']] },
     inst: { p: 1, t: 'ホーム画面に置きます', d: 'アプリのように開けて、通知も届きます。', x: homeIcon, art: 0, btns: [['main', 'ホーム画面に追加', 'install'], ['text', 'このまま使う', 'skipHome']] },
+    andr: { p: 1, t: 'ホーム画面に置きます', d: 'アプリのように開けます。', pt: 0,
+      x: function () {
+        return SAMSUNG ? steps([['menu', '画面の右下の「≡」をタップ'], ['add', '「ページを追加」をタップ'], ['ok', '「ホーム画面」をタップ']])
+          : steps([['vdots', '画面の右上の「⋮」をタップ'], ['add', '「ホーム画面に追加」をタップ', '「アプリをインストール」のときもあります'], ['ok', '「インストール」か「追加」をタップ']]);
+      }, btns: [['main', '置いた', 'placed'], ['text', 'このまま使う', 'skipHome']] },
     ask: { p: 2, b: 'bell', t: '通知をオンにします', d: '新しい案件が出たときや、「済み」になったときにお知らせします。',
       x: function () {
         return '<div class="pv"><img src="icon-180.png" alt=""><div><b>無料案件集<small>いま</small></b><p><strong>✨ 新しい無料案件が出ました</strong>アプリで見てみましょう</p></div></div>'
@@ -1163,9 +1170,10 @@ a{color:var(--accent)}
         : 'intent://' + location.host + location.pathname + (c ? '?' + c : '') + '#Intent;scheme=https;package=com.android.chrome;end';
     },
     placed: function () { gate('placed'); }, home: function () { gate('home'); }, inst: function () { gate('inst'); },
+    notyet: function () { gate(INST ? 'inst' : 'andr'); },
     skipHome: function () { snooze('home', 3); leave(); },
     install: function () {
-      if (!INST) return gate('placed');
+      if (!INST) return gate('andr');
       INST.prompt();
       INST.userChoice.then(function (c) { INST = null; if (c && c.outcome === 'accepted') gate('placed'); }, function () {});
     },
@@ -1176,9 +1184,9 @@ a{color:var(--accent)}
   };
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); INST = e;
-    if (!tok() && !$('v-start').hidden && !snoozed('home')) gate('inst');
+    if (S.gk === 'andr' || (!tok() && !$('v-start').hidden && !snoozed('home'))) gate('inst');
   });
-  window.addEventListener('appinstalled', function () { INST = null; if (S.gk === 'inst') gate('placed'); });
+  window.addEventListener('appinstalled', function () { INST = null; if (S.gk === 'inst' || S.gk === 'andr') gate('placed'); });
 
   // 通知をオンにする（ボタンを押したその場で、許可の窓を出す。iPhone はそうしないと窓が出ない）
   function ntOn() {
@@ -1528,7 +1536,7 @@ a{color:var(--accent)}
   var hk = stHome();
   if (sm || (lget(RS) && lget(RMODE))) {
     refStart();
-  } else if (hk && !(hk === 'home' && snoozed('home'))) {
+  } else if (hk && !((hk === 'home' || hk === 'andr') && snoozed('home'))) {
     gate(hk);
     // LINE の中で開いたら、すぐ Safari（Chrome）へ（1回だけ）
     if (LINE && !/openExternalBrowser/.test(q)) { try { if (!sessionStorage.getItem('cq_out')) { sessionStorage.setItem('cq_out', '1'); DO.out(); } } catch (e) {} }
