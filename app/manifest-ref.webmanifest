@@ -1,0 +1,15 @@
+{
+  "name": "無料案件集 紹介者の画面",
+  "short_name": "紹介者の画面",
+  "id": "./?ref=1",
+  "start_url": "./?ref=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#3d5afe",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

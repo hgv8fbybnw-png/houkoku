@@ -11,9 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="無料案件集">
+<script>(function(){var r=/[?&](s|ref)=/.test(location.search);try{r=r||(!!localStorage.getItem('cq_rmode')&&!!(localStorage.getItem('cq_rs')||localStorage.getItem('cq_rt')))}catch(e){}document.write(r?'<meta name="apple-mobile-web-app-title" id="atitle" content="紹介者の画面"><link rel="manifest" id="mf" href="manifest-ref.webmanifest">':'<meta name="apple-mobile-web-app-title" id="atitle" content="無料案件集"><link rel="manifest" id="mf" href="manifest.webmanifest">')})();</script>
 <title>無料案件集</title>
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://script.google.com">
@@ -437,6 +436,7 @@ a{color:var(--accent)}
       <h2 id="ri-t" style="font-size:18px;color:var(--ink)">紹介者の画面</h2>
       <p id="ri-d" style="font-size:14px;color:var(--sub)"></p>
       <input type="text" name="username" autocomplete="username" value="無料案件集 紹介者" hidden>
+      <div class="f" id="ri-cw" hidden><label for="ri-code">紹介コード</label><input id="ri-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" enterkeyhint="next"></div>
       <div class="f" id="ri-f" hidden><label for="ri-pw" id="ri-l">パスワード</label><div class="pw"><input id="ri-pw" name="password" type="password" autocomplete="current-password" maxlength="64" enterkeyhint="go"><button type="button" class="eye" aria-label="パスワードを表示">表示</button></div></div>
     </div>
     <p class="msg" role="alert"></p>
@@ -458,6 +458,7 @@ a{color:var(--accent)}
     <div class="num"><b id="rh-n">&nbsp;</b></div>
     <div class="rtwo"><div><small>確定待ち</small><b id="rh-w"></b></div><div><small>これまでのお振込</small><b id="rh-p"></b></div></div>
   </section>
+  <div class="nudge" id="rnudge" hidden><i id="rn-i"></i><p id="rn-t"></p><button class="btn main" type="button" id="rn-b"></button></div>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" data-rt="anken" aria-selected="true">案件</button>
     <button type="button" role="tab" data-rt="uri" aria-selected="false">売上</button>
@@ -465,6 +466,34 @@ a{color:var(--accent)}
   </div>
   <div id="rlist"></div>
   <div class="upd" id="rupd" hidden><span class="spin"></span>新しくしています</div>
+</div>
+
+<!-- 紹介者の振込先（2026-12-19 オーナー「振込先設定も用意して」「手渡しの選択欄を用意して欲しい」） -->
+<div class="wrap" id="v-rbank" hidden>
+  <div class="head"><button class="icon-btn" type="button" data-go="ref" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>お振り込み先</h1></div>
+  <div class="card">
+    <h2>いまの受け取り方</h2>
+    <div class="now" style="margin-top:10px"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg></i><div><b id="rk-now"></b><span id="rk-sub"></span></div></div>
+  </div>
+  <form id="f-rbank" novalidate autocomplete="on">
+    <input type="text" name="username" autocomplete="username" value="無料案件集 紹介者" hidden>
+    <div class="card">
+      <h2 id="rk-h">受け取り方を決める</h2>
+      <div class="f"><label>紹介料の受け取り方</label><div class="seg" role="radiogroup" aria-label="紹介料の受け取り方"><label><input type="radio" name="rk-way" value="振込" checked>振込</label><label><input type="radio" name="rk-way" value="手渡し">手渡し</label></div></div>
+      <div id="rk-kouza">
+        <div class="f"><label for="rk-bank">銀行名</label><input id="rk-bank" autocomplete="off" maxlength="60"></div>
+        <div class="f"><label for="rk-branch">支店名</label><input id="rk-branch" autocomplete="off" maxlength="60"></div>
+        <div class="f"><label>口座の種類</label><div class="seg" role="radiogroup" aria-label="口座の種類"><label><input type="radio" name="rk-type" value="普通" checked>普通</label><label><input type="radio" name="rk-type" value="当座">当座</label></div></div>
+        <div class="f"><label for="rk-number">口座番号（7桁）</label><input id="rk-number" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8"></div>
+        <div class="f"><label for="rk-holder">口座名義（カタカナ）</label><input id="rk-holder" autocomplete="off" maxlength="60"></div>
+      </div>
+      <p class="note" id="rk-te" hidden>紹介料は、担当者から直接お渡しします。</p>
+      <div class="f"><label for="rk-pw">パスワード（確かめのため）</label><div class="pw"><input id="rk-pw" name="password" type="password" autocomplete="current-password" maxlength="64"><button type="button" class="eye" aria-label="パスワードを表示">表示</button></div></div>
+      <p class="note" id="rk-n">振込先を変えたあとは、担当者の確認が終わるまで、お振り込みが少し遅れることがあります。</p>
+    </div>
+    <p class="msg" role="alert"></p>
+    <button class="btn main big" type="submit" style="margin-top:8px" id="rk-go">この内容で決める</button>
+  </form>
 </div>
 
 <!-- 振込先 -->
@@ -564,9 +593,11 @@ a{color:var(--accent)}
     <div class="grab"></div>
     <div class="who"><b id="rm-name"></b><span id="rm-code"></span></div>
     <button class="row" type="button" id="rm-inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1.2-1.2"/></svg>紹介リンクを発行</button>
+    <button class="row" type="button" id="rm-bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg>お振り込み先（振込・手渡し）</button>
+    <button class="row" type="button" id="rm-nt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg>通知とホーム画面</button>
     <button class="row" type="button" id="rm-cust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h5"/></svg>お客さんの画面へ</button>
     <button class="row" type="button" id="rm-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>ログアウト</button>
-    <p class="tip">この画面は、紹介者さんだけが見られます。お客さんの画面から戻るときは、専用リンクを開き直してください。</p>
+    <p class="tip">この画面は、紹介者さんだけが見られます。お客さんの画面から戻るときは、ホーム画面の「紹介者の画面」か、専用リンクから開いてください。</p>
   </div>
 </div>
 
@@ -658,13 +689,14 @@ a{color:var(--accent)}
   }
 
   // ━━ 画面の切り替え ━━
-  var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank', 'rin', 'ref'];
+  var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank', 'rin', 'ref', 'rbank'];
   function show(v) {
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     if (v === 'reg' && !$('r-code').value && lget(INV)) $('r-code').value = lget(INV);
     window.scrollTo(0, 0);
     if ((v === 'reg' || v === 'login') && !S.hi) { S.hi = 1; api('hello').catch(function () {}); }
     if (v === 'bank') fillBank();
+    if (v === 'rbank') rFillBank();
   }
   document.addEventListener('click', function (ev) {
     var g = ev.target.closest('[data-go]');
@@ -916,14 +948,14 @@ a{color:var(--accent)}
   $('pk-ok').onclick = function () { $('pk-1').hidden = true; $('pk-2').hidden = false; };
   $('pk').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('pk'); });
   $('m-bank').onclick = function () { closeSheet('menu'); show('bank'); };
-  $('m-nt').onclick = function () {
-    closeSheet('menu');
+  $('m-nt').onclick = function () { closeSheet('menu'); ntMenu(); };
+  function ntMenu() {
     var h = stHome(), n = stNt(), k = IOS ? (h || n) : (n && n !== 'on' && n !== 'old' ? n : (h || n));
     if (k === 'home' && INAPP) k = 'app';
     if (!k) toast('スマホで開くと、通知をオンにできます');
     else if (k === 'on') toast('通知はオンになっています');
     else gate(k);
-  };
+  }
   $('m-out').onclick = function () {
     closeSheet('menu');
     var t = tok(); if (t) api('logout', { tok: t, ep: localStorage.getItem('cq_ep') || '' }).catch(function () {});
@@ -1104,7 +1136,7 @@ a{color:var(--accent)}
   function steps(l) {
     return '<ol class="steps">' + l.map(function (x) { return '<li><span class="g">' + GI[x[0]] + '</span><span>' + x[1] + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</span></li>'; }).join('') + '</ol>';
   }
-  function homeIcon() { return '<div class="homeicon"><img src="icon-180.png" alt=""><span>無料案件集</span></div>'; }
+  function homeIcon(n) { return '<div class="homeicon"><img src="icon-180.png" alt=""><span>' + (typeof n === 'string' ? n : '無料案件集') + '</span></div>'; }
   var G = {
     app: { p: 1, b: 'out', t: B + 'で開きます', d: 'LINE などアプリの中の画面では、ホーム画面に置けません。下のボタンで ' + B + ' に移ります。',
       x: function () { return '<p class="tiny">開かないときは、画面の「…」から「' + (IOS ? 'Safari' : 'ブラウザ') + 'で開く」を選んでください</p>'; }, btns: [['main', B + 'で開く', 'out']] },
@@ -1138,14 +1170,36 @@ a{color:var(--accent)}
     old: { p: 2, t: '通知を使うには', d: IOS ? 'iPhone を新しくすると、通知が届くようになります。' : 'このブラウザでは通知が届きません。Chrome で開くと届きます。',
       x: function () { return IOS ? steps([['gear', '「設定」→「一般」を開く'], ['up', '「ソフトウェアアップデート」をタップ']]) : ''; }, btns: [['main', '通知なしで使う', 'skipNt']] }
   };
+  // 紹介者の画面の案内（2026-12-19 オーナー「なぜ顧客と同じようにホーム画面追加と通知機能と案内がないわけ？」）。G とちがう所だけ
+  // iPhone はホーム画面のアプリと Safari で入れ物が別なので、ホーム画面から開いたら紹介コード＋パスワードで入る
+  var GR = {
+    placed: Object.assign({}, G.placed, { d: IOS ? 'ホーム画面に置いた「紹介者の画面」をタップしてください。この画面は閉じて大丈夫です。' : 'ホーム画面（またはアプリの一覧）の「紹介者の画面」をタップしてください。',
+      x: function () {
+        var c = rCode();
+        return homeIcon('紹介者の画面') + (IOS && c ? '<p class="tiny" style="margin-top:12px">開いたら、紹介コード <b>' + c.replace(/[<>&"]/g, '') + '</b> と、決めたパスワードで入ります</p>' : '');
+      } }),
+    ask: Object.assign({}, G.ask, { d: '紹介料が確定したときや、お客さんが増えたときにお知らせします。',
+      x: function () {
+        return '<div class="pv"><img src="icon-180.png" alt=""><div><b>紹介者の画面<small>いま</small></b><p><strong>💰 紹介料が確定しました</strong>＋¥2,000。売上で見られます</p></div></div>'
+          + '<div class="pv"><img src="icon-180.png" alt=""><div><b>紹介者の画面<small>きのう</small></b><p><strong>🙌 お客さんが増えました</strong>お客さんが1人増えました</p></div></div>';
+      } }),
+    inst: Object.assign({}, G.inst, { x: function () { return homeIcon('紹介者の画面'); } }),
+    done: Object.assign({}, G.done, { d: '紹介料の確定やお振り込み、お客さんが増えたことを、通知でお知らせします。' }),
+    no: Object.assign({}, G.no, {
+      x: function () {
+        return IOS ? steps([['gear', '「設定」アプリを開く'], ['bell', '「通知」→「紹介者の画面」をタップ'], ['sw', '「通知を許可」をオン']])
+          : HOME ? steps([['gear', '「設定」→「アプリ」を開く'], ['app', '「紹介者の画面」→「通知」をタップ'], ['sw', '通知をオン']])
+          : steps([['lock', 'アドレス欄の左のマークをタップ'], ['bell', '「通知」を「許可」にする']]);
+      } })
+  };
   function gate(k, msg) {
-    var g = G[k]; if (!g) return leave();
+    var g = (S.rf && GR[k]) || G[k]; if (!g) return leave();
     S.gk = k; show('gate');
     document.querySelector('#v-gate .art').hidden = g.art === 0;
     var b = $('g-b'); b.hidden = !g.b; b.className = g.b || ''; b.innerHTML = g.b ? GI[g.b === 'out' ? 'out' : g.b] : '';
     $('g-t').textContent = g.t; $('g-d').textContent = msg || g.d;
     $('g-x').innerHTML = g.x ? g.x() : '';
-    if (g.p === 1 && !tok() && lget(INV)) { var ic = el('p', 'tiny'); ic.textContent = '登録のときの紹介コード：' + lget(INV); ic.style.marginTop = '10px'; $('g-x').appendChild(ic); }
+    if (g.p === 1 && !S.rf && !tok() && lget(INV)) { var ic = el('p', 'tiny'); ic.textContent = '登録のときの紹介コード：' + lget(INV); ic.style.marginTop = '10px'; $('g-x').appendChild(ic); }
     var bs = $('g-btns'); bs.innerHTML = '';
     g.btns.forEach(function (x) { var e = el('button', 'btn big ' + x[0], x[1]); e.type = 'button'; e.onclick = function () { DO[x[2]](); }; bs.appendChild(e); });
     var pt = $('g-pt'); pt.hidden = !(g.pt && IOS && !IPAD); pt.className = 'point' + (IOS26 ? ' r' : '');
@@ -1159,26 +1213,27 @@ a{color:var(--accent)}
   }
   function leave() {
     S.gk = ''; $('g-pt').hidden = true;
+    if (S.rf) { if (lget(RT)) { show('ref'); if (R.d) rRender(); else { rSkeleton(); rRefresh(); } } else rGate(); return; }
     if (tok()) { show('home'); if (S.me) render(); else { skeleton(); refresh(); } } else show('start');
     nudge();
   }
   var DO = {
     out: function () {
-      var c = !tok() && lget(INV) ? 'c=' + encodeURIComponent(lget(INV)) : '';
+      var c = S.rf ? (lget(RS) ? 's=' + lget(RS) : 'ref=1') : !tok() && lget(INV) ? 'c=' + encodeURIComponent(lget(INV)) : '';
       location.href = LINE ? location.origin + location.pathname + '?openExternalBrowser=1' + (c ? '&' + c : '')
         : IOS ? 'x-safari-' + location.origin + location.pathname + (c ? '?' + c : '')
         : 'intent://' + location.host + location.pathname + (c ? '?' + c : '') + '#Intent;scheme=https;package=com.android.chrome;end';
     },
     placed: function () { gate('placed'); }, home: function () { gate('home'); }, inst: function () { gate('inst'); },
     notyet: function () { gate(INST ? 'inst' : 'andr'); },
-    skipHome: function () { snooze('home', 3); leave(); },
+    skipHome: function () { snooze(S.rf ? 'rhome' : 'home', 3); leave(); },
     install: function () {
       if (!INST) return gate('andr');
       INST.prompt();
       INST.userChoice.then(function (c) { INST = null; if (c && c.outcome === 'accepted') gate('placed'); }, function () {});
     },
     ask: function () { ntOn(); },
-    skipNt: function () { snooze('nt', S.gk === 'old' ? 30 : S.gk === 'no' ? 7 : 3); leave(); },
+    skipNt: function () { snooze(S.rf ? 'rnt' : 'nt', S.gk === 'old' ? 30 : S.gk === 'no' ? 7 : 3); leave(); },
     again: function () { location.reload(); },
     go: function () { leave(); toast('通知がオンになりました'); }
   };
@@ -1198,6 +1253,7 @@ a{color:var(--accent)}
       if (r !== 'granted') return gate(r === 'denied' ? 'no' : 'ask');
       gate('wait');
       sub().then(function (ep) {
+        if (S.rf) return api('rtsuchi', { rt: lget(RT), ep: ep, test: 1 }).then(function (j) { rKeepEp(ep); watch(ep, j.at); });
         return api('tsuchi', { tok: tok(), ep: ep, test: 1 }).then(function (j) { keepEp(ep); watch(ep, j.at); });
       }).catch(function (e) { gate('lost', e && e.message); });
     });
@@ -1214,7 +1270,7 @@ a{color:var(--accent)}
   // このスマホの通知の宛先（なければ作る。鍵が変わっていたら作り直す）
   function sub() {
     if (window.MOCK_API) return Promise.resolve('https://web.push.apple.com/mock-1');
-    var key = b64u((S.me || {}).vapid);
+    var key = b64u(((S.rf ? R.d : S.me) || S.me || R.d || {}).vapid);
     if (!key.length) return Promise.reject(new Error('ページを開き直してください'));
     return swReady().then(function (reg) {
       return reg.pushManager.getSubscription().then(function (s) {
@@ -1268,7 +1324,8 @@ a{color:var(--accent)}
     navigator.serviceWorker.addEventListener('message', function (e) {
       var d = e.data || {};
       if (d.pushed && (S.gk === 'wait' || S.gk === 'lost')) gate('done');
-      if (d.go) { view(String(d.go)); if (tok()) refresh(true); }
+      if (d.go && /[?&]ref=1/.test(String(d.go))) { if (!S.gk) refStart(rTabOf(String(d.go)), true); }
+      else if (d.go) { view(String(d.go)); if (tok()) refresh(true); }
     });
   }
   // 通知から開いたとき（?v=new＝新しい案件・?v=sumi＝済み）
@@ -1282,7 +1339,9 @@ a{color:var(--accent)}
   // ━━ 紹介者の画面（2026-12-19 オーナー「この中身で作って」。額は「顧客には金額出さないで／紹介者さんには出す」） ━━
   // 案件管理シートで作った専用リンク（?s=ひみつ）で開く。最初の1回にパスワードを決める。ひみつ（cq_rs）とログインの印（cq_rt）はこのスマホに残す
   // 紹介者の画面からお客さんの画面へは、メニューで行ける（cq_rmode＝最後に紹介者の画面を見ていた印。次に開いたときも紹介者の画面から）。
-  // お客さんの画面には紹介者の画面への入口を出さない（2026-12-19 オーナー）。戻るときは専用リンクを開き直す。ホーム画面に置く案内は出さない
+  // お客さんの画面には紹介者の画面への入口を出さない（2026-12-19 オーナー）。戻るときは専用リンクか、ホーム画面の「紹介者の画面」から開く
+  // 2026-12-19 オーナー「顧客と同じようにホーム画面追加と通知機能と案内」「振込先設定も用意して」「手渡しの選択欄」：ホーム画面は「紹介者の画面」（manifest-ref・?ref=1）。
+  // iPhone のホーム画面のアプリは Safari と入れ物が別なので、ひみつ（cq_rs）がないときは紹介コード＋パスワードで入る。通知の宛先は cq_rep に覚える
   // 2026-12-19 オーナー「アプリと同じ画面にして」「案件が1番左で最初に出てくるように」「ユーザーが1番右」
   var RS = 'cq_rs', RT = 'cq_rt', RM = 'cq_rme', RMODE = 'cq_rmode', INV = 'cq_inv';
   var R = { d: null, tab: 'anken', g: '', shin: false, loading: false, at: 0 }; // g＝案件で開いているジャンル
@@ -1293,22 +1352,39 @@ a{color:var(--accent)}
   function readR() { try { return JSON.parse(lget(RM) || 'null'); } catch (e) { return null; } }
   function rKeep(d) { lset(RM, JSON.stringify(d)); }
 
-  function refStart() {
-    lset(RMODE, '1'); closeSheet('menu');
-    if (lget(RT)) { R.d = readR(); show('ref'); if (R.d) rRender(); else rSkeleton(); rRefresh(); return; }
+  // 住所と manifest を、紹介者の画面（?ref=1・manifest-ref）とお客さんの画面で切りかえる
+  function modeUrl(r) {
+    try { history.replaceState(null, '', location.pathname + (r ? '?ref=1' : '')); } catch (e) {}
+    var m = $('mf'), t = $('atitle');
+    if (m) m.setAttribute('href', r ? 'manifest-ref.webmanifest' : 'manifest.webmanifest');
+    if (t) t.setAttribute('content', r ? '紹介者の画面' : '無料案件集');
+  }
+  function rTabOf(u) { var t = (/[?&]v=(\w+)/.exec(u || '') || [])[1]; return /^(uri|user|anken)$/.test(t || '') ? t : ''; }
+  // quiet＝通知から開いたとき（ホーム画面・通知の案内は出さない）
+  function refStart(tab, quiet) {
+    S.rf = 1; lset(RMODE, '1'); closeSheet('menu'); modeUrl(true);
+    if (tab) { R.tab = tab; R.g = ''; }
+    if (lget(RT)) {
+      R.d = R.d || readR(); show('ref'); if (R.d) rRender(); else rSkeleton(); rRefresh();
+      if (!quiet) rAfter();
+      return;
+    }
     rGate();
   }
   function custStart() {
+    S.rf = 0; modeUrl(false);
     lset(RMODE, ''); closeSheet('rmenu');
     if (tok()) { show('home'); if (S.me) render(); else skeleton(); refresh(true); nudge(); }
     else { show('start'); if (!S.hi) { S.hi = 1; api('hello').catch(function () {}); } }
   }
   // パスワードの画面（決める前か・入れるかを、裏側に聞いてから出す）
   function rGate(msg) {
+    if (!lget(RS)) return rCodeGate(msg);
     var f = $('f-rin');
-    show('rin'); say(f, '');
+    show('rin'); say(f, ''); R.kode = 0;
     $('ri-t').textContent = '紹介者の画面'; $('ri-d').textContent = '確かめています…';
-    $('ri-f').hidden = $('ri-b').hidden = $('ri-n').hidden = true;
+    $('ri-cw').hidden = $('ri-f').hidden = $('ri-b').hidden = $('ri-n').hidden = true;
+    $('ri-n').textContent = 'パスワードを忘れたときは、担当者に新しいリンクをもらってください。';
     api('rhello', { s: lget(RS) }).then(function (j) {
       R.shin = !!j.shin;
       $('ri-d').textContent = j.shin ? 'はじめに、この画面に入るためのパスワードを決めてください。次からは、このパスワードで入ります。' : 'パスワードを入れてください。';
@@ -1319,9 +1395,23 @@ a{color:var(--accent)}
       if (msg) say(f, msg);
     }, rDead);
   }
+  // ひみつのない所（iPhone のホーム画面のアプリなど）：紹介コード＋パスワードで入る
+  function rCodeGate(msg) {
+    var f = $('f-rin');
+    show('rin'); say(f, msg || ''); R.kode = 1; R.shin = false;
+    $('ri-t').textContent = '紹介者の画面';
+    $('ri-d').textContent = '紹介コードと、決めたパスワードを入れてください。';
+    $('ri-l').textContent = 'パスワード'; $('ri-pw').setAttribute('autocomplete', 'current-password');
+    if (!$('ri-code').value) $('ri-code').value = lget('cq_rcode');
+    $('ri-b').textContent = '入る';
+    $('ri-n').textContent = 'はじめての方と、パスワードを忘れた方は、担当者からもらった専用リンクを開いてください。';
+    $('ri-cw').hidden = $('ri-f').hidden = $('ri-b').hidden = $('ri-n').hidden = false;
+  }
   // 使えないリンク（作り直した・止めた）か、つながらないとき
   function rDead(e) {
+    if (e && e.dame && !lget(RS)) { lset(RT, ''); lset(RM, ''); R.d = null; return rCodeGate('入れなくなりました。担当者から新しいリンクをもらってください'); }
     if (e && e.dame) { lset(RS, ''); lset(RT, ''); lset(RM, ''); lset(RMODE, ''); R.d = null; }
+    $('ri-cw').hidden = true;
     show('rin'); say($('f-rin'), '');
     $('ri-t').textContent = e && e.dame ? 'このリンクは使えません' : '開けませんでした';
     $('ri-d').textContent = String((e && e.message) || '').replace(/^このリンクは使えません。/, '');
@@ -1330,15 +1420,18 @@ a{color:var(--accent)}
   }
   $('f-rin').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var f = this, btn = $('ri-b'), pw = $('ri-pw').value;
+    var f = this, btn = $('ri-b'), pw = $('ri-pw').value, kode = R.kode, code = String($('ri-code').value || '').normalize('NFKC').replace(/\s/g, '').toUpperCase();
     if ($('ri-f').hidden) return rGate();
+    if (kode && !code) return say(f, '紹介コードを入れてください');
     if (!pw) return say(f, 'パスワードを入れてください');
     if (R.shin && pw.length < 8) return say(f, 'パスワードは8文字以上にしてください');
     say(f, ''); busy(btn, true, R.shin ? '決めています…' : '入っています…');
-    api('rin', { s: lget(RS), pw: pw }).then(function (j) {
-      busy(btn, false); $('ri-pw').value = ''; lset(RT, j.rt); rKeep(j.ref);
+    api('rin', kode ? { code: code, pw: pw } : { s: lget(RS), pw: pw }).then(function (j) {
+      busy(btn, false); $('ri-pw').value = ''; lset(RT, j.rt); rKeep(j.ref); lset('cq_rcode', kode ? code : rCodeOf(j.ref));
+      try { localStorage.removeItem('cq_rep_at'); } catch (e) {}
       R.d = j.ref; R.tab = 'anken'; R.g = ''; R.at = Date.now(); show('ref'); rRender(); rFresh(j.ref);
       if (R.shin) toast('パスワードを決めました');
+      rAfter();
     }, function (e) { busy(btn, false); if (e.dame) return rDead(e); say(f, e.message); });
   });
   $('ri-c').onclick = custStart;
@@ -1347,7 +1440,8 @@ a{color:var(--accent)}
   $('rm-cust').onclick = custStart;
   // 紹介リンク：開くと紹介コードが入った登録画面になる（?c=紹介コード。LINE で開いても Safari・Chrome で開く）
   function invUrl(c) { return location.origin + location.pathname + '?openExternalBrowser=1&c=' + encodeURIComponent(c); }
-  function rCode() { return R.d ? String(R.d.code || '').split('・')[0] : ''; }
+  function rCodeOf(d) { return d ? String(d.code || '').split('・')[0] : ''; }
+  function rCode() { return rCodeOf(R.d); }
   $('rm-inv').onclick = function () {
     var c = rCode(); if (!c) return;
     closeSheet('rmenu');
@@ -1372,16 +1466,20 @@ a{color:var(--accent)}
   };
   $('rm-out').onclick = function () {
     closeSheet('rmenu');
-    var t = lget(RT); if (t) api('rout', { rt: t }).catch(function () {});
-    lset(RT, ''); lset(RM, ''); R.d = null; rGate(); toast('ログアウトしました');
+    var t = lget(RT), ep = lget('cq_rep');
+    // このスマホの通知の宛先を外してから、ログアウトする
+    if (t) (ep ? api('rtsuchi', { rt: t, ep: ep, off: 1 }).catch(function () {}) : Promise.resolve()).then(function () { return api('rout', { rt: t }); }).catch(function () {});
+    lset(RT, ''); lset(RM, ''); lset('cq_rep_at', ''); R.d = null; rGate(); toast('ログアウトしました');
   };
+  $('rm-bank').onclick = function () { closeSheet('rmenu'); show('rbank'); };
+  $('rm-nt').onclick = function () { closeSheet('rmenu'); ntMenu(); };
   document.querySelectorAll('[data-rt]').forEach(function (b) { b.onclick = function () { R.tab = b.getAttribute('data-rt'); R.g = ''; rRender(); }; });
 
   function rRefresh(quiet) {
     var t = lget(RT); if (!t || R.loading) return;
     R.loading = true; $('rupd').hidden = !R.d || quiet;
     api('rme', { rt: t }).then(function (j) {
-      R.loading = false; $('rupd').hidden = true; R.d = j.ref; R.at = Date.now(); rKeep(j.ref); rRender(); rFresh(j.ref);
+      R.loading = false; $('rupd').hidden = true; R.d = j.ref; R.at = Date.now(); rKeep(j.ref); rRender(); rFresh(j.ref); rNtSync();
     }, function (e) {
       R.loading = false; $('rupd').hidden = true;
       if (e.dame) return rDead(e);
@@ -1413,7 +1511,73 @@ a{color:var(--accent)}
     document.querySelectorAll('[data-rt]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-rt') === R.tab); });
     var L = $('rlist'); L.innerHTML = '';
     if (R.tab === 'user') rUser(d, L); else if (R.tab === 'anken') rAnken(d, L); else rUri(d, L);
+    rNudge();
   }
+  // 紹介者の画面の帯：振込先がまだなら先にそれ。決めてあれば、通知がオンでない人にホーム画面・通知
+  function rNudge() {
+    var b = $('rnudge'), d = R.d;
+    if (!d || !lget(RT)) { b.hidden = true; return; }
+    if (d.furi && !d.furi.way) {
+      b.hidden = false; $('rn-i').innerHTML = $('rm-bank').querySelector('svg').outerHTML;
+      $('rn-t').innerHTML = 'お振り込み先がまだです<small>紹介料の受け取り方（振込・手渡し）を決めてください</small>';
+      $('rn-b').textContent = '決める'; $('rn-b').onclick = function () { show('rbank'); };
+      return;
+    }
+    var k = stNt();
+    if (!k || k === 'on' || k === 'old') { b.hidden = true; return; }
+    b.hidden = false; $('rn-i').innerHTML = $('rm-nt').querySelector('svg').outerHTML;
+    $('rn-t').innerHTML = (k === 'home' ? 'ホーム画面に置くと、通知が届きます' : '通知がオフです') + '<small>紹介料の確定と、お客さんが増えたことをお知らせ</small>';
+    $('rn-b').textContent = k === 'home' ? '置き方を見る' : 'オンにする';
+    $('rn-b').onclick = function () { gate(k === 'home' ? (INAPP ? 'app' : 'home') : k); };
+  }
+  // 入ったあと：お客さんと同じ順に、ホーム画面に置く案内 → 通知の案内（「このまま使う」「あとで」を押した人には、しばらく出さない）
+  function rAfter() {
+    var h = stHome();
+    if (h && !((h === 'home' || h === 'andr' || h === 'inst') && snoozed('rhome'))) return gate(h);
+    var k = stNt();
+    if (k === 'on') rNtSync();
+    else if ((k === 'ask' || k === 'no' || k === 'old') && !snoozed('rnt')) return gate(k);
+    rNudge();
+  }
+  function rKeepEp(ep) { lset('cq_rep', ep); lset('cq_rep_at', String(Date.now())); }
+  // 許可ずみのスマホは、宛先を裏側にそろえておく（入り直したときと、7日に1回）
+  function rNtSync() {
+    if (stNt() !== 'on' || !lget(RT) || window.MOCK_API || !(R.d && R.d.vapid)) return;
+    sub().then(function (ep) {
+      if (ep === lget('cq_rep') && Date.now() - Number(lget('cq_rep_at') || 0) < 7 * 864e5) return;
+      return api('rtsuchi', { rt: lget(RT), ep: ep }).then(function () { rKeepEp(ep); });
+    }).catch(function () {});
+  }
+
+  // 振込先（振込か手渡し）。変えるときはパスワードも入れる
+  function rFillBank() {
+    var f = $('f-rbank'), u = (R.d && R.d.furi) || { way: '' };
+    say(f, ''); $('rk-pw').value = '';
+    $('rk-now').textContent = u.way === '振込' ? u.bank + '　' + u.branch : u.way === '手渡し' ? '手渡し' : 'まだ決めていません';
+    $('rk-sub').textContent = u.way === '振込' ? u.type + '　••••' + u.n3 + '　' + u.holder : u.way === '手渡し' ? '担当者から直接お渡しします' : '下で、紹介料の受け取り方を決めてください';
+    $('rk-h').textContent = u.way ? '変更する' : '受け取り方を決める';
+    var w = u.way || '振込';
+    document.querySelectorAll('input[name="rk-way"]').forEach(function (r) { r.checked = r.value === w; });
+    rWay();
+  }
+  function rWay() { var t = radio('rk-way') === '手渡し'; $('rk-kouza').hidden = t; $('rk-te').hidden = !t; $('rk-n').hidden = t; }
+  document.querySelectorAll('input[name="rk-way"]').forEach(function (r) { r.onchange = rWay; });
+  $('f-rbank').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = this, btn = $('rk-go'), way = radio('rk-way') === '手渡し' ? '手渡し' : '振込', b = way === '振込' ? bankOf('rk-') : {}, miss = way === '振込' ? bankMiss(b) : '';
+    if (miss) return say(f, miss);
+    if (!$('rk-pw').value) return say(f, 'パスワードを入れてください');
+    say(f, ''); busy(btn, true, '決めています…');
+    api('rbank', Object.assign({ rt: lget(RT), pw: $('rk-pw').value, way: way }, b)).then(function (j) {
+      busy(btn, false); f.reset(); R.d = j.ref; rKeep(j.ref); show('ref'); rRender();
+      toast(way === '手渡し' ? '受け取り方を「手渡し」にしました' : 'お振り込み先を決めました');
+    }, function (e) {
+      busy(btn, false);
+      if (e.dame) return rDead(e);
+      if (e.out) { lset(RT, ''); lset(RM, ''); R.d = null; return rGate(e.message); }
+      say(f, e.message);
+    });
+  });
   // 売上：お振込の月ごと（新しい月が上）。確定待ちはいちばん下。押さなくても中身（お客さんごと）が見える
   function rUri(d, L) {
     var so = d.sougou || [], me = d.meisai || [], sa = d.sa || [], n = sa.length, l = so.map(function (r, i) { return [r, me[i] || []]; });
@@ -1525,17 +1689,19 @@ a{color:var(--accent)}
 
   // ━━ はじめ ━━
   if ('serviceWorker' in navigator && (HOME || ANDROID) && !window.MOCK_API) navigator.serviceWorker.register('sw.js').catch(function () {});
-  var q = location.search, sm = /[?&]s=([A-Za-z0-9_-]{30,80})/.exec(q);
+  var q = location.search, sm = /[?&]s=([A-Za-z0-9_-]{30,80})/.exec(q), rq = /[?&]ref=1/.test(q);
   // 専用リンクで開いたら、ひみつを残して住所から消す（別のリンクなら、前のログインは使わない）
   if (sm && sm[1] !== lget(RS)) { lset(RT, ''); lset(RM, ''); }
   if (sm) lset(RS, sm[1]);
   var cm = /[?&]c=([^&#]{1,40})/.exec(q), cv = '';
   try { cv = cm ? decodeURIComponent(cm[1]).normalize('NFKC').replace(/\s/g, '').toUpperCase() : ''; } catch (e) { cv = ''; }
   if (/^[0-9A-Z]{1,20}$/.test(cv) && !tok()) lset(INV, cv);
-  if (/[?&](v|openExternalBrowser|s|c)=/.test(q)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  if (/[?&](v|openExternalBrowser|s|c|ref)=/.test(q)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   var hk = stHome();
-  if (sm || (lget(RS) && lget(RMODE))) {
-    refStart();
+  if (sm || rq || ((lget(RS) || lget(RT)) && lget(RMODE))) {
+    refStart(rq ? rTabOf(q) : '');
+    // LINE の中で専用リンクを開いたら、すぐ Safari（Chrome）へ（1回だけ）
+    if (sm && LINE && !/openExternalBrowser/.test(q)) { try { if (!sessionStorage.getItem('cq_out')) { sessionStorage.setItem('cq_out', '1'); DO.out(); } } catch (e) {} }
   } else if (hk && !((hk === 'home' || hk === 'andr') && snoozed('home'))) {
     gate(hk);
     // LINE の中で開いたら、すぐ Safari（Chrome）へ（1回だけ）
