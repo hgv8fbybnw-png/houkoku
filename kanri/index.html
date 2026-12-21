@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>管理</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="管理">
 <style>
 :root{--ink:#17202a;--sub:#5b6573;--line:#dfe3e8;--bg:#f4f5f7;--ng:#c0392b}
 *{box-sizing:border-box}
@@ -68,9 +72,36 @@ button:disabled{opacity:.5;cursor:default}
       }
       r.kanriYomu = function () { ugoku({ a: 'yomu' }); };
       r.kanriKaku = function (j) { ugoku({ a: 'kaku', json: j }); };
+      r.kanriChat = function (j) { ugoku({ a: 'chat', json: j }); };   // 2026-12-21 チャット
       return r;
     }
-    window.KANRI_SOTO = { deru: function () { call({ a: 'deru' }).then(deru, deru); } };
+    // 通知（2026-12-21 チャット）：この端末を運営の通知の宛先にする。iPhone はホーム画面に置いたアプリから（sw.js はこのページと同じ所）
+    function b64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+    function swReg() { return navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }); }
+    function tsuchiJotai() {
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return Promise.resolve(ios && !navigator.standalone ? 'home' : 'dame');
+      if (Notification.permission === 'denied') return Promise.resolve('kyohi');
+      return swReg().then(function (r) { return r.pushManager.getSubscription(); })
+        .then(function (s) { return s && Notification.permission === 'granted' ? 'on' : 'off'; }, function () { return 'dame'; });
+    }
+    function tsuchi() {
+      return Notification.requestPermission().then(function (p) {
+        if (p !== 'granted') throw new Error('通知が許可されませんでした');
+        return Promise.all([swReg(), fetch(API, { method: 'POST', body: JSON.stringify({ app: 1, a: 'vapid' }) }).then(function (r) { return r.json(); })]);
+      }).then(function (x) {
+        var reg = x[0], k = x[1] && x[1].p;
+        if (!k) throw new Error('通知の鍵を読めませんでした。少したってから、もう一度お試しください');
+        return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(k) }); });
+      }).then(function (s) {
+        return call({ a: 'tsuchi', json: JSON.stringify({ ep: s.endpoint, test: 1 }) });
+      }).then(function (d) {
+        if (d.out) { deru(); return; }
+        if (!d.ok) throw new Error(d.ng || 'できませんでした');
+      });
+    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.go && window.kanriGo) window.kanriGo(e.data.go); });
+    window.KANRI_SOTO = { deru: function () { call({ a: 'deru' }).then(deru, deru); }, tsuchi: tsuchi, tsuchiJotai: tsuchiJotai };
     window.google = { script: {} };
     Object.defineProperty(window.google.script, 'run', { get: run });
   }
@@ -78,7 +109,8 @@ button:disabled{opacity:.5;cursor:default}
     $('yomi').textContent = '読み込み中…（10秒ほどかかります）';
     call({ a: 'page', t: t }).then(function (d) {
       if (!d.ok) return iriguchi(d.out ? '' : d.ng);
-      var s = '<script>(' + shim.toString() + ')(' + JSON.stringify(API) + ',' + JSON.stringify(t) + ',' + JSON.stringify(K) + ');<\/script>';
+      var s = '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../app/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="管理">'
+        + '<script>(' + shim.toString() + ')(' + JSON.stringify(API) + ',' + JSON.stringify(t) + ',' + JSON.stringify(K) + ');<\/script>';
       var html = String(d.html).replace(/<head>/i, function (h) { return h + s; });
       document.open();
       document.write(html);

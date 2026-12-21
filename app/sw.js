@@ -25,7 +25,7 @@ self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var go = String(e.notification.data || './');
   e.waitUntil((async function () {
-    var ws = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    var ws = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter(function (w) { return w.url.indexOf('/kanri/') < 0; });   // 管理の画面の窓には渡さない（2026-12-21）
     if (ws.length) { await ws[0].focus(); ws[0].postMessage({ go: go }); }
     else await self.clients.openWindow(go);
   })());

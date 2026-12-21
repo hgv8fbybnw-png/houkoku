@@ -75,6 +75,24 @@ a{color:var(--accent)}
 /* 入力 */
 .head{display:flex;align-items:center;gap:4px;margin:0 -8px 12px}
 .head h1{font-size:20px}
+/* チャット・報告の取り消し（2026-12-21） */
+#v-chat{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0}
+#v-chat[hidden]{display:none}
+.cm{flex:1;display:flex;flex-direction:column;gap:10px;padding:4px 0 12px}
+.cm .mg{display:flex;flex-direction:column;max-width:84%}.cm .mg.k{align-self:flex-end;align-items:flex-end}.cm .mg.u{align-self:flex-start}
+.cm .b{padding:10px 14px;border-radius:18px;white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.55}
+.cm .k .b{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:6px}.cm .u .b{background:var(--card);box-shadow:0 1px 2px rgba(20,22,27,.08);border-bottom-left-radius:6px}
+.cm time{font-size:11.5px;color:var(--sub);margin:3px 6px 0}
+.cm .hajime{margin:auto 0;text-align:center;color:var(--sub);font-size:14.5px;line-height:1.7;padding:24px 8px}.cm .hajime b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.cf{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:10px 0 calc(env(safe-area-inset-bottom) + 10px)}
+.cf textarea{flex:1;min-height:46px;max-height:140px;resize:none;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:11px 14px;font:inherit;font-size:16px;line-height:1.45}
+.cf textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.cf .btn{min-height:46px;flex:none}
+.cmsg{min-height:1.2em;font-size:13px;color:var(--ng);margin:0}
+.mdot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--ng);box-shadow:0 0 0 2px var(--bg)}
+#b-menu{position:relative}
+.menu button.row .rdot{margin-left:auto;width:9px;height:9px;border-radius:50%;background:var(--ng)}
+.it .cancel{display:block;margin-top:8px;border:0;background:none;padding:4px 0;color:var(--sub);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
 .card + .card,.card + form{margin-top:12px}
 .card h2{font-size:15px;color:var(--sub);font-weight:650;margin-bottom:4px}
@@ -428,7 +446,7 @@ a{color:var(--accent)}
 <div class="wrap" id="v-home" hidden>
   <div class="bar">
     <div class="t"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>無料案件集</div>
-    <button class="icon-btn" type="button" id="b-menu" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+    <button class="icon-btn" type="button" id="b-menu" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><i class="mdot" id="b-menu-dot" hidden></i></button>
   </div>
   <section class="hero" aria-live="polite">
     <p class="who" id="h-who">&nbsp;</p>
@@ -516,6 +534,12 @@ a{color:var(--accent)}
 </div>
 
 <!-- 振込先 -->
+<div class="wrap" id="v-chat" hidden>
+  <div class="head"><button class="icon-btn" type="button" data-go="home" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>運営とチャット</h1></div>
+  <div class="cm" id="c-m" aria-live="polite"></div>
+  <p class="cmsg" id="c-msg" role="alert"></p>
+  <form class="cf" id="f-chat" novalidate><textarea id="c-in" rows="1" maxlength="1000" placeholder="メッセージを入れる" aria-label="運営へのメッセージ"></textarea><button class="btn main" type="submit" id="c-ok">送る</button></form>
+</div>
 <div class="wrap" id="v-bank" hidden>
   <div class="head"><button class="icon-btn" type="button" data-go="home" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>お振り込み先</h1></div>
   <div class="card">
@@ -607,10 +631,11 @@ a{color:var(--accent)}
   <div class="in">
     <div class="grab"></div>
     <div class="who"><b id="m-name"></b><span id="m-code"></span></div>
+    <button class="row" type="button" id="m-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.1A8 8 0 1120 12z"/></svg>運営とチャット<i class="rdot" id="m-chat-dot" hidden></i></button>
     <button class="row" type="button" id="m-bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg>お振り込み先の確認・変更</button>
     <button class="row" type="button" id="m-nt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg>通知とホーム画面</button>
     <button class="row" type="button" id="m-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>ログアウト</button>
-    <p class="tip">わからないことは担当者へどうぞ。</p>
+    <p class="tip">わからないことは「運営とチャット」でどうぞ。</p>
   </div>
 </div>
 
@@ -722,7 +747,7 @@ a{color:var(--accent)}
   }
 
   // ━━ 画面の切り替え ━━
-  var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank', 'rin', 'ref', 'rbank'];
+  var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank', 'rin', 'ref', 'rbank', 'chat'];
   function show(v) {
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     if (v === 'reg' && !$('r-code').value && lget(INV)) $('r-code').value = lget(INV);
@@ -844,6 +869,7 @@ a{color:var(--accent)}
     $('t-sumi-n').textContent = c.z + c.k + c.x;
     $('t-mada').setAttribute('aria-selected', S.tab === 'mada');
     $('t-sumi').setAttribute('aria-selected', S.tab === 'sumi');
+    cDot(me.chat);
     $('m-name').textContent = me.name + ' さん';
     $('m-code').textContent = '紹介コード ' + me.code;
 
@@ -920,6 +946,9 @@ a{color:var(--accent)}
       s.appendChild(document.createTextNode({ z: '済み', k: '確認中', x: '対象外' }[it.st]));
       a.appendChild(s);
       a.appendChild(el('p', 'sub', { z: 'おつかれさまでした！', k: '確認が終わると「済み」になります', x: 'くわしくは担当者へどうぞ' }[it.st]));
+      // 報告先や写真をまちがえたとき（2026-12-21）：このアプリから送った最近の報告だけ。運営が確かめを始めたあとはチャットへ
+      var mh = it.st === 'k' ? (S.me.hou || []).filter(function (x) { return x.l === it.l; }).pop() : null;
+      if (mh) { var cb = el('button', 'cancel', 'この報告を取り消す'); cb.type = 'button'; cb.onclick = function () { torikeshi(it, mh); }; a.appendChild(cb); }
       return a;
     }
     var acts = el('div', 'acts');
@@ -963,6 +992,79 @@ a{color:var(--accent)}
     if (!$('v-ref').hidden) { if (lget(RT) && Date.now() - R.at > 60000) rRefresh(true); return; }
     if (tok() && Date.now() - S.at > 60000) refresh(true);
   });
+
+  // ━━ チャット（2026-12-21 オーナー「アプリの中でユーザーとメッセージができるようにチャット機能を作って」「反映などの接続が早く、通知が来るようにして」→「この形で作って」） ━━
+  // 開いている間は3秒ごとに新しいメッセージを聞く（裏側は変わっていなければ表を開かずに返す）。運営から届くと通知（?v=chat）
+  var CC = { l: [], t: 0, tm: 0, busy: false, oku: false, ok: false };
+  function cDot(on) { $('b-menu-dot').hidden = !on; $('m-chat-dot').hidden = !on; }
+  function cJi(t) { var d = new Date(t), n = new Date(), hm = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); return d.toDateString() === n.toDateString() ? hm : (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm; }
+  function chatOpen() { closeSheet('menu'); show('chat'); cDraw(); cPoll(); }
+  function cNext() { clearTimeout(CC.tm); if (!$('v-chat').hidden && !document.hidden) CC.tm = setTimeout(cPoll, 3000); }
+  function cPoll() {
+    clearTimeout(CC.tm);
+    var t = tok();
+    if (CC.busy || !t || $('v-chat').hidden || document.hidden) return;
+    CC.busy = true;
+    api('chat', { tok: t, since: CC.t, mita: 1 }).then(function (j) { CC.busy = false; cKita(j); cNext(); }, function (e) {
+      CC.busy = false;
+      if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
+      cNext();
+    });
+  }
+  function cKita(j) {
+    var mae = CC.l.length;
+    (j.n || []).forEach(function (m) { if (!CC.l.some(function (x) { return x.t === m.t && x.w === m.w; })) CC.l.push(m); });
+    CC.l.sort(function (a, b) { return a.t - b.t; });
+    if (j.t > CC.t) CC.t = j.t;
+    if (S.me) { S.me.chat = j.mi ? 1 : 0; keepMe(S.me); }
+    cDot(j.mi);
+    if (!CC.ok || CC.l.length !== mae) { CC.ok = true; cDraw(); }
+  }
+  function cDraw() {
+    var box = $('c-m'), soko = window.innerHeight + window.scrollY >= document.body.scrollHeight - 80;
+    box.innerHTML = '';
+    if (!CC.ok) { box.appendChild(el('p', 'hajime', '読み込み中…')); return; }
+    if (!CC.l.length) {
+      var h = el('div', 'hajime'); h.appendChild(el('b', '', 'わからないことは、ここで運営へどうぞ'));
+      h.appendChild(document.createTextNode('報告先や写真をまちがえたときも、こちらで知らせてください。返事が来たら通知でお知らせします。'));
+      box.appendChild(h); return;
+    }
+    CC.l.forEach(function (m) { var g = el('div', 'mg ' + m.w); g.appendChild(el('div', 'b', m.s)); g.appendChild(el('time', '', (m.w === 'u' ? '運営・' : '') + cJi(m.t))); box.appendChild(g); });
+    if (soko || !cDraw.mita) { cDraw.mita = 1; window.scrollTo(0, document.body.scrollHeight); }
+  }
+  function cGrow() { var i = $('c-in'); i.style.height = 'auto'; i.style.height = Math.min(140, i.scrollHeight + 3) + 'px'; }
+  $('c-in').addEventListener('input', function () { cGrow(); $('c-msg').textContent = ''; });
+  $('f-chat').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var i = $('c-in'), s = i.value.trim(), btn = $('c-ok');
+    if (!s || CC.oku) return;
+    CC.oku = true; btn.disabled = true; btn.textContent = '送信中…';
+    var cid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+    api('chat', { tok: tok(), op: 'okuru', s: s, cid: cid, since: CC.t }).then(function (j) {
+      CC.oku = false; btn.disabled = false; btn.textContent = '送る';
+      i.value = ''; cGrow(); cDraw.mita = 0; cKita(j); window.scrollTo(0, document.body.scrollHeight);
+    }, function (e) {
+      CC.oku = false; btn.disabled = false; btn.textContent = '送る';
+      if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
+      $('c-msg').textContent = e.message;
+    });
+  });
+  $('m-chat').onclick = chatOpen;
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !$('v-chat').hidden) cPoll(); });
+
+  // ━━ 報告の取り消し（2026-12-21 オーナー「報告先を間違えたり報告する写真を間違えたりした場合消せる機能を追加してほしい」「管理からもユーザーからも」→「この形で作って」） ━━
+  function torikeshi(it, h) {
+    if (!confirm('「' + it.n + '」の報告（' + cJi(h.t) + '）を取り消しますか？\n\n報告先や写真をまちがえたときに使います。取り消したあと、正しい内容でもう一度報告できます。')) return;
+    toast('取り消しています…');
+    api('torikeshi', { tok: tok(), l: h.l, t: h.t }).then(function (j) {
+      S.me = j.me; S.at = Date.now(); keepMe(j.me); render();
+      toast('報告を取り消しました。正しい内容で、もう一度報告できます');
+    }, function (e) {
+      if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
+      if (/チャット/.test(e.message)) { if (confirm(e.message + '\n\nチャットを開きますか？')) chatOpen(); else toast(e.message); }
+      else toast(e.message);
+    });
+  }
 
   // ━━ メニュー・振込先 ━━
   function openSheet(id) { $(id).hidden = false; document.body.style.overflow = 'hidden'; }
@@ -1418,6 +1520,7 @@ a{color:var(--accent)}
   // 通知から開いたとき（?v=new＝新しい案件・?v=sumi＝済み）
   function view(u) {
     var v = (/[?&]v=(\w+)/.exec(u) || [])[1];
+    if (v === 'chat') { if (tok() && !S.gk) setTimeout(chatOpen, 0); return; }
     if (v === 'new') openNew(); else if (v === 'sumi') { S.tab = 'sumi'; S.g = ''; }
     if (v && S.me && !S.gk) { show('home'); render(); setTimeout(toOpen, 50); }
   }
