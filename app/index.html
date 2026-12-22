@@ -190,6 +190,37 @@ a{color:var(--accent)}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .it h3{font-size:16px;font-weight:700;line-height:1.45;padding-right:52px;word-break:break-word}
 .it.no-new h3{padding-right:0}
+/* 案件の pt とジャンルのかかる時間（2026-12-22 オーナー「各案件の所要時間のところは常時記載して欲しいかも 案件ジャンル名の隣とかに」） */
+.it h3 .pt{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:1px 8px;vertical-align:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gt b .gtm{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-size:11.5px;font-weight:700;color:var(--gc);background:var(--gs);border-radius:99px;padding:1px 8px 1px 6px;vertical-align:2px;white-space:nowrap}
+.gt b .gtm svg{width:12px;height:12px}
+/* はじめの案内（2026-12-22 オーナー「ゲームのチュートリアルみたいな感じで説明したい」） */
+.tut{position:fixed;inset:0;z-index:35;touch-action:none}
+.tut-hole{position:absolute;left:50%;top:42%;width:0;height:0;border-radius:22px;box-shadow:0 0 0 200vmax rgba(12,16,36,.64);transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tut-hole.on:after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2.5px solid #fff;animation:tpulse 1.5s ease-in-out infinite}
+@keyframes tpulse{0%,100%{opacity:.95}50%{opacity:.3}}
+.tut-card{position:absolute;left:12px;right:12px;max-width:520px;margin:0 auto;background:var(--card);border-radius:22px;padding:14px 18px 12px;box-shadow:0 20px 50px rgba(0,0,0,.28);animation:boing .32s cubic-bezier(.2,.9,.3,1.25) both}
+.tut-card.bottom{bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.tut-card.top{top:calc(env(safe-area-inset-top) + 14px)}
+.tut-card.mid{top:18%}
+.tut-top{display:flex;justify-content:space-between;align-items:center}
+.tut-step{font-size:11.5px;font-weight:900;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 10px}
+.tut-skip{border:0;background:transparent;color:var(--faint);font-size:13px;font-weight:600;cursor:pointer;padding:4px 2px}
+.tut-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-top:8px;box-shadow:0 8px 18px rgba(61,90,254,.3)}
+.tut-ic svg{width:25px;height:25px}
+.tut-card h2{font-size:19px;font-weight:800;margin-top:10px;line-height:1.4}
+.tut-d{font-size:14.5px;color:var(--sub);margin-top:6px;line-height:1.7}
+.tut-d b{color:var(--ink)}
+.tut-d ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.tut-d li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--field);border-radius:12px;padding:8px 12px;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.45}
+.tut-d li small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+.tut-d li i{flex:none;font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.tut-d .tut-s{font-size:13px;margin-top:8px}
+.tut-dots{display:flex;gap:5px;margin-top:12px}
+.tut-dots i{height:5px;width:18px;border-radius:99px;background:var(--line);transition:background .3s}
+.tut-dots i.on{background:var(--accent)}
+.tut-btns{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.tut-btns .btn.main{min-width:120px}
 .new{position:absolute;top:14px;right:14px;font-size:11px;font-weight:900;letter-spacing:.08em;color:#fff;border-radius:7px;padding:3px 7px;background:linear-gradient(110deg,var(--new1),var(--new2),var(--new1));background-size:200% 100%;animation:shine 2.4s linear infinite;box-shadow:0 4px 12px rgba(255,61,113,.35)}
 @keyframes shine{to{background-position:-200% 0}}
 .st{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px 3px 8px;margin-top:8px}
@@ -625,6 +656,19 @@ a{color:var(--accent)}
   </div>
 </div>
 
+<!-- はじめの案内（2026-12-22 オーナー「ユーザー設定が終わった後 今後の説明を入れていきたい」「ゲームのチュートリアルみたいな感じで説明したい」） -->
+<div class="tut" id="tut" hidden role="dialog" aria-modal="true" aria-label="はじめの案内">
+  <div class="tut-hole" id="tut-hole"></div>
+  <div class="tut-card" id="tut-card">
+    <div class="tut-top"><span class="tut-step" id="tut-step"></span><button type="button" class="tut-skip" id="tut-skip">スキップ</button></div>
+    <div class="tut-ic" id="tut-ic"></div>
+    <h2 id="tut-t"></h2>
+    <div class="tut-d" id="tut-d"></div>
+    <div class="tut-dots" id="tut-dots"></div>
+    <div class="tut-btns"><button type="button" class="btn text" id="tut-back">もどる</button><button type="button" class="btn main" id="tut-next">つぎへ</button></div>
+  </div>
+</div>
+
 <!-- メニュー -->
 <div class="sheet menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="メニュー">
   <div class="bg" data-close></div>
@@ -632,6 +676,7 @@ a{color:var(--accent)}
     <div class="grab"></div>
     <div class="who"><b id="m-name"></b><span id="m-code"></span></div>
     <button class="row" type="button" id="m-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.1A8 8 0 1120 12z"/></svg>運営とチャット<i class="rdot" id="m-chat-dot" hidden></i></button>
+    <button class="row" type="button" id="m-tut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17.2v.1"/></svg>使い方（はじめの案内）</button>
     <button class="row" type="button" id="m-bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg>お振り込み先の確認・変更</button>
     <button class="row" type="button" id="m-nt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg>通知とホーム画面</button>
     <button class="row" type="button" id="m-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>ログアウト</button>
@@ -692,6 +737,12 @@ a{color:var(--accent)}
     go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5 7.8 4.5 4 4.5v13c3.8 0 6.3.5 8 2 1.7-1.5 4.2-2 8-2v-13c-3.8 0-6.3.5-8 2z"/><path d="M12 6.5v13"/></svg>',
     right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 15.5V8.5h3a2.2 2.2 0 010 4.4h-3"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.1A8 8 0 1120 12z"/></svg>',
+    flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
     crown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>',
@@ -714,6 +765,8 @@ a{color:var(--accent)}
   var KEEP = { '資料請求': ['届いた資料は捨てないでください', '実施完了の証拠として、届いた資料の写真を送っていただきます。すぐに捨てずに、写真を撮っていただけたら幸いです。'] };
   // ジャンルごとのやり方マニュアル（注意事項の下にボタン。このアプリと同じ住所 hgv8fbybnw-png.github.io の GitHub のページ。2026-12-19 オーナー「この形で作って」）
   var MANUAL = { '証券': ['証券口座マニュアル集', '/shoken-manual/'], '資料請求': ['資料請求マニュアル集', '/shiryo-manual/'] };
+  // ジャンルのかかる時間（2026-12-22 オーナーの文。ジャンル名の横にいつも出す。ここにないジャンルは出さない）
+  var TIME = { '資料請求': '1〜5分', '証券': '3〜10分', 'オンライン面談': '平均30〜40分' };
   var MAN_NOTE = '申し込みは、アプリに戻って「やってみる」（インスタのハイライト）から進めてください';
   // やってみるのリンク（インスタと LINE だけ）
   var LINK_OK = /^https:\/\/((www\.)?instagram\.com|line\.me|lin\.ee)\//;
@@ -839,9 +892,14 @@ a{color:var(--accent)}
     var nx = LV[i + 1];
     return { name: LV[i][1], next: nx && nx[0] <= all ? 'あと' + (nx[0] - n) + 'つで「' + nx[1] + '」' : 'あと' + (all - n) + 'つでコンプリート' };
   }
+  // pa＝pt の合計（決めてある案件の全部）、pz＝済みの pt、pk＝確認中の pt（対象外は数えない）
   function count(me) {
-    var c = { z: 0, k: 0, x: 0, mada: 0, all: me.items.length, nw: 0 };
-    me.items.forEach(function (it) { if (it.st) c[it.st]++; else { c.mada++; if (it.nw) c.nw++; } });
+    var c = { z: 0, k: 0, x: 0, mada: 0, all: me.items.length, nw: 0, pa: 0, pz: 0, pk: 0 };
+    me.items.forEach(function (it) {
+      if (it.st) c[it.st]++; else { c.mada++; if (it.nw) c.nw++; }
+      var p = it.st === 'x' ? 0 : Number(it.p) || 0;
+      if (p > 0) { c.pa += p; if (it.st === 'z') c.pz += p; else if (it.st === 'k') c.pk += p; }
+    });
     c.yatta = c.z + c.k;
     return c;
   }
@@ -850,6 +908,7 @@ a{color:var(--accent)}
     me.items.forEach(function (it) { if (l.indexOf(it.g) < 0) l.push(it.g); });
     return l;
   }
+  function fmt(n) { return Number(n || 0).toLocaleString('ja-JP'); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   function render() {
@@ -857,12 +916,15 @@ a{color:var(--accent)}
     var c = count(me), lv = lvOf(c.yatta, c.all);
     $('h-who').textContent = me.name + ' さん';
     $('h-lv').textContent = lv.name;
-    $('h-n').textContent = c.yatta;
-    $('h-of').textContent = '/ ' + c.all + ' クリア';
-    $('h-z').style.width = (c.all ? c.z / c.all * 100 : 0) + '%';
-    $('h-k').style.width = (c.all ? c.k / c.all * 100 : 0) + '%';
+    // 上のカードは同じ形のまま、数を pt に（2026-12-22 オーナー「今の1/23チャレンジャーみたいなやつを改良ね」「ptの図 今のアプリの形変えないで」）。
+    // 大きい数＝受け取れる pt（済み＋確認中）／全部やったときの pt。額を決めた案件がない人は前と同じ件数
+    var pt = c.pa > 0;
+    $('h-n').textContent = pt ? fmt(c.pz + c.pk) : c.yatta;
+    $('h-of').textContent = pt ? '/ ' + fmt(c.pa) + ' pt' : '/ ' + c.all + ' クリア';
+    $('h-z').style.width = (pt ? c.pz / c.pa * 100 : c.all ? c.z / c.all * 100 : 0) + '%';
+    $('h-k').style.width = (pt ? c.pk / c.pa * 100 : c.all ? c.k / c.all * 100 : 0) + '%';
     $('h-next').textContent = lv.next;
-    $('h-wait').textContent = c.k ? 'うち確認中 ' + c.k : '';
+    $('h-wait').textContent = pt ? (c.pk ? 'うち確認中 ' + fmt(c.pk) + 'pt' : '1pt＝1円') : c.k ? 'うち確認中 ' + c.k : '';
     var np = $('h-new'); np.hidden = !c.nw; np.textContent = 'NEW ' + c.nw + '件 を見る';
     badge(c.nw);
     $('t-mada-n').textContent = c.mada;
@@ -872,6 +934,7 @@ a{color:var(--accent)}
     cDot(me.chat);
     $('m-name').textContent = me.name + ' さん';
     $('m-code').textContent = '紹介コード ' + me.code;
+    tutSoon();
 
     var mine = me.items.filter(function (it) { return S.tab === 'mada' ? !it.st : !!it.st; });
     var gs = genres(me).filter(function (g) { return mine.some(function (it) { return it.g === g; }); });
@@ -892,10 +955,12 @@ a{color:var(--accent)}
       var all = me.items.filter(function (it) { return it.g === g; }), dn = all.filter(function (it) { return it.st === 'z' || it.st === 'k'; }).length;
       var nw = S.tab === 'mada' ? its.filter(function (it) { return it.nw; }).length : 0, open = S.g === g, gi = GE[g] || GE._;
       var sec = el('section', 'grp' + (open ? ' open' : ''));
-      sec.style.setProperty('--gc', gi[0]); sec.style.setProperty('--gs', gi[0] + '1f');
+      sec.style.setProperty('--gc', gi[0]); sec.style.setProperty('--gs', gi[0] + '1f'); sec.setAttribute('data-g', g);
       var h = el('button', 'gh'); h.type = 'button'; h.setAttribute('aria-expanded', open);
       h.innerHTML = '<span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + gi[1] + '</svg></span>';
-      var t = el('span', 'gt'); t.appendChild(el('b', '', g));
+      var t = el('span', 'gt'), gb = el('b', '', g);
+      if (TIME[g]) { var tm = el('span', 'gtm'); tm.innerHTML = IC.clock; tm.appendChild(document.createTextNode(TIME[g])); gb.appendChild(tm); }
+      t.appendChild(gb);
       t.appendChild(el('small', '', S.tab === 'mada' ? 'まだ ' + its.length + '件' : 'クリア ' + dn + ' / ' + all.length));
       h.appendChild(t);
       if (nw) h.appendChild(el('span', 'gnew', 'NEW ' + nw));
@@ -938,8 +1003,9 @@ a{color:var(--accent)}
   }
 
   function card(it, i) {
-    var a = el('article', 'it' + (it.nw && !it.st ? '' : ' no-new'));
-    a.appendChild(el('h3', '', it.n));
+    var a = el('article', 'it' + (it.nw && !it.st ? '' : ' no-new')), h3 = el('h3', '', it.n);
+    if (it.p > 0 && it.st !== 'x') h3.appendChild(el('span', 'pt', fmt(it.p) + 'pt'));
+    a.appendChild(h3);
     if (it.nw && !it.st) a.appendChild(el('span', 'new', 'NEW'));
     if (it.st) {
       var s = el('span', 'st ' + it.st); s.innerHTML = IC[it.st];
@@ -1071,6 +1137,99 @@ a{color:var(--accent)}
   function closeSheet(id) { $(id).hidden = true; document.body.style.overflow = ''; }
   $('b-menu').onclick = function () { openSheet('menu'); };
   $('menu').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('menu'); });
+
+  // ━━ はじめの案内（2026-12-22 オーナー「公式ラインにこのあとどうしたらいですか？って質問が来ることが多くて」「ゲームのチュートリアルみたいな感じで説明したい」） ━━
+  // 登録・ログインのあと、ホームが出たときに1回だけ（通知の設定の画面が出ている間は待つ）。メニューの「使い方」からいつでも見直せる
+  // 1歩ずつ、指す所だけを明るくする（穴のまわりを暗くする）。to＝指す所：hero 上のカード・list 案件の一覧・man マニュアルのあるジャンル・menu 右上のボタン
+  var TUT_K = 'cq_tut1', TU = { on: false, i: 0, l: [] };
+  var TUT = [
+    { ic: 'star', t: '無料案件集へようこそ！', d: 'ここには、<b>無料でできる案件</b>が並んでいます。<br>見えている案件は、<b>どれもあなたが今すぐできる案件</b>です。どれから始めても大丈夫です。' },
+    { to: 'list', ic: 'list', t: '案件の種類と、かかる時間', d: function () {
+      var r = [['資料請求', '資料請求', '1〜5分', 'お子さん向けの案件も、お子さんがいなくてもできます'], ['証券', '証券口座の開設', '3〜10分', ''], ['オンライン面談', 'オンライン面談', '平均30〜40分', 'もっと長い案件もあります']];
+      return '<ul>' + r.map(function (x) {
+        var c = (GE[x[0]] || GE._)[0];
+        return '<li><span>' + x[1] + (x[3] ? '<small>' + x[3] + '</small>' : '') + '</span><i style="color:' + c + ';background:' + c + '1f">' + x[2] + '</i></li>';
+      }).join('') + '</ul><p class="tut-s">かかる時間は、ジャンル名の横にいつも出ています。</p>';
+    } },
+    { to: 'hero', ic: 'coin', pt: 1, t: 'ここが、あなたの pt', d: '大きい数字が、<b>あなたが受け取れる pt</b> です。<b>1pt＝1円</b>で、登録した口座に振り込みます。<br>案件ごとの pt は、案件名の横に出ています。' },
+    { to: 'man', ic: 'book', t: 'やり方に迷ったら', d: '資料請求と証券口座の開設は、ジャンルを開くと「<b>やり方マニュアル</b>」のボタンがあります。写真つきで1つずつ説明しているので、ぜひ使ってください。' },
+    { to: 'menu', ic: 'chat', t: '困ったら、運営とチャット', d: '右上のボタンの「<b>運営とチャット</b>」から、運営にメッセージを送れます。相談や気になることがあれば、いつでもどうぞ。' },
+    { ic: 'flag', t: '準備OK！', d: 'まずは <b>1〜5分でできる資料請求</b> から始めてみましょう。<br>この案内は、メニューの「使い方」からいつでも見られます。', last: 1 }
+  ];
+  function tutSoon() {
+    if (TU.on || TU.wait || lget(TUT_K)) return;
+    TU.wait = setTimeout(function () {
+      TU.wait = 0;
+      if (TU.on || lget(TUT_K) || !tok() || S.gk || S.rf || !S.me || !S.me.items.length || $('v-home').hidden) return;
+      if (document.querySelector('.yay:not([hidden]), .sheet:not([hidden])')) return;
+      tutStart();
+    }, 700);
+  }
+  function tutEl(to) {
+    if (to === 'hero') return document.querySelector('#v-home .hero');
+    if (to === 'menu') return $('b-menu');
+    if (to === 'list') return document.querySelector('#list .grps');
+    if (to === 'man') return ['資料請求', '証券'].map(function (g) { return document.querySelector('#list .grp[data-g="' + g + '"]'); }).filter(Boolean)[0] || null;
+    return null;
+  }
+  function tutStart() {
+    if (!S.me) return;
+    S.tab = 'mada'; S.g = ''; render();
+    var c = count(S.me);
+    TU.l = TUT.filter(function (x) { return !x.pt || c.pa > 0; });
+    TU.on = true; TU.i = 0;
+    lset(TUT_K, '1');
+    $('tut').hidden = false; document.body.style.overflow = 'hidden';
+    $('v-home').style.paddingBottom = '100vh';   // 案件が少なくても、一覧を上まで送れるように（案内の間だけ）
+    $('tut-dots').innerHTML = TU.l.map(function () { return '<i></i>'; }).join('');
+    tutGo(0);
+  }
+  function tutGo(i) {
+    TU.i = i;
+    var x = TU.l[i], cd = $('tut-card');
+    $('tut-step').textContent = 'STEP ' + (i + 1) + ' / ' + TU.l.length;
+    $('tut-ic').innerHTML = IC[x.ic] || IC.star;
+    $('tut-t').textContent = x.t;
+    $('tut-d').innerHTML = typeof x.d === 'function' ? x.d() : x.d;
+    [].forEach.call($('tut-dots').children, function (e, j) { e.className = j <= i ? 'on' : ''; });
+    $('tut-back').style.visibility = i ? '' : 'hidden';
+    $('tut-skip').style.visibility = x.last ? 'hidden' : '';
+    $('tut-next').textContent = x.last ? 'さっそくやってみる' : 'つぎへ';
+    cd.style.animation = 'none'; void cd.offsetHeight; cd.style.animation = '';
+    var e = x.to ? tutEl(x.to) : null;
+    document.body.style.overflow = '';
+    if (!e || x.to === 'hero' || x.to === 'menu') window.scrollTo(0, 0);
+    else window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + window.pageYOffset - 66));
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { requestAnimationFrame(tutPlace); });
+  }
+  // 指す所に穴を合わせ、案内のカードは穴と重ならない上か下へ
+  function tutPlace() {
+    if (!TU.on) return;
+    var x = TU.l[TU.i], e = x.to ? tutEl(x.to) : null, h = $('tut-hole'), cd = $('tut-card'), vh = window.innerHeight;
+    if (!e) { h.className = 'tut-hole'; h.style.cssText = ''; cd.className = 'tut-card mid'; return; }
+    // 一覧とジャンルは上から見せたいので、カードはいつも下
+    var r = e.getBoundingClientRect(), pd = 6, low = x.to !== 'list' && x.to !== 'man' && (r.top + Math.min(r.bottom, vh)) / 2 > vh * 0.55;
+    cd.className = 'tut-card ' + (low ? 'top' : 'bottom');
+    var ch = cd.offsetHeight + 30, top = r.top - pd, bot = r.bottom + pd;
+    if (low) top = Math.max(top, ch); else bot = Math.min(bot, vh - ch);
+    if (bot - top < 44) bot = top + 44;
+    h.className = 'tut-hole on';
+    h.style.left = (r.left - pd) + 'px'; h.style.top = top + 'px'; h.style.width = (r.width + pd * 2) + 'px'; h.style.height = (bot - top) + 'px';
+    h.style.borderRadius = (x.to === 'menu' ? 14 : 24) + 'px';
+  }
+  function tutEnd(go) {
+    TU.on = false; $('tut').hidden = true; document.body.style.overflow = ''; $('v-home').style.paddingBottom = '';
+    if (!go || !S.me) return;
+    var g = ['資料請求', '証券', 'オンライン面談'].concat(genres(S.me)).filter(function (g) { return S.me.items.some(function (it) { return it.g === g && !it.st; }); })[0];
+    S.tab = 'mada'; S.g = g || ''; render(); if (g) setTimeout(toOpen, 50);
+  }
+  $('tut-next').onclick = function () { if (TU.l[TU.i].last) tutEnd(true); else tutGo(TU.i + 1); };
+  $('tut-back').onclick = function () { if (TU.i) tutGo(TU.i - 1); };
+  $('tut-skip').onclick = function () { tutEnd(false); };
+  $('tut').addEventListener('touchmove', function (ev) { ev.preventDefault(); }, { passive: false });
+  window.addEventListener('resize', function () { if (TU.on) tutPlace(); });
+  $('m-tut').onclick = function () { closeSheet('menu'); tutStart(); };
   // ポケカで伝える紹介コード。紹介コードが 1919〜2525 の人には 1111 を出す（2026-12-19 オーナー）
   function pkCode(c) {
     c = String(c || '').normalize('NFKC').replace(/\s/g, '').toUpperCase();
