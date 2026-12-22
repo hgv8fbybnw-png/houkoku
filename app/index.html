@@ -286,6 +286,43 @@ a{color:var(--accent)}
 .yay p{color:var(--sub);font-size:14px;margin-top:6px}
 .yay .up span{display:block}.yay .up{margin:14px 0 4px;padding:12px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:15px}
 .yay .btn{margin-top:18px}
+/* ほめるポップアップ（2026-12-22 オーナー「ptを獲得したタイミングとコンプリートしたタイミングでおめでとう！みたいな感じでポップアップをキャラ付きで出して欲しい」
+   「毎回同じだとだるいから、おめでとうに１文そえる感じで 進捗の割合で都度変えて欲しい」。キャラはオーナーが選んだ A（たれ耳の犬）） */
+.yay .box.pop{padding:18px 22px 14px}
+.yay .dog{width:150px;height:150px;margin:0 auto;display:block;mix-blend-mode:multiply;animation:dhop .9s .15s cubic-bezier(.3,0,.3,1) both,dsway 2.4s 1.1s ease-in-out infinite}
+@keyframes dhop{0%{transform:translateY(30px) scale(.6);opacity:0}45%{transform:translateY(-14px) scale(1.04);opacity:1}65%{transform:translateY(0) scale(.98)}80%{transform:translateY(-5px)}100%{transform:none}}
+@keyframes dsway{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.yay .yt{font-size:26px;letter-spacing:.04em;background:linear-gradient(90deg,var(--new1),var(--new2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:2px}
+.yay .bubble{position:relative;margin:12px 4px 0;padding:11px 14px;border-radius:16px;background:#fff7e8;color:#5a3a10;font-weight:700;font-size:15px;line-height:1.55}
+.yay .bubble:before{content:"";position:absolute;left:50%;top:-8px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff7e8}
+.yay .gain{display:inline-flex;align-items:baseline;gap:4px;margin-top:14px;padding:6px 16px;border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(61,90,254,.3)}
+.yay .gain b{font-size:22px;font-variant-numeric:tabular-nums}
+.yay .iwp{margin-top:14px;text-align:left}
+.yay .iwp .l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub)}
+.yay .iwp .l b{color:var(--ink);font-variant-numeric:tabular-nums}
+.yay .pbar{height:10px;border-radius:99px;background:var(--line);margin-top:4px;overflow:hidden}
+.yay .pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1s .5s cubic-bezier(.2,.8,.2,1)}
+.yay .btns{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.yay .btns .btn{margin-top:0}
+@media (prefers-reduced-motion:reduce){.yay .dog{animation:none}}
+/* pt 交換（2026-12-22 オーナー「顧客のタイミングでptを換金できるpt交換制度」） */
+.hero .pills{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap}
+.hero .newpill.ex{background:#fff;color:var(--accent)}
+.hero .newpill.wait{cursor:default}
+.hero .newpill:disabled{opacity:1}
+.exbig{margin:14px 0 4px;padding:16px;border-radius:16px;background:var(--accent-soft);text-align:center}
+.exbig b{display:block;font-size:30px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.exbig span{font-size:13px;color:var(--sub)}
+.exr{margin:10px 0 0;padding:0}
+.exr div{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.exr div:last-child{border-bottom:0;font-weight:800}
+.exr dt{color:var(--sub)}.exr div:last-child dt{color:var(--ink)}
+.exr dd{margin:0;font-variant-numeric:tabular-nums}
+.exs{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.7}
+.exh{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.exh h3{font-size:13px;color:var(--sub);margin-bottom:4px}
+.exh p{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;font-variant-numeric:tabular-nums}
+.exh p span:last-child{color:var(--sub)}
 .toast{position:fixed;left:50%;width:max-content;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);animation:up2 .25s ease both}
 @keyframes up2{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 /* かんたん設定（ホーム画面に置く → 通知をオン） */
@@ -485,7 +522,7 @@ a{color:var(--accent)}
     <div class="num"><b id="h-n">0</b><span id="h-of">/ 0 クリア</span></div>
     <div class="meter" aria-hidden="true"><i class="z" id="h-z" style="width:0"></i><i class="k" id="h-k" style="width:0"></i></div>
     <div class="next"><span id="h-next"></span><span id="h-wait"></span></div>
-    <button class="newpill" type="button" id="h-new" hidden></button>
+    <div class="pills"><button class="newpill ex" type="button" id="h-ex" hidden>pt を交換する</button><button class="newpill" type="button" id="h-new" hidden></button></div>
   </section>
   <div class="nudge" id="nudge" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg></i><p id="n-t"></p><button class="btn main" type="button" id="n-b"></button></div>
   <div class="tabs" role="tablist">
@@ -722,6 +759,32 @@ a{color:var(--accent)}
     <button class="btn main big" type="button" id="y-ok">OK</button>
   </div>
 </div>
+<!-- pt 交換（2026-12-22）：交換できる pt を全部まとめて申し込む。立て替え（初期費用）もいっしょに返す -->
+<div class="sheet" id="ex" hidden role="dialog" aria-modal="true" aria-labelledby="ex-t">
+  <div class="bg" data-close></div>
+  <div class="in">
+    <div class="grab"></div>
+    <p class="g">pt 交換</p>
+    <h2 id="ex-t">pt を現金に交換する</h2>
+    <div class="exbig"><b id="ex-pt"></b><span id="ex-yen"></span></div>
+    <dl class="exr"><div><dt>pt の交換分</dt><dd id="ex-a"></dd></div><div id="ex-cr"><dt>立て替えの返金（初期費用）</dt><dd id="ex-c"></dd></div><div><dt>振り込む額</dt><dd id="ex-sum"></dd></div></dl>
+    <p class="exs" id="ex-s"></p>
+    <button class="btn main big" type="button" id="ex-go" style="margin-top:14px"></button>
+    <button class="btn text big" type="button" data-close>やめる</button>
+    <div class="exh" id="ex-h" hidden></div>
+  </div>
+</div>
+<div class="yay" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="p-t">
+  <canvas id="p-c"></canvas>
+  <div class="box pop">
+    <img class="dog" id="p-dog" alt="">
+    <h2 class="yt" id="p-t">おめでとう！</h2>
+    <p class="bubble" id="p-m"></p>
+    <div class="gain" id="p-g" hidden></div>
+    <div class="iwp" id="p-pr" hidden><div class="l"><span>進み具合</span><b id="p-pn"></b></div><div class="pbar"><i id="p-bar"></i></div></div>
+    <div class="btns"><button class="btn main big" type="button" id="p-ok"></button><button class="btn text" type="button" id="p-no">閉じる</button></div>
+  </div>
+</div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -852,7 +915,7 @@ a{color:var(--accent)}
     keep(j.tok, j.me, ever);
     try { localStorage.removeItem('cq_ep_at'); } catch (e) {}
     S.me = j.me; S.at = Date.now(); S.tab = 'mada'; S.g = '';
-    show('home'); render(); fresh(j.me);
+    show('home'); render(); fresh(j.me); iwaiSoon();
     if (hi) toast(hi);
     afterEnter();
     openPend();
@@ -919,13 +982,23 @@ a{color:var(--accent)}
     $('h-lv').textContent = lv.name;
     // 上のカードは同じ形のまま、数を pt に（2026-12-22 オーナー「今の1/23チャレンジャーみたいなやつを改良ね」「ptの図 今のアプリの形変えないで」）。
     // 大きい数＝受け取れる pt（済み＋確認中）／全部やったときの pt。額を決めた案件がない人は前と同じ件数
-    var pt = c.pa > 0;
+    var pt = c.pa > 0, P = me.pt;
     $('h-n').textContent = pt ? fmt(c.pz + c.pk) : c.yatta;
     $('h-of').textContent = pt ? '/ ' + fmt(c.pa) + ' pt' : '/ ' + c.all + ' クリア';
     $('h-z').style.width = (pt ? c.pz / c.pa * 100 : c.all ? c.z / c.all * 100 : 0) + '%';
     $('h-k').style.width = (pt ? c.pk / c.pa * 100 : c.all ? c.k / c.all * 100 : 0) + '%';
     $('h-next').textContent = lv.next;
     $('h-wait').textContent = pt ? (c.pk ? 'うち確認中 ' + fmt(c.pk) + 'pt' : '1pt＝1円') : c.k ? 'うち確認中 ' + c.k : '';
+    // pt 交換（2026-12-22）：大きい数＝今交換できる pt（確認が終わって、まだ交換していない分）。確認中の pt は右下。見本どおり形は同じ
+    var ex = $('h-ex');
+    if (P && (pt || P.e || P.r || P.d)) {
+      $('h-n').textContent = fmt(P.e);
+      $('h-of').textContent = 'pt 交換できる';
+      $('h-wait').textContent = c.pk ? '確認中 ' + fmt(c.pk) + 'pt' : '1pt＝1円';
+    }
+    ex.hidden = !(P && (P.e + P.c > 0 || P.r > 0));
+    if (P && P.e + P.c > 0) { ex.className = 'newpill ex'; ex.disabled = false; ex.textContent = 'pt を交換する'; }
+    else if (P && P.r > 0) { ex.className = 'newpill wait'; ex.disabled = true; ex.textContent = '交換の申し込み中 ' + fmt(P.r) + 'pt'; }
     var np = $('h-new'); np.hidden = !c.nw; np.textContent = 'NEW ' + c.nw + '件 を見る';
     badge(c.nw);
     $('t-mada-n').textContent = c.mada;
@@ -1012,7 +1085,9 @@ a{color:var(--accent)}
       var s = el('span', 'st ' + it.st); s.innerHTML = IC[it.st];
       s.appendChild(document.createTextNode({ z: '済み', k: '確認中', x: '対象外' }[it.st]));
       a.appendChild(s);
-      a.appendChild(el('p', 'sub', { z: 'おつかれさまでした！', k: '確認が終わると「済み」になります', x: 'くわしくは担当者へどうぞ' }[it.st]));
+      var sb = { z: 'おつかれさまでした！', k: S.me.pt ? '確認が終わると pt がつきます' : '確認が終わると「済み」になります', x: 'くわしくは担当者へどうぞ' }[it.st];
+      if (it.st === 'z' && it.ps) sb = { e: 'pt がつきました。上の「pt を交換する」から交換できます', r: '交換の申し込み中です。振り込みまでお待ちください', d: '交換ずみ。おつかれさまでした！' }[it.ps] || sb;
+      a.appendChild(el('p', 'sub', sb));
       // 報告先や写真をまちがえたとき（2026-12-21）：このアプリから送った最近の報告だけ。運営が確かめを始めたあとはチャットへ
       var mh = it.st === 'k' ? (S.me.hou || []).filter(function (x) { return x.l === it.l; }).pop() : null;
       if (mh) { var cb = el('button', 'cancel', 'この報告を取り消す'); cb.type = 'button'; cb.onclick = function () { torikeshi(it, mh); }; a.appendChild(cb); }
@@ -1047,7 +1122,7 @@ a{color:var(--accent)}
     var t = tok(); if (!t || S.loading) return;
     S.loading = true; $('upd').hidden = !S.me || quiet;
     api('me', { tok: t }).then(function (j) {
-      S.loading = false; $('upd').hidden = true; S.me = j.me; S.at = Date.now(); keepMe(j.me); render(); fresh(j.me); openPend();
+      S.loading = false; $('upd').hidden = true; S.me = j.me; S.at = Date.now(); keepMe(j.me); render(); fresh(j.me); openPend(); iwaiSoon();
     }, function (e) {
       S.loading = false; $('upd').hidden = true;
       if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
@@ -1152,7 +1227,10 @@ a{color:var(--accent)}
         return '<li><span>' + x[1] + (x[3] ? '<small>' + x[3] + '</small>' : '') + '</span><i style="color:' + c + ';background:' + c + '1f">' + x[2] + '</i></li>';
       }).join('') + '</ul><p class="tut-s">かかる時間は、ジャンル名の横にいつも出ています。</p>';
     } },
-    { to: 'hero', ic: 'coin', pt: 1, t: 'ここが、あなたの pt', d: '大きい数字が、<b>あなたが受け取れる pt</b> です。<b>1pt＝1円</b>で、登録した口座に振り込みます。<br>案件ごとの pt は、案件名の横に出ています。' },
+    { to: 'hero', ic: 'coin', pt: 1, t: 'ここが、あなたの pt', d: function () {
+      return S.me && S.me.pt ? '案件の確認が終わると <b>pt</b> がつきます。大きい数字が、<b>今すぐ交換できる pt</b> です。<b>1pt＝1円</b>。<br>「<b>pt を交換する</b>」を押すと、登録した口座に振り込みます。案件ごとの pt は、案件名の横に出ています。'
+        : '大きい数字が、<b>あなたが受け取れる pt</b> です。<b>1pt＝1円</b>で、登録した口座に振り込みます。<br>案件ごとの pt は、案件名の横に出ています。';
+    } },
     { to: 'man', ic: 'book', t: 'やり方に迷ったら', d: '資料請求と証券口座の開設は、ジャンルを開くと「<b>やり方マニュアル</b>」のボタンがあります。写真つきで1つずつ説明しているので、ぜひ使ってください。' },
     { to: 'menu', ic: 'chat', t: '困ったら、運営とチャット', d: '右上のボタンの「<b>運営とチャット</b>」から、運営にメッセージを送れます。相談や気になることがあれば、いつでもどうぞ。' },
     { ic: 'flag', t: '準備OK！', d: 'まずは <b>1〜5分でできる資料請求</b> から始めてみましょう。<br>この案内は、メニューの「使い方」からいつでも見られます。', last: 1 }
@@ -1221,6 +1299,7 @@ a{color:var(--accent)}
   }
   function tutEnd(go) {
     TU.on = false; $('tut').hidden = true; document.body.style.overflow = ''; $('v-home').style.paddingBottom = '';
+    iwaiSoon();
     if (!go || !S.me) return;
     var g = ['資料請求', '証券', 'オンライン面談'].concat(genres(S.me)).filter(function (g) { return S.me.items.some(function (it) { return it.g === g && !it.st; }); })[0];
     S.tab = 'mada'; S.g = g || ''; render(); if (g) setTimeout(toOpen, 50);
@@ -1414,13 +1493,14 @@ a{color:var(--accent)}
     var two = function (a, b) { up.innerHTML = ''; up.appendChild(el('span', '', a)); up.appendChild(el('span', '', b)); up.hidden = false; };
     if (la.name !== lb.name) two('称号アップ！', '「' + la.name + '」になりました');
     else if (comp) two(it.g, 'コンプリート！');
-    $('y-p').textContent = '確認が終わると「済み」になります。';
+    $('y-p').textContent = S.me.pt ? '確認が終わると pt がつきます。' : '確認が終わると「済み」になります。';
     $('yay').hidden = false; confetti();
   }
   $('y-ok').onclick = function () { $('yay').hidden = true; };
-  function confetti() {
+  function confetti(cid, bid) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var c = $('y-c'), g = c.getContext('2d'), dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+    cid = cid || 'y-c'; bid = bid || 'yay';
+    var c = $(cid), g = c.getContext('2d'), dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
     c.width = W * dpr; c.height = H * dpr; g.scale(dpr, dpr);
     var col = ['#3d5afe', '#7c4dff', '#ff3d71', '#ff8f3c', '#ffd23f', '#16c784'], ps = [];
     for (var i = 0; i < 110; i++) ps.push({ x: W / 2 + (Math.random() - .5) * 60, y: H * .42, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .35, w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, c: col[i % col.length] });
@@ -1428,9 +1508,132 @@ a{color:var(--accent)}
     (function step(t) {
       var k = (t - t0) / 1000; g.clearRect(0, 0, W, H);
       ps.forEach(function (p) { p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.globalAlpha = Math.max(0, 1 - k / 2.2); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); });
-      if (k < 2.2 && !$('yay').hidden) requestAnimationFrame(step); else g.clearRect(0, 0, W, H);
+      if (k < 2.2 && !$(bid).hidden) requestAnimationFrame(step); else g.clearRect(0, 0, W, H);
     })(t0);
   }
+
+  // ━━ ほめるポップアップ（2026-12-22 オーナー「誉める仕組みにして欲しい」「ptを獲得したタイミングとコンプリートしたタイミングで」「進捗の割合で都度変えて欲しい」） ━━
+  // 開いたとき・読み直したときに、前に見たときより「済み」（確認が終わって pt がついた）案件が増えていたら出す。覚えはこのスマホの cq_ptz1（人ごと）
+  // 文は進み具合で選ぶ：全部 → ジャンルを全部 → 1件目 → 残り1つ → 4分の3・半分・4分の1 を越えた → まとめて → 2件目 → そのほか（5つを順番に）
+  var IWAI_K = 'cq_ptz1', INU = ['', 'img/inu1.png', 'img/inu2.png', 'img/inu3.png', 'img/inu4.png'];   // 1 大喜び・2 ジャンプ・3 グッド・4 王冠
+  var IWAI_F = ['またひとつクリア！いい調子だね', 'コツコツ進めてて、えらい！', 'ナイス！pt がどんどん貯まってるよ', 'その調子！次はどれにする？', 'さすが！着実に進んでるね'];
+  function iwaiSoon() { clearTimeout(iwaiSoon.t); iwaiSoon.t = setTimeout(iwai, 500); }
+  function iwai() {
+    var me = S.me;
+    if (!me || !me.pt || !tok() || TU.on || $('v-home').hidden) return;
+    if (document.querySelector('.yay:not([hidden]), .sheet:not([hidden])')) return;
+    if (!INU.pre) { INU.pre = 1; INU.forEach(function (u) { if (u) { var i = new Image(); i.src = u; } }); }
+    var who = me.code + '|' + me.name, z = me.items.filter(function (it) { return it.st === 'z'; }).map(function (it) { return it.l; }), o = null;
+    try { o = JSON.parse(lget(IWAI_K) || 'null'); } catch (e) { o = null; }
+    var keep = function (l) { lset(IWAI_K, JSON.stringify({ u: who, z: l })); };
+    if (!o || o.u !== who || !Array.isArray(o.z)) {
+      // このスマホで初めて：今の分は覚えるだけ。交換できる pt があれば知らせる（pt 交換を始めた日も）
+      keep(z);
+      if (me.pt.e > 0) pop({ pose: 1, t: 'pt がたまっているよ！', m: '確認が終わった案件の pt だよ。好きなときに現金に交換できるよ', gain: ['+' + fmt(me.pt.e), ' pt 交換できる'], ok: 'pt を交換する', go: openEx });
+      return;
+    }
+    var nz = z.filter(function (l) { return o.z.indexOf(l) < 0; });
+    if (!nz.length) return;
+    keep(o.z.concat(nz));
+    var x = iwaiOf(me, nz), its = me.items.filter(function (it) { return nz.indexOf(it.l) >= 0; });
+    var g = its.reduce(function (s, it) { return s + (Number(it.p) || 0); }, 0), all = me.items.length;
+    var mada = me.items.some(function (it) { return !it.st && it.link; });
+    pop({ pose: x.pose, t: x.t || 'おめでとう！', m: x.m, gain: g > 0 ? ['+' + fmt(g), nz.length > 1 ? ' pt（' + nz.length + '件）' : ' pt 獲得'] : null,
+      done: z.length, all: all, ok: x.last || !mada ? 'pt を交換する' : '次の案件を見る', go: x.last || !mada ? openEx : nextAnken });
+  }
+  function iwaiOf(me, nz) {
+    var all = me.items.length, done = me.items.filter(function (it) { return it.st === 'z'; }).length, n = nz.length, before = done - n;
+    var its = me.items.filter(function (it) { return nz.indexOf(it.l) >= 0; });
+    var comp = genres(me).filter(function (g) {
+      var l = me.items.filter(function (it) { return it.g === g; });
+      return l.length > 1 && l.every(function (it) { return it.st === 'z'; }) && its.some(function (it) { return it.g === g; });
+    })[0];
+    var koe = function (q) { return before < all * q && done >= all * q; };
+    if (all && done >= all) return { pose: 4, t: 'コンプリート！', m: '全部コンプリート！本当にすごい、最後までやりきったね！', last: 1 };
+    if (comp) return { pose: 4, t: comp + ' コンプリート！', m: comp + '、ぜんぶクリア！ひとつ制覇だね！' };
+    if (before <= 0) return { pose: 3, m: 'スタートできたね、さすが！この調子で次もいこう！' };
+    if (all - done === 1) return { pose: 1, m: '残りあと1つ！最後までいっしょにいこう！' };
+    if (koe(0.75)) return { pose: 2, m: 'あと4分の1！ゴールが見えてきたよ' };
+    if (koe(0.5)) return { pose: 2, m: '半分まできたね！早い！' };
+    if (koe(0.25)) return { pose: 2, m: 'もう4分の1まできたよ！いいペース！' };
+    if (n >= 2) return { pose: 2, m: n + 'つまとめてクリア！すごい勢いだね！' };
+    if (done === 2) return { pose: 1, m: '2つ目もクリア！もうコツをつかんだね' };
+    var k = Number(lget('cq_ptm')) || 0; lset('cq_ptm', String(k + 1));
+    return { pose: k % 2 ? 3 : 1, m: IWAI_F[k % IWAI_F.length] };
+  }
+  // o＝{ pose, t, m, gain: [大きい字, 小さい字], done, all, ok: ボタンの字, go: ボタンで動くこと }
+  function pop(o) {
+    var d = $('p-dog'); d.style.animation = 'none'; d.src = INU[o.pose] || INU[1]; void d.offsetWidth; d.style.animation = '';
+    $('p-t').textContent = o.t || 'おめでとう！'; $('p-m').textContent = o.m;
+    var gn = $('p-g'); gn.hidden = !o.gain; gn.innerHTML = '';
+    if (o.gain) { gn.appendChild(el('b', '', o.gain[0])); gn.appendChild(el('span', '', o.gain[1])); }
+    $('p-pr').hidden = !o.all;
+    if (o.all) {
+      var b = $('p-bar'), w = function (n) { return Math.max(0, Math.min(100, Math.round(n / o.all * 100))) + '%'; };
+      $('p-pn').textContent = o.done + ' / ' + o.all + ' クリア（' + Math.round(o.done / o.all * 100) + '%）';
+      b.style.transition = 'none'; b.style.width = w(o.done - 1); void b.offsetWidth; b.style.transition = '';
+      setTimeout(function () { b.style.width = w(o.done); }, 30);
+    }
+    $('p-ok').textContent = o.ok || 'OK'; S.popGo = o.go || null;
+    $('p-no').hidden = !o.go;
+    $('pop').hidden = false; confetti('p-c', 'pop');
+  }
+  $('p-ok').onclick = function () { $('pop').hidden = true; var g = S.popGo; S.popGo = null; if (g) g(); };
+  $('p-no').onclick = function () { $('pop').hidden = true; S.popGo = null; };
+  // まだの案件の、いちばん上のジャンルを開く
+  function nextAnken() {
+    if (!S.me) return;
+    S.tab = 'mada'; S.g = genres(S.me).filter(function (g) { return S.me.items.some(function (it) { return it.g === g && !it.st && it.link; }); })[0] || '';
+    render(); if (S.g) setTimeout(toOpen, 50);
+  }
+
+  // ━━ pt 交換（2026-12-22 オーナー「確認完了したら顧客の画面に付与され 顧客のタイミングでptを換金できるpt交換制度にして欲しい」） ━━
+  // 交換できる pt を全部まとめて、登録の口座へ。立て替え（初期費用）もいっしょに返す。最低の pt はなし。押すと運営に通知が届く
+  function openEx() {
+    var me = S.me, P = me && me.pt;
+    if (!P) return;
+    var sum = P.e + P.c, b = me.bank || {}, c = count(me);
+    $('ex-pt').textContent = fmt(P.e) + ' pt';
+    $('ex-yen').textContent = '→ ' + fmt(P.e) + ' 円（1pt＝1円）';
+    $('ex-a').textContent = fmt(P.e) + ' 円';
+    $('ex-cr').hidden = !P.c; $('ex-c').textContent = fmt(P.c) + ' 円';
+    $('ex-sum').textContent = fmt(sum) + ' 円';
+    var s = $('ex-s'); s.innerHTML = '';
+    [ '振込先：' + [b.bank, b.branch].filter(Boolean).join(' ') + '（口座番号の下3桁 ･･･' + (b.n3 || '') + '）',
+      '運営が確かめてから振り込みます。振り込んだら通知でお知らせします。',
+      P.r ? '申し込み中の ' + fmt(P.r) + 'pt は、そのまま振り込みを待っています。' : '',
+      c.pk ? '確認中の ' + fmt(c.pk) + 'pt は、確認が終わってから次の交換で。' : ''
+    ].filter(Boolean).forEach(function (t, i) { if (i) s.appendChild(el('br')); s.appendChild(document.createTextNode(t)); });
+    var go = $('ex-go'); go.disabled = !(sum > 0); go.textContent = sum > 0 ? (P.e ? fmt(P.e) + 'pt を交換する' : '立て替えの返金を申し込む') : '今は交換できる pt がありません';
+    var h = $('ex-h'); h.innerHTML = ''; h.hidden = !(P.rq && P.rq.length);
+    if (!h.hidden) {
+      h.appendChild(el('h3', '', '交換の記録'));
+      P.rq.forEach(function (q) {
+        var d = new Date(q.t), row = el('p');
+        row.appendChild(el('span', '', (d.getMonth() + 1) + '/' + d.getDate() + '　' + fmt(q.p) + 'pt' + (q.c ? '＋返金 ' + fmt(q.c) + '円' : '')));
+        row.appendChild(el('span', '', q.s === 1 ? '振り込みずみ' + (q.d ? '（' + String(q.d).slice(5) + '）' : '') : q.s === 2 ? '取りやめ' : '申し込み中'));
+        h.appendChild(row);
+      });
+    }
+    S.exRid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^0-9a-z]/g, '');
+    openSheet('ex');
+  }
+  $('h-ex').onclick = function () { if (!this.disabled) openEx(); };
+  $('ex').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('ex'); });
+  $('ex-go').onclick = function () {
+    var P = S.me && S.me.pt, btn = this;
+    if (!P || btn.disabled) return;
+    busy(btn, true, '申し込んでいます…');
+    api('koukan', { tok: tok(), rid: S.exRid, p: P.e, c: P.c }).then(function (j) {
+      busy(btn, false); closeSheet('ex');
+      S.me = j.me; S.at = Date.now(); keepMe(j.me); render();
+      pop({ pose: 3, t: '申し込み完了！', m: 'ここまでよくがんばったね！振り込みまで、少し待っててね', ok: 'OK' });
+    }, function (e) {
+      busy(btn, false); closeSheet('ex');
+      if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
+      toast(e.message); refresh(true);
+    });
+  };
 
   // ━━ かんたん設定（ホーム画面に置く → 通知をオン → 届いたかを確かめる）。投稿便と同じ流れ ━━
   // iPhone は、ホーム画面に置いたアプリでしか通知が届かない。ホーム画面のアプリは Safari と置き場が別なので、登録・ログインはホーム画面のアプリでしてもらう
