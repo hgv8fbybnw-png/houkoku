@@ -1650,7 +1650,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
     if (!it) return;
     if (!date || hours.value === '') return say(f, '終わった日と時間を入れてください');
     if (date > ymd(new Date())) return say(f, '終わった日は、今日までの日を選んでください');
-    if (it.shot && !P.a) return say(f, shotName(it) + 'を選んでください');
+    if (it.shot && !P.a) return say(f, (it.sp ? it.sp + 'の写真' : shotName(it)) + 'を選んでください');   // 送る写真の案内がある案件は、案内と同じ言葉で（2026-12-23）
     if (it.ex && !fee) return say(f, '初期費用の「あり・なし」を選んでください');
     if (it.ex && fee === '有' && !P.b) return say(f, '初期費用の写真を選んでください');
     say(f, ''); busy(btn, true, '送っています…');
