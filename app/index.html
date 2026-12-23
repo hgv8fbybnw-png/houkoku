@@ -242,6 +242,8 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
 .st.z{color:var(--ok);background:var(--ok-soft)}
 .st.k{color:var(--wait);background:var(--wait-soft)}
 .st.x{color:var(--off);background:var(--off-soft)}
+.st.y{color:var(--off);background:var(--off-soft)}
+.acts.a3 .btn{padding:11px 4px;font-size:14px;gap:4px;white-space:nowrap}.acts.a3 .btn svg{width:14px;height:14px}
 .it .sub{font-size:13px;color:var(--sub);margin-top:6px}
 .acts{display:flex;gap:8px;margin-top:14px}
 .acts .btn{flex:1;padding:11px 10px}
@@ -994,10 +996,10 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
   }
   // pa＝pt の合計（決めてある案件の全部）、pz＝済みの pt、pk＝確認中の pt（対象外は数えない）
   function count(me) {
-    var c = { z: 0, k: 0, x: 0, mada: 0, all: me.items.length, nw: 0, pa: 0, pz: 0, pk: 0 };
+    var c = { z: 0, k: 0, x: 0, y: 0, mada: 0, all: me.items.filter(function (it) { return it.st !== 'y'; }).length, nw: 0, pa: 0, pz: 0, pk: 0 };
     me.items.forEach(function (it) {
       if (it.st) c[it.st]++; else { c.mada++; if (it.nw) c.nw++; }
-      var p = it.st === 'x' ? 0 : Number(it.p) || 0;
+      var p = it.st === 'x' || it.st === 'y' ? 0 : Number(it.p) || 0;
       if (p > 0) { c.pa += p; if (it.st === 'z') c.pz += p; else if (it.st === 'k') c.pk += p; }
     });
     c.yatta = c.z + c.k;
@@ -1038,7 +1040,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
     var np = $('h-new'); np.hidden = !c.nw; np.textContent = 'NEW ' + c.nw + '件 を見る';
     badge(c.nw);
     $('t-mada-n').textContent = c.mada;
-    $('t-sumi-n').textContent = c.z + c.k + c.x;
+    $('t-sumi-n').textContent = c.z + c.k + c.x + c.y;
     $('t-mada').setAttribute('aria-selected', S.tab === 'mada');
     $('t-sumi').setAttribute('aria-selected', S.tab === 'sumi');
     cDot(me.chat);
@@ -1061,8 +1063,8 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
     gs.forEach(function (g) {
       var its = mine.filter(function (it) { return it.g === g; });
       if (S.tab === 'mada') its.sort(function (a, b) { return (b.nw || 0) - (a.nw || 0); });
-      else its.sort(function (a, b) { return 'kzx'.indexOf(a.st) - 'kzx'.indexOf(b.st); });
-      var all = me.items.filter(function (it) { return it.g === g; }), dn = all.filter(function (it) { return it.st === 'z' || it.st === 'k'; }).length;
+      else its.sort(function (a, b) { return 'kzxy'.indexOf(a.st) - 'kzxy'.indexOf(b.st); });
+      var all = me.items.filter(function (it) { return it.g === g && it.st !== 'y'; }), dn = all.filter(function (it) { return it.st === 'z' || it.st === 'k'; }).length;
       var nw = S.tab === 'mada' ? its.filter(function (it) { return it.nw; }).length : 0, open = S.g === g, gi = GE[g] || GE._;
       var sec = el('section', 'grp' + (open ? ' open' : ''));
       sec.style.setProperty('--gc', gi[0]); sec.style.setProperty('--gs', gi[0] + '1f'); sec.setAttribute('data-g', g);
@@ -1114,22 +1116,25 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
 
   function card(it, i) {
     var a = el('article', 'it' + (it.nw && !it.st ? '' : ' no-new')), h3 = el('h3', '', it.n);
-    if (it.p > 0 && it.st !== 'x') h3.appendChild(el('span', 'pt', fmt(it.p) + 'pt'));
+    if (it.p > 0 && it.st !== 'x' && it.st !== 'y') h3.appendChild(el('span', 'pt', fmt(it.p) + 'pt'));
     a.appendChild(h3);
     if (it.nw && !it.st) a.appendChild(el('span', 'new', 'NEW'));
     if (it.st) {
-      var s = el('span', 'st ' + it.st); s.innerHTML = IC[it.st];
-      s.appendChild(document.createTextNode({ z: '済み', k: '確認中', x: '対象外' }[it.st]));
+      var s = el('span', 'st ' + it.st); s.innerHTML = IC[it.st === 'y' ? 'x' : it.st];
+      s.appendChild(document.createTextNode({ z: '済み', k: '確認中', x: '対象外', y: 'やったことある' }[it.st]));
       a.appendChild(s);
-      var sb = { z: 'おつかれさまでした！', k: S.me.pt ? '確認が終わると pt がつきます' : '確認が終わると「済み」になります', x: 'くわしくは担当者へどうぞ' }[it.st];
+      var sb = { z: 'おつかれさまでした！', k: S.me.pt ? '確認が終わると pt がつきます' : '確認が終わると「済み」になります', x: 'くわしくは担当者へどうぞ', y: '前にやったことがあるので、この案件は対象外です' }[it.st];
       if (it.st === 'z' && it.ps) sb = { e: 'pt がつきました。上の「pt を交換する」から交換できます', r: '交換の申し込み中です。振り込みまでお待ちください', d: '交換ずみ。おつかれさまでした！' }[it.ps] || sb;
       a.appendChild(el('p', 'sub', sb));
       // 報告先や写真をまちがえたとき（2026-12-21）：このアプリから送った最近の報告だけ。運営が確かめを始めたあとはチャットへ
       var mh = it.st === 'k' ? (S.me.hou || []).filter(function (x) { return x.l === it.l; }).pop() : null;
       if (mh) { var cb = el('button', 'cancel', 'この報告を取り消す'); cb.type = 'button'; cb.onclick = function () { torikeshi(it, mh); }; a.appendChild(cb); }
+      if (it.st === 'y') { var yb = el('button', 'cancel', 'まちがえた（「まだ」に戻す）'); yb.type = 'button'; yb.onclick = function () { yatta(it, 0); }; a.appendChild(yb); }
       return a;
     }
-    var acts = el('div', 'acts');
+    // 3つのボタン（2026-12-23 オーナー「やったことある、やってみる、報告で」）
+    var acts = el('div', 'acts a3');
+    var yb = el('button', 'btn line', 'やったことある'); yb.type = 'button'; yb.onclick = function () { yatta(it, 1); }; acts.appendChild(yb);
     if (LINK_OK.test(it.link || '') && it.g === 'ポケカ') {
       var pk = el('button', 'btn line', 'やってみる'); pk.type = 'button'; pk.insertAdjacentHTML('beforeend', IC.go);
       pk.onclick = function () { openPk(it.link); }; acts.appendChild(pk);
@@ -1142,7 +1147,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
     } else {
       acts.appendChild(el('span', 'ask', 'やり方は担当者に聞いてください'));
     }
-    var b = el('button', 'btn main', '終わった！報告'); b.type = 'button';
+    var b = el('button', 'btn main', '報告'); b.type = 'button';
     b.onclick = function () { openHou(it); };
     acts.appendChild(b); a.appendChild(acts);
     return a;
@@ -1245,6 +1250,22 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !$('v-chat').hidden) cPoll(); });
 
   // ━━ 報告の取り消し（2026-12-21 オーナー「報告先を間違えたり報告する写真を間違えたりした場合消せる機能を追加してほしい」「管理からもユーザーからも」→「この形で作って」） ━━
+  // やったことある（2026-12-23 オーナー「全案件やったことがあるとNGなので」）：前にやった案件は対象外。「済み」のタブへ移す。まちがえたら戻せる
+  var yattaChu = false;
+  function yatta(it, on) {
+    if (yattaChu) return;
+    if (on && !confirm('「' + it.n + '」を、前にやったことがありますか？\n\nやったことがある案件は、もう一度やっても対象外になります（pt はつきません）。「済み」のタブに移します。まちがえたときは、そこから戻せます。')) return;
+    yattaChu = true; toast(on ? '移しています…' : '戻しています…');
+    api('yatta', { tok: tok(), l: it.l, on: on ? 1 : 0 }).then(function (j) {
+      yattaChu = false;
+      S.me = j.me; S.at = Date.now(); keepMe(j.me); render();
+      toast(on ? '「済み」に移しました' : '「まだ」に戻しました');
+    }, function (e) {
+      yattaChu = false;
+      if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
+      toast(e.message);
+    });
+  }
   function torikeshi(it, h) {
     if (!confirm('「' + it.n + '」の報告（' + cJi(h.t) + '）を取り消しますか？\n\n報告先や写真をまちがえたときに使います。取り消したあと、正しい内容でもう一度報告できます。')) return;
     toast('取り消しています…');
@@ -1543,7 +1564,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
   // ━━ お祝い ━━
   function celebrate(it, b, a) {
     var up = $('y-up'), lb = lvOf(b.yatta, b.all), la = lvOf(a.yatta, a.all);
-    var gAll = S.me.items.filter(function (x) { return x.g === it.g; });
+    var gAll = S.me.items.filter(function (x) { return x.g === it.g && x.st !== 'y'; });
     var comp = gAll.length > 1 && gAll.every(function (x) { return x.st === 'z' || x.st === 'k'; });
     up.hidden = true;
     var two = function (a, b) { up.innerHTML = ''; up.appendChild(el('span', '', a)); up.appendChild(el('span', '', b)); up.hidden = false; };
@@ -1598,10 +1619,10 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
       done: z.length, all: all, ok: x.last || !mada ? 'pt を交換する' : '次の案件を見る', go: x.last || !mada ? openEx : nextAnken });
   }
   function iwaiOf(me, nz) {
-    var all = me.items.length, done = me.items.filter(function (it) { return it.st === 'z'; }).length, n = nz.length, before = done - n;
+    var all = me.items.filter(function (it) { return it.st !== 'y'; }).length, done = me.items.filter(function (it) { return it.st === 'z'; }).length, n = nz.length, before = done - n;
     var its = me.items.filter(function (it) { return nz.indexOf(it.l) >= 0; });
     var comp = genres(me).filter(function (g) {
-      var l = me.items.filter(function (it) { return it.g === g; });
+      var l = me.items.filter(function (it) { return it.g === g && it.st !== 'y'; });
       return l.length > 1 && l.every(function (it) { return it.st === 'z'; }) && its.some(function (it) { return it.g === g; });
     })[0];
     var koe = function (q) { return before < all * q && done >= all * q; };
