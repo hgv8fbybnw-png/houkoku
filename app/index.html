@@ -78,6 +78,19 @@ a{color:var(--accent)}
 /* チャット・報告の取り消し（2026-12-21） */
 #v-chat{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0}
 #v-chat[hidden]{display:none}
+/* 下のタブ（2026-12-23 オーナー「チャットをもっと開きやすく」「案件とチャットのタブを下に用意して切り替えられるように」）。ホームとチャットの間だけ出す。打っている間は隠す */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;gap:8px;background:var(--card);border-top:1px solid var(--line);padding:6px 16px calc(env(safe-area-inset-bottom) + 6px)}
+.tabbar button{position:relative;flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--faint);font:inherit;font-size:11.5px;font-weight:700;line-height:1.3;padding:6px 0 4px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar button svg{width:24px;height:24px}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+.tabbar .mdot{top:3px;right:calc(50% - 19px);box-shadow:0 0 0 2px var(--card)}
+body.tb #v-home{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
+body.tb #v-chat{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
+body.tb .cf{bottom:calc(env(safe-area-inset-bottom) + 64px);padding-bottom:10px}
+body.tb .toast{bottom:calc(env(safe-area-inset-bottom) + 82px)}
+body.tb.kb .tabbar{display:none}
+body.tb.kb #v-chat{padding-bottom:0}
+body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
 .cm{flex:1;display:flex;flex-direction:column;gap:10px;padding:4px 0 12px}
 .cm .mg{display:flex;flex-direction:column;max-width:84%}.cm .mg.k{align-self:flex-end;align-items:flex-end}.cm .mg.u{align-self:flex-start}
 .cm .b{padding:10px 14px;border-radius:18px;white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.55}
@@ -514,7 +527,7 @@ a{color:var(--accent)}
 <div class="wrap" id="v-home" hidden>
   <div class="bar">
     <div class="t"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>無料案件集</div>
-    <button class="icon-btn" type="button" id="b-menu" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><i class="mdot" id="b-menu-dot" hidden></i></button>
+    <button class="icon-btn" type="button" id="b-menu" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
   </div>
   <section class="hero" aria-live="polite">
     <p class="who" id="h-who">&nbsp;</p>
@@ -603,7 +616,7 @@ a{color:var(--accent)}
 
 <!-- 振込先 -->
 <div class="wrap" id="v-chat" hidden>
-  <div class="head"><button class="icon-btn" type="button" data-go="home" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>運営とチャット</h1></div>
+  <div class="head" style="padding:6px 8px 0"><h1>運営とチャット</h1></div>
   <div class="cm" id="c-m" aria-live="polite"></div>
   <p class="cmsg" id="c-msg" role="alert"></p>
   <form class="cf" id="f-chat" novalidate><textarea id="c-in" rows="1" maxlength="1000" placeholder="メッセージを入れる" aria-label="運営へのメッセージ"></textarea><button class="btn main" type="submit" id="c-ok">送る</button></form>
@@ -706,18 +719,23 @@ a{color:var(--accent)}
   </div>
 </div>
 
+<!-- 下のタブ（2026-12-23） -->
+<nav class="tabbar" id="tabbar" hidden aria-label="切り替え">
+  <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.5 1.5 2.5-2.5M4.5 12.5l1.5 1.5 2.5-2.5M4.5 18.5l1.5 1.5 2.5-2.5M12 7h8M12 13h8M12 19h8"/></svg>案件</button>
+  <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.1A8 8 0 1120 12z"/></svg>チャット<i class="mdot" id="t-chat-dot" hidden></i></button>
+</nav>
+
 <!-- メニュー -->
 <div class="sheet menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="メニュー">
   <div class="bg" data-close></div>
   <div class="in">
     <div class="grab"></div>
     <div class="who"><b id="m-name"></b><span id="m-code"></span></div>
-    <button class="row" type="button" id="m-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.1A8 8 0 1120 12z"/></svg>運営とチャット<i class="rdot" id="m-chat-dot" hidden></i></button>
     <button class="row" type="button" id="m-tut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17.2v.1"/></svg>使い方（はじめの案内）</button>
     <button class="row" type="button" id="m-bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg>お振り込み先の確認・変更</button>
     <button class="row" type="button" id="m-nt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4"/></svg>通知とホーム画面</button>
     <button class="row" type="button" id="m-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>ログアウト</button>
-    <p class="tip">わからないことは「運営とチャット」でどうぞ。</p>
+    <p class="tip">わからないことは、下の「チャット」で運営へどうぞ。</p>
   </div>
 </div>
 
@@ -867,6 +885,9 @@ a{color:var(--accent)}
   var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank', 'rin', 'ref', 'rbank', 'chat'];
   function show(v) {
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
+    var tb = v === 'home' || v === 'chat';
+    $('tabbar').hidden = !tb; document.body.classList.toggle('tb', tb);
+    [].forEach.call(document.querySelectorAll('#tabbar [data-tab]'), function (b) { b.setAttribute('aria-current', b.getAttribute('data-tab') === v ? 'page' : 'false'); });
     if (v === 'reg' && !$('r-code').value && lget(INV)) $('r-code').value = lget(INV);
     window.scrollTo(0, 0);
     if ((v === 'reg' || v === 'login') && !S.hi) { S.hi = 1; api('hello').catch(function () {}); }
@@ -1138,7 +1159,7 @@ a{color:var(--accent)}
   // ━━ チャット（2026-12-21 オーナー「アプリの中でユーザーとメッセージができるようにチャット機能を作って」「反映などの接続が早く、通知が来るようにして」→「この形で作って」） ━━
   // 開いている間は3秒ごとに新しいメッセージを聞く（裏側は変わっていなければ表を開かずに返す）。運営から届くと通知（?v=chat）
   var CC = { l: [], t: 0, tm: 0, busy: false, oku: false, ok: false };
-  function cDot(on) { $('b-menu-dot').hidden = !on; $('m-chat-dot').hidden = !on; }
+  function cDot(on) { $('t-chat-dot').hidden = !on; }
   function cJi(t) { var d = new Date(t), n = new Date(), hm = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); return d.toDateString() === n.toDateString() ? hm : (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm; }
   function chatOpen() { closeSheet('menu'); show('chat'); cDraw(); cPoll(); }
   function cNext() { clearTimeout(CC.tm); if (!$('v-chat').hidden && !document.hidden) CC.tm = setTimeout(cPoll, 3000); }
@@ -1191,7 +1212,18 @@ a{color:var(--accent)}
       $('c-msg').textContent = e.message;
     });
   });
-  $('m-chat').onclick = chatOpen;
+  // 下のタブ：案件⇔チャット。案件にもどるときは、前に見ていた所へ。今のタブをもう一度押すと、上（チャットはいちばん下）へ
+  var TB = { y: 0 };
+  [].forEach.call(document.querySelectorAll('#tabbar [data-tab]'), function (b) {
+    b.onclick = function () {
+      var to = b.getAttribute('data-tab'), now = $('v-chat').hidden ? 'home' : 'chat';
+      if (to === now) { window.scrollTo({ top: to === 'chat' ? document.body.scrollHeight : 0, behavior: 'smooth' }); return; }
+      if (to === 'chat') { TB.y = window.scrollY; chatOpen(); }
+      else { show('home'); window.scrollTo(0, TB.y); }
+    };
+  });
+  $('c-in').addEventListener('focus', function () { document.body.classList.add('kb'); });
+  $('c-in').addEventListener('blur', function () { document.body.classList.remove('kb'); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !$('v-chat').hidden) cPoll(); });
 
   // ━━ 報告の取り消し（2026-12-21 オーナー「報告先を間違えたり報告する写真を間違えたりした場合消せる機能を追加してほしい」「管理からもユーザーからも」→「この形で作って」） ━━
@@ -1232,7 +1264,7 @@ a{color:var(--accent)}
         : '大きい数字が、<b>あなたが受け取れる pt</b> です。<b>1pt＝1円</b>で、登録した口座に振り込みます。<br>案件ごとの pt は、案件名の横に出ています。';
     } },
     { to: 'man', ic: 'book', t: 'やり方に迷ったら', d: '資料請求と証券口座の開設は、ジャンルを開くと「<b>やり方マニュアル</b>」のボタンがあります。写真つきで1つずつ説明しているので、ぜひ使ってください。' },
-    { to: 'menu', ic: 'chat', t: '困ったら、運営とチャット', d: '右上のボタンの「<b>運営とチャット</b>」から、運営にメッセージを送れます。相談や気になることがあれば、いつでもどうぞ。' },
+    { to: 'chat', ic: 'chat', t: '困ったら、運営とチャット', d: '下の「<b>チャット</b>」から、運営にメッセージを送れます。相談や気になることがあれば、いつでもどうぞ。' },
     { ic: 'flag', t: '準備OK！', d: 'まずは <b>1〜5分でできる資料請求</b> から始めてみましょう。<br>この案内は、メニューの「使い方」からいつでも見られます。', last: 1 }
   ];
   function tutSoon() {
@@ -1247,6 +1279,7 @@ a{color:var(--accent)}
   function tutEl(to) {
     if (to === 'hero') return document.querySelector('#v-home .hero');
     if (to === 'menu') return $('b-menu');
+    if (to === 'chat') return document.querySelector('#tabbar [data-tab="chat"]');
     if (to === 'list') return document.querySelector('#list .grps');
     if (to === 'man') return ['資料請求', '証券'].map(function (g) { return document.querySelector('#list .grp[data-g="' + g + '"]'); }).filter(Boolean)[0] || null;
     return null;
@@ -1277,7 +1310,7 @@ a{color:var(--accent)}
     cd.style.animation = 'none'; void cd.offsetHeight; cd.style.animation = '';
     var e = x.to ? tutEl(x.to) : null;
     document.body.style.overflow = '';
-    if (!e || x.to === 'hero' || x.to === 'menu') window.scrollTo(0, 0);
+    if (!e || x.to === 'hero' || x.to === 'menu' || x.to === 'chat') window.scrollTo(0, 0);
     else window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + window.pageYOffset - 66));
     document.body.style.overflow = 'hidden';
     requestAnimationFrame(function () { requestAnimationFrame(tutPlace); });
@@ -1295,7 +1328,7 @@ a{color:var(--accent)}
     if (bot - top < 44) bot = top + 44;
     h.className = 'tut-hole on';
     h.style.left = (r.left - pd) + 'px'; h.style.top = top + 'px'; h.style.width = (r.width + pd * 2) + 'px'; h.style.height = (bot - top) + 'px';
-    h.style.borderRadius = (x.to === 'menu' ? 14 : 24) + 'px';
+    h.style.borderRadius = (x.to === 'menu' || x.to === 'chat' ? 14 : 24) + 'px';
   }
   function tutEnd(go) {
     TU.on = false; $('tut').hidden = true; document.body.style.overflow = ''; $('v-home').style.paddingBottom = '';
