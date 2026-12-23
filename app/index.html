@@ -281,6 +281,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
 .pick img{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:10px}
 .pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .pmsg{font-size:12.5px;margin-top:6px;color:var(--sub)}
+.shitei{margin:0 0 10px;padding:11px 14px;border-radius:14px;background:var(--accent-soft);color:var(--ink);font-size:13px;line-height:1.5}.shitei b{display:block;font-size:16px;margin-top:2px}
 .pmsg.ng{color:var(--ng);font-weight:600}
 .menu .in{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 .menu .who{padding:4px 4px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
@@ -669,6 +670,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
     </div>
     <div class="f" id="s-shot">
       <label id="s-shot-l">完了の画面の写真</label>
+      <p class="shitei" id="s-shitei" hidden></p>
       <label class="pick" id="s-pick"><input type="file" accept="image/*" id="s-photo"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>写真をえらぶ</span><img alt="" hidden></label>
       <p class="pmsg" id="s-pmsg"></p>
     </div>
@@ -1153,6 +1155,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
     } else if (LINK_OK.test(it.link || '')) {
       var go = el('a', 'btn line'); go.href = it.link; go.target = '_blank'; go.rel = 'noopener noreferrer';
       go.textContent = 'やってみる'; go.insertAdjacentHTML('beforeend', IC.go); acts.appendChild(go);
+      if (it.sm) go.addEventListener('click', function () { yattemiru(it); });
     } else {
       acts.appendChild(el('span', 'ask', 'やり方は担当者に聞いてください'));
     }
@@ -1474,6 +1477,21 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
   }
   // フジトミ証券（2026-12-23 オーナー）：口座の種類の注意を見てから開く。名前に「フジトミ」が入る案件
   var FJ = /フジトミ/;
+  // 案件の説明（2026-12-23 オーナー「やってみるを押して進めた後チャットにその案件の詳細が飛ぶようにして欲しくて」）：説明のある案件（sm）は、
+  // やってみるを押したら受付に知らせ、運営からの1通としてチャットに説明が届く（1人1案件1回）。会社のページへ移ってもとぎれないように sendBeacon で送る
+  function yattemiru(it) {
+    var t = tok();
+    if (!it.sm || !t) return;
+    var o = { app: 1, a: 'yattemiru', tok: t, l: it.l };
+    if (window.MOCK_API) window.MOCK_API(o);
+    else {
+      var b = JSON.stringify(o), ok = false;
+      try { ok = !!(navigator.sendBeacon && navigator.sendBeacon(API, b)); } catch (e) { ok = false; }
+      if (!ok) try { fetch(API, { method: 'POST', body: b, keepalive: true }).catch(function () {}); } catch (e) {}
+    }
+    S.at = 0;   // アプリに戻ったら読み直す（チャットのタブに赤い点）
+    toast('この案件の説明をチャットに送りました');
+  }
   function openFj(link) { $('fj-go').href = link; openSheet('fj'); }
   $('fj-go').onclick = function () { setTimeout(function () { closeSheet('fj'); }, 300); };
   $('fj').addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-close')) closeSheet('fj'); });
@@ -1583,7 +1601,10 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
     $('s-g').textContent = it.g; $('s-name').textContent = it.n;
     $('s-date').value = ymd(now); $('s-date').max = ymd(now); hours.value = now.getHours();
     $('s-shot').hidden = !it.shot; $('s-ex').hidden = !it.ex; $('s-shot2').hidden = true;
-    $('s-shot-l').textContent = shotName(it);
+    $('s-shot-l').textContent = it.sp ? '送る写真' : shotName(it);
+    // 報告で送る写真の案内（2026-12-23 オーナー「各案件の報告画像を指定するようにしたい これを送ってください見たいな」）
+    $('s-shitei').hidden = !it.sp; $('s-shitei').innerHTML = '';
+    if (it.sp) { $('s-shitei').appendChild(document.createTextNode('この写真を送ってください')); $('s-shitei').appendChild(el('b', '', '📷 ' + it.sp)); }
     document.querySelectorAll('input[name="s-fee"]').forEach(function (r) { r.checked = false; });
     pickReset('s-pick', 's-pmsg'); pickReset('s-pick2', 's-pmsg2'); P.a = P.b = '';
     say(f, ''); busy($('s-send'), false); $('s-send').textContent = '報告する';
