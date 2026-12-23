@@ -86,6 +86,24 @@ a{color:var(--accent)}
 .tabbar .mdot{top:3px;right:calc(50% - 19px);box-shadow:0 0 0 2px var(--card)}
 body.tb #v-home{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
 body.tb #v-chat{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
+body.tb #v-taisaku{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
+/* 面談対策（2026-12-23） */
+.tk-lead{font-size:13.5px;color:var(--sub);line-height:1.6;margin-top:-4px}
+.tk-card.fixed{box-shadow:var(--shadow),inset 0 0 0 2px var(--ok)}
+.tk-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tk-no{font-size:12.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.tk-fix{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:var(--ok);background:var(--ok-soft);border-radius:99px;padding:3px 10px}
+.tk-fix svg{width:13px;height:13px}
+.tk-who{font-size:17px;font-weight:800;line-height:1.45}
+.tk-qa{margin:12px 0 0;display:grid;gap:8px}
+.tk-qa div{border-radius:12px;background:var(--field);padding:10px 12px}
+.tk-qa dt{font-size:12.5px;font-weight:700;color:var(--accent)}
+.tk-qa dd{margin:2px 0 0;font-size:15px;line-height:1.6}
+.tk-note{margin-top:12px;font-size:12.5px;color:var(--sub);line-height:1.6}
+.tk-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tk-acts.one{grid-template-columns:1fr}
+.tk-acts .btn{padding:13px 8px}
+.tk-acts .btn.line{background:var(--card)}
 body.tb .cf{bottom:calc(env(safe-area-inset-bottom) + 64px);padding-bottom:10px}
 body.tb .toast{bottom:calc(env(safe-area-inset-bottom) + 82px)}
 body.tb.kb .tabbar{display:none}
@@ -558,6 +576,14 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
   <div class="upd" id="upd" hidden><span class="spin"></span>新しくしています</div>
 </div>
 
+<!-- 面談対策（2026-12-23 オーナー「案件ごとにレパートリーを10こ用意しておいて そこからランダムで表示する」「これに決める！という形で固定できるようにしてほしい」「案件とチャットの間に作って」）。中身は受付から（me.tk） -->
+<div class="wrap" id="v-taisaku" hidden>
+  <div class="head" style="padding:6px 8px 0"><h1>面談対策</h1></div>
+  <p class="tk-lead" id="tk-lead"></p>
+  <div class="tabs" role="tablist" id="tk-tabs"></div>
+  <div id="tk-body"></div>
+</div>
+
 <!-- 紹介者：パスワード（2026-12-19 オーナー「この中身で作って」。専用リンク ?s= で開く） -->
 <div class="wrap" id="v-rin" hidden>
   <div class="bar"><div class="t"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>無料案件集<span class="rtag">紹介者</span></div></div>
@@ -750,6 +776,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
 <!-- 下のタブ（2026-12-23） -->
 <nav class="tabbar" id="tabbar" hidden aria-label="切り替え">
   <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.5 1.5 2.5-2.5M4.5 12.5l1.5 1.5 2.5-2.5M4.5 18.5l1.5 1.5 2.5-2.5M12 7h8M12 13h8M12 19h8"/></svg>案件</button>
+  <button type="button" data-tab="taisaku"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M15 5h2.5A1.5 1.5 0 0119 6.5v13a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 19.5v-13A1.5 1.5 0 016.5 5H9"/><path d="M9 13.5l2 2 4-4"/></svg>面談対策</button>
   <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.1A8 8 0 1120 12z"/></svg>チャット<i class="mdot" id="t-chat-dot" hidden></i></button>
 </nav>
 
@@ -910,10 +937,10 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
   }
 
   // ━━ 画面の切り替え ━━
-  var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank', 'rin', 'ref', 'rbank', 'chat'];
+  var VIEWS = ['gate', 'start', 'reg', 'login', 'reset', 'home', 'bank', 'rin', 'ref', 'rbank', 'chat', 'taisaku'];
   function show(v) {
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
-    var tb = v === 'home' || v === 'chat';
+    var tb = v === 'home' || v === 'chat' || v === 'taisaku';
     $('tabbar').hidden = !tb; document.body.classList.toggle('tb', tb);
     [].forEach.call(document.querySelectorAll('#tabbar [data-tab]'), function (b) { b.setAttribute('aria-current', b.getAttribute('data-tab') === v ? 'page' : 'false'); });
     if (v === 'reg' && !$('r-code').value && lget(INV)) $('r-code').value = lget(INV);
@@ -1055,6 +1082,7 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
     $('t-mada').setAttribute('aria-selected', S.tab === 'mada');
     $('t-sumi').setAttribute('aria-selected', S.tab === 'sumi');
     cDot(me.chat);
+    tkDraw();
     $('m-name').textContent = me.name + ' さん';
     $('m-code').textContent = '紹介コード ' + me.code;
     tutSoon();
@@ -1323,16 +1351,92 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
       $('c-msg').textContent = e.message;
     });
   });
-  // 下のタブ：案件⇔チャット。案件にもどるときは、前に見ていた所へ。今のタブをもう一度押すと、上（チャットはいちばん下）へ
+  // 下のタブ：案件・面談対策・チャット。案件にもどるときは、前に見ていた所へ。今のタブをもう一度押すと、上（チャットはいちばん下）へ
   var TB = { y: 0 };
   [].forEach.call(document.querySelectorAll('#tabbar [data-tab]'), function (b) {
     b.onclick = function () {
-      var to = b.getAttribute('data-tab'), now = $('v-chat').hidden ? 'home' : 'chat';
+      var to = b.getAttribute('data-tab'), now = !$('v-chat').hidden ? 'chat' : !$('v-taisaku').hidden ? 'taisaku' : 'home';
       if (to === now) { window.scrollTo({ top: to === 'chat' ? document.body.scrollHeight : 0, behavior: 'smooth' }); return; }
-      if (to === 'chat') { TB.y = window.scrollY; chatOpen(); }
+      if (now === 'home') TB.y = window.scrollY;
+      if (to === 'chat') chatOpen();
+      else if (to === 'taisaku') { show('taisaku'); tkDraw(); }
       else { show('home'); window.scrollTo(0, TB.y); }
     };
   });
+
+  // ━━ 面談対策（2026-12-23 オーナー「深ぼられる面談の場合、事前に用意させてあげたい」「案件ごとにレパートリーを10こ用意しておいて そこからランダムで表示する」
+  //    「案件を選んでその対策が出てきて」「覚えたりメモしたりめんどくさいから これに決める！という形で固定できるようにしてほしい」「案件とチャットの間に作って」） ━━
+  // 中身は受付から（me.tk。ログインした人だけ）。まだ決めていない案件は、ランダムな順に1つずつ出す。決めたら受付に残し、次からは決めた答えを出す
+  var TK = { k: '', jun: {}, pos: {}, chu: 0 };
+  function tkMaze(n) {
+    var a = [], i, j, x;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  function tkOf(k) { return ((S.me && S.me.tk) || []).filter(function (x) { return x.k === k; })[0]; }
+  function tkDraw() {
+    var me = S.me;
+    if (!me || $('v-taisaku').hidden) return;
+    var l = me.tk || [], tabs = $('tk-tabs'), body = $('tk-body');
+    tabs.innerHTML = ''; body.innerHTML = '';
+    tabs.hidden = !l.length;
+    if (!l.length) {
+      $('tk-lead').textContent = '';
+      body.innerHTML = '<div class="empty"><b>今は面談対策のある案件がありません</b>深く聞かれる面談の案件が出たら、ここに答えの例が出ます</div>';
+      return;
+    }
+    if (!tkOf(TK.k)) TK.k = l[0].k;
+    l.forEach(function (x) {
+      var b = el('button', '', x.n); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', x.k === TK.k);
+      b.onclick = function () { if (TK.k !== x.k) { TK.k = x.k; tkDraw(); } };
+      tabs.appendChild(b);
+    });
+    var t = tkOf(TK.k), n = t.r.length, fix = t.f >= 0 && t.f < n;
+    if (!TK.jun[t.k] || TK.jun[t.k].length !== n) { TK.jun[t.k] = tkMaze(n); TK.pos[t.k] = 0; }
+    var i = fix ? t.f : TK.jun[t.k][TK.pos[t.k]], a = t.r[i];
+    $('tk-lead').textContent = fix ? '面談の前に、この答えを見返してください。' : '深く聞かれる面談の、答えの例です。自分に近い答えを選んで「これに決める！」を押すと、次からはその答えが出ます。';
+    var c = el('article', 'card tk-card' + (fix ? ' fixed' : '')), top = el('div', 'tk-top');
+    if (fix) { var fb = el('span', 'tk-fix'); fb.innerHTML = IC.z; fb.appendChild(document.createTextNode('決めた答え')); top.appendChild(fb); }
+    else top.appendChild(el('span', 'tk-no', '答えの例 ' + (TK.pos[t.k] + 1) + ' / ' + n));
+    c.appendChild(top);
+    c.appendChild(el('p', 'tk-who', a[0]));
+    var dl = el('dl', 'tk-qa');
+    t.q.forEach(function (q, j) { var d = el('div'); d.appendChild(el('dt', '', q)); d.appendChild(el('dd', '', a[j + 1] || '')); dl.appendChild(d); });
+    c.appendChild(dl);
+    c.appendChild(el('p', 'tk-note', '自分に合わせて言いかえてOKです。決まっていないことは「まだ考え中です」で大丈夫です。'));
+    body.appendChild(c);
+    var acts = el('div', 'tk-acts' + (fix ? ' one' : ''));
+    if (fix) {
+      var re = el('button', 'btn text', '決め直す'); re.type = 'button'; re.onclick = function () { tkKime(t.k, -1, i); }; acts.appendChild(re);
+    } else {
+      var nx = el('button', 'btn line', 'べつの答えを見る'); nx.type = 'button';
+      nx.onclick = function () { TK.pos[t.k] = (TK.pos[t.k] + 1) % n; tkDraw(); };
+      var ok = el('button', 'btn main', 'これに決める！'); ok.type = 'button'; ok.onclick = function () { tkKime(t.k, i); };
+      acts.appendChild(nx); acts.appendChild(ok);
+    }
+    body.appendChild(acts);
+  }
+  // 決める（i＝番号）・決め直す（i＝-1。mae＝決めていた番号。そこから選び直せるように）。画面は先に変え、受付に残せなかったら戻す
+  function tkKime(k, i, mae) {
+    var t = tkOf(k);
+    if (TK.chu || !t) return;
+    if (i < 0 && !confirm('決めた答えを外して、選び直しますか？')) return;
+    var f0 = t.f;
+    TK.chu = 1; t.f = i;
+    if (i < 0) { var p = TK.jun[k] ? TK.jun[k].indexOf(mae) : -1; if (p >= 0) TK.pos[k] = p; }
+    keepMe(S.me); tkDraw(); window.scrollTo(0, 0);
+    toast(i < 0 ? 'ほかの答えから選び直せます' : '決めました。面談の前に、ここで見返せます');
+    api('taisaku', { tok: tok(), k: k, i: i }).then(function (j) {
+      TK.chu = 0;
+      if (j.tf && S.me && S.me.tk) { S.me.tk.forEach(function (x) { x.f = j.tf[x.k] === undefined ? -1 : j.tf[x.k]; }); keepMe(S.me); tkDraw(); }
+    }, function (e) {
+      TK.chu = 0;
+      if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
+      var x = tkOf(k); if (x) x.f = f0;
+      keepMe(S.me); tkDraw(); toast(e.message);
+    });
+  }
   $('c-in').addEventListener('focus', function () { document.body.classList.add('kb'); });
   $('c-in').addEventListener('blur', function () { document.body.classList.remove('kb'); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !$('v-chat').hidden) cPoll(); });
