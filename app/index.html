@@ -102,6 +102,14 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
 .cf textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
 .cf .btn{min-height:46px;flex:none}
 .cmsg{min-height:1.2em;font-size:13px;color:var(--ng);margin:0}
+.cf .cph{flex:none;width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.cf .cph svg{width:23px;height:23px}.cf .cph:disabled{opacity:.45}
+.cm .b.ph{padding:0;background:none!important;box-shadow:none!important;border-radius:16px;overflow:hidden;line-height:0;cursor:zoom-in}
+.cm .b.ph img{display:block;max-width:min(240px,64vw);max-height:300px;border-radius:16px}
+.cm .b.ph .phm{display:inline-block;line-height:1.5;padding:10px 14px;border-radius:18px;background:var(--card);color:var(--sub);font-size:13.5px;cursor:pointer}
+.zoom{position:fixed;inset:0;z-index:120;background:rgba(10,12,16,.94);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 56px) 10px calc(env(safe-area-inset-bottom) + 16px)}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.zoom .x{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;min-height:40px;padding:0 18px;border-radius:20px;border:0;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:15px;font-weight:700}
 .mdot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--ng);box-shadow:0 0 0 2px var(--bg)}
 #b-menu{position:relative}
 .menu button.row .rdot{margin-left:auto;width:9px;height:9px;border-radius:50%;background:var(--ng)}
@@ -622,8 +630,9 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
   <div class="head" style="padding:6px 8px 0"><h1>運営とチャット</h1></div>
   <div class="cm" id="c-m" aria-live="polite"></div>
   <p class="cmsg" id="c-msg" role="alert"></p>
-  <form class="cf" id="f-chat" novalidate><textarea id="c-in" rows="1" maxlength="1000" placeholder="メッセージを入れる" aria-label="運営へのメッセージ"></textarea><button class="btn main" type="submit" id="c-ok">送る</button></form>
+  <form class="cf" id="f-chat" novalidate><button class="cph" type="button" id="c-ph-b" aria-label="写真を送る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg></button><input type="file" accept="image/*" id="c-ph" hidden><textarea id="c-in" rows="1" maxlength="1000" placeholder="メッセージを入れる" aria-label="運営へのメッセージ"></textarea><button class="btn main" type="submit" id="c-ok">送る</button></form>
 </div>
+<div class="zoom" id="c-zoom" hidden role="dialog" aria-modal="true" aria-label="写真"><img id="c-zoom-i" alt="写真"><button class="x" type="button">閉じる</button></div>
 <div class="wrap" id="v-bank" hidden>
   <div class="head"><button class="icon-btn" type="button" data-go="home" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>お振り込み先</h1></div>
   <div class="card">
@@ -1215,22 +1224,98 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
       h.appendChild(document.createTextNode('報告先や写真をまちがえたときも、こちらで知らせてください。返事が来たら通知でお知らせします。'));
       box.appendChild(h); return;
     }
-    CC.l.forEach(function (m) { var g = el('div', 'mg ' + m.w); g.appendChild(el('div', 'b', m.s)); g.appendChild(el('time', '', (m.w === 'u' ? '運営・' : '') + cJi(m.t))); box.appendChild(g); });
+    CC.l.forEach(function (m) {
+      var g = el('div', 'mg ' + m.w);
+      if (m.g) { var p = el('div', 'b ph'); p.setAttribute('data-g', m.g); g.appendChild(p); cImgFill(p); }
+      if (m.s || !m.g) g.appendChild(el('div', 'b', m.s));
+      g.appendChild(el('time', '', (m.w === 'u' ? '運営・' : '') + cJi(m.t))); box.appendChild(g);
+    });
     if (soko || !cDraw.mita) { cDraw.mita = 1; window.scrollTo(0, document.body.scrollHeight); }
   }
+  // 写真（2026-12-23 オーナー「チャットで画像を送れるようにして欲しい」→「この形で作って」）：番号で1枚ずつもらい（同時に2つまで）、開いている間は覚えておく。押すと大きく
+  CC.img = {}; CC.el = {}; CC.iq = []; CC.in = 0;
+  function cImg(g) { if (CC.img[g] === undefined) { CC.img[g] = 1; CC.iq.push(g); cImgNext(); } }
+  function cImgNext() {
+    while (CC.in < 2 && CC.iq.length) (function (g) {
+      CC.in++;
+      api('chat', { tok: tok(), op: 'gazo', g: g }).then(function (j) { return /^data:image\//.test(String(j.g || '')) ? j.g : 0; }, function () { return 0; }).then(function (v) {
+        CC.in--; CC.img[g] = v;
+        [].forEach.call(document.querySelectorAll('#c-m [data-g="' + g + '"]'), cImgFill);
+        cImgNext();
+      });
+    })(CC.iq.shift());
+  }
+  function cImgFill(b) {
+    var g = b.getAttribute('data-g');
+    if (CC.img[g] === undefined) cImg(g);
+    var v = CC.img[g], im = CC.el[g];
+    var put = function () { b.innerHTML = ''; b.appendChild(im); b.onclick = function () { cZoom(v); }; };
+    if (typeof v === 'string') {
+      if (im && im.complete && im.naturalWidth) { put(); return; }   // 前に出した写真はそのまま入れる（描き直しでちらつかない）
+      if (!im) { im = CC.el[g] = new Image(); im.alt = '写真'; im.src = v; }
+      // 読み終えてから入れる。下まで見ていた人は、写真が出て伸びた分も下へ
+      im.onload = function () { if (!b.isConnected) return; var soko = window.innerHeight + window.scrollY >= document.body.scrollHeight - 80; put(); if (soko) window.scrollTo(0, document.body.scrollHeight); };
+      im.onerror = function () { CC.img[g] = 0; delete CC.el[g]; if (b.isConnected) cImgFill(b); };
+      v = 1;
+    }
+    b.innerHTML = ''; b.appendChild(el('span', 'phm', v === 0 ? '写真を読み込めませんでした（タップでもう一度）' : '📷 写真を読み込み中…'));
+    b.onclick = v === 0 ? function () { delete CC.img[g]; cImgFill(b); } : null;
+  }
+  function cZoom(src) { $('c-zoom-i').src = src; $('c-zoom').hidden = false; }
+  $('c-zoom').addEventListener('click', function () { $('c-zoom').hidden = true; $('c-zoom-i').removeAttribute('src'); });
+  // 写真は長い辺1600pxまでのJPEGに縮めてから送る（報告の写真と同じ）
+  function cShrink(file) {
+    return new Promise(function (ok, ng) {
+      if (file.type && !/^image\//.test(file.type)) { ng(new Error('写真（画像）を選んでください')); return; }
+      var u = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(u);
+        var s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        var d = '', q = [0.8, 0.6, 0.4];
+        for (var i = 0; i < q.length; i++) { d = c.toDataURL('image/jpeg', q[i]); if (d.length <= PHOTO_MAX) break; }
+        if (d.indexOf('data:image/jpeg;base64,') !== 0 || d.length > PHOTO_MAX) ng(new Error('この写真は使えませんでした。別の写真を選んでください')); else ok(d);
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); ng(new Error('この写真は読み込めませんでした。別の写真を選んでください')); };
+      img.src = u;
+    });
+  }
+  $('c-ph-b').addEventListener('click', function () { if (!CC.oku) $('c-ph').click(); });
+  $('c-ph').addEventListener('change', function () {
+    var f = this.files && this.files[0], btn = $('c-ok'), pb = $('c-ph-b'), d = '';
+    this.value = '';
+    if (!f || CC.oku) return;
+    $('c-msg').textContent = '';
+    CC.oku = true; btn.disabled = true; pb.disabled = true; btn.textContent = '送信中…';
+    var owari = function () { CC.oku = false; btn.disabled = false; pb.disabled = false; btn.textContent = '送る'; };
+    cShrink(f).then(function (x) {
+      d = x;
+      var cid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+      return api('chat', { tok: tok(), op: 'okuru', s: '', g: d, cid: cid, since: CC.t });
+    }).then(function (j) {
+      owari();
+      if (j.g) CC.img[j.g] = d;   // 送った写真は手元のものをそのまま出す
+      cDraw.mita = 0; cKita(j); window.scrollTo(0, document.body.scrollHeight);
+    }, function (e) {
+      owari();
+      if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
+      $('c-msg').textContent = e.message;
+    });
+  });
   function cGrow() { var i = $('c-in'); i.style.height = 'auto'; i.style.height = Math.min(140, i.scrollHeight + 3) + 'px'; }
   $('c-in').addEventListener('input', function () { cGrow(); $('c-msg').textContent = ''; });
   $('f-chat').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var i = $('c-in'), s = i.value.trim(), btn = $('c-ok');
     if (!s || CC.oku) return;
-    CC.oku = true; btn.disabled = true; btn.textContent = '送信中…';
+    CC.oku = true; btn.disabled = true; $('c-ph-b').disabled = true; btn.textContent = '送信中…';
     var cid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
     api('chat', { tok: tok(), op: 'okuru', s: s, cid: cid, since: CC.t }).then(function (j) {
-      CC.oku = false; btn.disabled = false; btn.textContent = '送る';
+      CC.oku = false; btn.disabled = false; $('c-ph-b').disabled = false; btn.textContent = '送る';
       i.value = ''; cGrow(); cDraw.mita = 0; cKita(j); window.scrollTo(0, document.body.scrollHeight);
     }, function (e) {
-      CC.oku = false; btn.disabled = false; btn.textContent = '送る';
+      CC.oku = false; btn.disabled = false; $('c-ph-b').disabled = false; btn.textContent = '送る';
       if (e.out) { forget(); S.me = null; show('login'); say($('f-login'), e.message); return; }
       $('c-msg').textContent = e.message;
     });
