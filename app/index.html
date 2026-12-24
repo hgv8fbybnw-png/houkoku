@@ -1574,10 +1574,10 @@ body.tb.kb .cf{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
   $('tut').addEventListener('touchmove', function (ev) { ev.preventDefault(); }, { passive: false });
   window.addEventListener('resize', function () { if (TU.on) tutPlace(); });
   $('m-tut').onclick = function () { closeSheet('menu'); tutStart(); };
-  // ポケカで伝える紹介コード。紹介コードが 1919〜2525 の人には 1111 を出す（2026-12-19 オーナー）
+  // ポケカで伝える紹介コード。紹介コードが 1919〜2525 の人には 0909 を出す（2026-12-19 オーナー。12-24 に 1111 から 0909 へ）
   function pkCode(c) {
     c = String(c || '').normalize('NFKC').replace(/\s/g, '').toUpperCase();
-    return /^\d{4}$/.test(c) && Number(c) >= 1919 && Number(c) <= 2525 ? '1111' : c;
+    return /^\d{4}$/.test(c) && Number(c) >= 1919 && Number(c) <= 2525 ? '0909' : c;
   }
   // フジトミ証券（2026-12-23 オーナー）：口座の種類の注意を見てから開く。名前に「フジトミ」が入る案件
   var FJ = /フジトミ/;
